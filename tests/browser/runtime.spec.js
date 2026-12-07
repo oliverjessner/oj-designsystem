@@ -98,6 +98,15 @@ for (const [placement, offset] of [
       });
     };
     const assertEndpoint = async () => {
+      // GTK WebKit can still be finishing a native wheel movement after a
+      // fixed number of frames. Wait for its endpoint, then sample stability.
+      await expect
+        .poll(() =>
+          menu.evaluate((node) =>
+            Math.abs(node.scrollTop - (node.scrollHeight - node.clientHeight)),
+          ),
+        )
+        .toBeLessThanOrEqual(1);
       await frames();
       const samples = await menu.evaluate(async (node) => {
         const samples = [];
