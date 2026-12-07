@@ -1,0 +1,18 @@
+{
+  "name": "oj-designsystem-tauri-about-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/plugin-opener": "2.7.3",
+    "oj-designsystem": "file:../.."
+  },
+  "devDependencies": {
+    "vite": "8.3.3"
+  }
+}

@@ -11,6 +11,7 @@ import {
   initDropdowns,
   initAppHeaders,
   createMultiselect,
+  createAboutPanel,
   initTooltips,
   initDialogs,
   initCountUps,
@@ -90,6 +91,44 @@ cleanup();
 Authored links belong directly in `[data-oj-app-header-links]`, followed by the empty `.oj-app-header-more[data-oj-dropdown]` composition. The initializer measures available header space and moves trailing links into its More menu, preserving their original order and identity. The existing dropdown provides keyboard navigation, dismissal and `oj:open`, `oj:close` and `oj:select` events. Routing and link activation remain consumer-owned.
 
 Header layout responds to width changes, loaded fonts and changed link text. `data-oj-app-header-ready` is runtime-owned and is restored on cleanup. It keeps focus useful if a focused destination moves out of the visible bar, and restores ordinary navigation semantics when links return to the bar. Cleanup closes the owned menu, releases observers/listeners and restores the authored links and attributes; repeated initialization and cleanup follow normal component ownership. Keep Settings last in the markup. Without initialization, every destination stays available in a wrapping navigation bar.
+
+## About panels
+
+`createAboutPanel(config)` creates an unmounted, self-owned information panel and returns `{ node, dispose }`. It is independent of `initOJ`. Mount `node` after supplying the host's runtime metadata and external-opening callback:
+
+```js
+import { createAboutPanel } from 'oj-designsystem';
+
+function showAbout(container, appInfo, openExternal) {
+  const about = createAboutPanel({
+    ...appInfo,
+    onOpenExternal: openExternal,
+  });
+  container.append(about.node);
+  return () => {
+    about.dispose();
+    about.node.remove();
+  };
+}
+```
+
+| Option                                        | Contract                                                                                                                                                                                  |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `appName`                                     | Required nonempty string, displayed as the panel's native heading.                                                                                                                        |
+| `logo`                                        | Optional image source supplied by the host; 64px at default text size.                                                                                                                    |
+| `logoAlt`                                     | Optional alternative text; defaults to empty beside the visible app name.                                                                                                                 |
+| `version`, `description`, `author`, `license` | Optional strings rendered literally. Version uses the shared accent badge; author/license appear in a definition list.                                                                    |
+| `website`, `sourceCode`                       | Optional absolute HTTP(S) URL strings. They create named action buttons, with no native anchor or webview navigation.                                                                     |
+| `onOpenExternal`                              | Required when a URL action is configured: `(url: string) => void \| Promise<void>`. The host opens the destination.                                                                       |
+| `headingLevel`                                | Integer 1–6, default 2. Changes heading semantics while retaining shared visual typography.                                                                                               |
+| `labels`                                      | Optional strings `version`, `author`, `license`, `website`, `sourceCode`; defaults are Version, Author, License, Website, Source code. Blank label overrides fall back to those defaults. |
+| `document`                                    | Owner document; defaults to the current document. Creating a panel requires a DOM document.                                                                                               |
+
+Optional strings are trimmed and absent/null/blank values are omitted. `appName`, option types, heading level and URL configuration are validated before creating the panel. A configured action URL without a callable `onOpenExternal`, a relative URL or an unsupported/malformed scheme throws `TypeError`. The callback receives the trimmed validated URL, preserving its query, fragment and trailing-slash choice.
+
+The factory uses literal text for app information and labels, local/shared CSS, semantic definition-list markup and native keyboard-operable buttons. It imports no operating-system or Tauri APIs, reads no package version itself and never calls `window.open`. See [Component markup](COMPONENTS.md#about-panel) and the [Tauri About window](TAURI-ABOUT.md) for a host integration.
+
+`oj:openerror` bubbles from `node` when an opener throws or rejects: `{ url, error }`. Handle it in the application when feedback is needed. `dispose()` is idempotent and removes only the owned action handlers; the node remains available for host removal. Errors from an already pending opener are ignored after disposal. The component has no automatic mounting or global state.
 
 ## Multiselect
 

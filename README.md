@@ -68,7 +68,7 @@ Fonts/icons retain their own licenses: [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES
 
 Foundations: tokens, typography, links, divider, focus, motion, screenreader utility, subtle opt-in scrollbars and small layout primitives.
 
-Controls/content: button variants, icon buttons, every native input type, textarea/select, checkbox/radio/switch/range, radio segmented choices, panels, app headers with responsive overflow navigation, navigation/breadcrumb/pagination, tables/lists, badges/tags/status, metrics, alerts/messages, progress/spinner/skeleton, empty state, dropzone presentation, path/code and native details. Editorial: opt-in prose, article/project cards, metadata/byline, callout/blockquote, site header/footer.
+Controls/content: button variants, icon buttons, every native input type, textarea/select, checkbox/radio/switch/range, radio segmented choices, panels, configurable AboutPanels, app headers with responsive overflow navigation, navigation/breadcrumb/pagination, tables/lists, badges/tags/status, metrics, alerts/messages, progress/spinner/skeleton, empty state, dropzone presentation, path/code and native details. Editorial: opt-in prose, article/project cards, metadata/byline, callout/blockquote, site header/footer.
 
 [COMPONENTS](docs/COMPONENTS.md) documents purpose, markup, variants, states and accessibility. [INVENTORY](docs/INVENTORY.md) records shared/domain boundaries and source evidence; [MIGRATION](docs/MIGRATION.md) maps each consumer without changing it.
 
@@ -111,6 +111,8 @@ Website components include [Section Intro, Hero / Display Headline, Split / CTA 
 
 Prose is opt-in and uses a readable 68ch measure. Big Numbers sections use `oj-big-number-section`, `oj-big-number-list` and native term/value pairs for prominent website statistics. Optional `data-oj-count-up` values animate once when visible through `initOJ` or `initCountUps`; final HTML remains readable without JavaScript and with reduced motion. See the complete [markup example](docs/COMPONENTS.md#big-numbers-website-section) and [animation API](docs/JS-API.md#count-up-animation).
 
+Use `createAboutPanel({ appName, version, onOpenExternal })` for app information with optional logo, description, author, license, website and source code. It uses literal text and host-owned callbacks. See the [API](docs/JS-API.md#about-panels) and [Tauri About-window integration](docs/TAURI-ABOUT.md).
+
 The consumer chooses page structure, branding, routes and navigation content. [JEKYLL](docs/JEKYLL.md) explains static asset copying with no Node runtime. Tauri/Electron need only their normal local bundler/assets, with no native-library assumptions in this package.
 
 ## Storybook and development
@@ -134,7 +136,7 @@ Storybook includes Introduction, foundation/type/token/icon stories, component s
 
 [QUALITY](docs/QUALITY.md) records the release checks, browser versions, visual review, distribution measurements and verification limits.
 
-[examples/vanilla](examples/vanilla) and [examples/website](examples/website) use the public package imports and built output. Run `npm run build` in this repository first, then `npm install && npm run dev` in an example. The verification script goes further by installing the actual packed artifact outside this repository.
+[examples/vanilla](examples/vanilla), [examples/website](examples/website) and the [Tauri About frontend](examples/tauri-about) use the public package imports and built output. Run `npm run build` in this repository first, then `npm install && npm run dev` in an example. The verification script goes further by installing the actual packed artifact outside this repository.
 
 ## Accessibility
 

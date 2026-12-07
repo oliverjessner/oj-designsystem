@@ -23,7 +23,7 @@ export async function verifyConsumer(tarball) {
     path.join(os.tmpdir(), 'oj-packed-consumer-'),
   );
   try {
-    for (const example of ['vanilla', 'website']) {
+    for (const example of ['vanilla', 'website', 'tauri-about']) {
       const target = path.join(directory, example);
       await cp(path.join(source, 'examples', example), target, {
         recursive: true,
@@ -58,9 +58,47 @@ export async function verifyConsumer(tarball) {
         import assert from 'node:assert/strict';
         import { readFile } from 'node:fs/promises';
         const api = await import('oj-designsystem');
-        for (const name of ['initOJ','initAppHeaders','initTheme','applyTheme','initTabs','initDropdowns','createMultiselect','initTooltips','initDialogs','initCountUps','initVideoPreviews','openDialog','closeDialog','confirmDialog','toast']) assert.equal(typeof api[name], 'function');
+        for (const name of ['initOJ','initAppHeaders','initTheme','applyTheme','initTabs','initDropdowns','createMultiselect','createAboutPanel','initTooltips','initDialogs','initCountUps','initVideoPreviews','openDialog','closeDialog','confirmDialog','toast']) assert.equal(typeof api[name], 'function');
         for (const name of ['styles.css','tokens.css','fonts.css','fontawesome.css','theme-init.js']) await readFile(new URL(import.meta.resolve('oj-designsystem/'+name)));
         assert.equal(api.initOJ instanceof Function, true);
+        if (${JSON.stringify(example)} === 'tauri-about') {
+          for (const file of ['index.html', 'about.html', 'about-appearance.js']) {
+            assert((await readFile('dist/'+file)).length > 0);
+          }
+          const main = JSON.parse(await readFile('capabilities/main-about.json', 'utf8'));
+          const about = JSON.parse(await readFile('capabilities/about-panel.json', 'utf8'));
+          const calls = [];
+          globalThis.window = { __TAURI_INTERNALS__: { invoke: async (command) => {
+            calls.push(command);
+            return command === 'plugin:window|get_all_windows' ? ['oj-about'] : null;
+          } } };
+          const { WebviewWindow } = await import('@tauri-apps/api/webviewWindow');
+          const { getName, getVersion } = await import('@tauri-apps/api/app');
+          const { openUrl } = await import('@tauri-apps/plugin-opener');
+          const window = await WebviewWindow.getByLabel('oj-about');
+          await window.unminimize();
+          await window.show();
+          await window.setFocus();
+          await window.close();
+          await getName();
+          await getVersion();
+          await openUrl('https://oliverjessner.at/');
+          const expected = [
+            ['plugin:window|get_all_windows', main, 'core:window:allow-get-all-windows'],
+            ['plugin:window|unminimize', main, 'core:window:allow-unminimize'],
+            ['plugin:window|show', main, 'core:window:allow-show'],
+            ['plugin:window|set_focus', main, 'core:window:allow-set-focus'],
+            ['plugin:window|close', main, 'core:window:allow-close'],
+            ['plugin:app|name', about, 'core:app:allow-name'],
+            ['plugin:app|version', about, 'core:app:allow-version'],
+            ['plugin:opener|open_url', about, 'opener:allow-open-url'],
+          ];
+          assert.deepEqual(calls, expected.map(([command]) => command));
+          for (const [, capability, permission] of expected) {
+            assert(capability.permissions.some((entry) => (entry.identifier ?? entry) === permission), permission);
+          }
+          console.log('Pinned Tauri SDK IPC commands match example capabilities (mock IPC, no native host).');
+        }
       `,
         ],
         { cwd: target, stdio: 'pipe' },

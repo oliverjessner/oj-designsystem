@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-about",
+  "description": "Allow the local main frontend to open and focus the About window.",
+  "windows": ["main"],
+  "permissions": [
+    "core:window:allow-get-all-windows",
+    "core:webview:allow-create-webview-window",
+    "core:window:allow-show",
+    "core:window:allow-close",
+    "core:window:allow-unminimize",
+    "core:window:allow-set-focus",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:event:allow-emit-to"
+  ]
+}
