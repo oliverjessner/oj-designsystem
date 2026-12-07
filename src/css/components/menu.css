@@ -6,7 +6,11 @@
   box-sizing: border-box;
   min-inline-size: 12rem;
   max-inline-size: min(22rem, calc(100vw - var(--oj-space-8)));
-  max-block-size: min(24rem, calc(100dvh - var(--oj-space-8)));
+  max-block-size: min(
+    24rem,
+    calc(100dvh - var(--oj-space-8)),
+    var(--oj-menu-available-block-size, 100dvh)
+  );
   margin: 0;
   padding: var(--oj-space-1);
   overflow: auto;

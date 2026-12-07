@@ -107,16 +107,14 @@ async function semanticColors(wrapper) {
 }
 
 async function openHeaderStory(page) {
-  const destination = page.locator(
-    'a[href*="path=/story/patterns-appheader--navigation"]',
-  );
-  if (!(await destination.isVisible())) {
-    const group = page.getByRole('button', { name: 'AppHeader', exact: true });
-    if (!(await group.isVisible()))
-      await page.getByRole('button', { name: 'Patterns', exact: true }).click();
-    await group.click();
-  }
-  await destination.click();
+  // Storybook 11 virtualizes sidebar rows. Search keeps the navigation inside
+  // the manager (and retains its globals) without depending on rendered rows.
+  await page
+    .getByRole('searchbox', { name: 'Search for components', exact: true })
+    .fill('AppHeader Navigation');
+  await page
+    .getByRole('option', { name: /Navigation.*Patterns.*AppHeader/ })
+    .click();
 }
 
 test('all four product choices recolor the story and its controls while status colors remain independent in each theme', async ({

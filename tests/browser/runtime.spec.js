@@ -49,6 +49,177 @@ test('dropdown menus stay within the mobile viewport at either horizontal edge',
   }
 });
 
+for (const [placement, offset] of [
+  ['bottom', 220],
+  ['top', 420],
+]) {
+  test(`long dropdown keeps its scroll endpoint stable with ${placement} placement, outer scrolling and resize`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 900, height: 640 });
+    await page.evaluate((offset) => {
+      window.cleanupOJ();
+      const main = document.querySelector('main');
+      main.className = '';
+      main.innerHTML = `<section id="source-scroll" style="height: 560px; overflow: auto">
+        <div style="height: 1400px; padding-top: ${offset}px; padding-left: 32px">
+          <div class="oj-dropdown" data-oj-dropdown>
+            <button type="button" class="oj-button" data-oj-dropdown-trigger>Source: All</button>
+            <div class="oj-menu" data-oj-dropdown-menu aria-label="Sources" hidden>
+              ${Array.from({ length: 50 }, (_, index) => `<button type="button" class="oj-menu-item" role="menuitem" data-oj-value="source-${index + 1}">Source: ${String(index + 1).padStart(2, '0')}</button>`).join('')}
+            </div>
+          </div>
+        </div></section>`;
+      window.sourceSelections = [];
+      main.addEventListener('oj:select', ({ detail }) => {
+        window.sourceSelections.push({
+          value: detail.value,
+          text: detail.item.textContent,
+        });
+      });
+      window.cleanupSources = window.oj.initDropdowns(main);
+    }, offset);
+    const trigger = page.getByRole('button', {
+      name: 'Source: All',
+      exact: true,
+    });
+    const menu = page.getByRole('menu', { name: 'Sources' });
+    const last = menu.getByRole('menuitem', {
+      name: 'Source: 50',
+      exact: true,
+    });
+    await trigger.click();
+    await expect(menu).toHaveAttribute('data-oj-placement', placement);
+
+    const frames = async () => {
+      await page.evaluate(async () => {
+        for (let frame = 0; frame < 4; frame += 1)
+          await new Promise(requestAnimationFrame);
+      });
+    };
+    const assertEndpoint = async () => {
+      // GTK WebKit can still be finishing a native wheel movement after a
+      // fixed number of frames. Wait for its endpoint, then sample stability.
+      await expect
+        .poll(() =>
+          menu.evaluate((node) =>
+            Math.abs(node.scrollTop - (node.scrollHeight - node.clientHeight)),
+          ),
+        )
+        .toBeLessThanOrEqual(1);
+      await frames();
+      const samples = await menu.evaluate(async (node) => {
+        const samples = [];
+        for (let frame = 0; frame < 4; frame += 1) {
+          await new Promise(requestAnimationFrame);
+          samples.push({
+            top: node.scrollTop,
+            end: node.scrollHeight - node.clientHeight,
+          });
+        }
+        return samples;
+      });
+      for (const sample of samples) {
+        expect(sample.end).toBeGreaterThan(500);
+        expect(
+          Math.abs(sample.top - sample.end),
+          JSON.stringify(samples),
+        ).toBeLessThanOrEqual(1);
+      }
+      // Check clipping and hit testing BEFORE click; Playwright's click must
+      // not hide a regression by scrolling the last item into view for us.
+      expect(
+        await last.evaluate((item) => {
+          const menu = item.closest('[data-oj-dropdown-menu]');
+          const box = menu.getBoundingClientRect();
+          const row = item.getBoundingClientRect();
+          return (
+            row.top >= box.top + menu.clientTop &&
+            row.bottom <= box.top + menu.clientTop + menu.clientHeight + 1 &&
+            item.contains(
+              document.elementFromPoint(
+                row.left + row.width / 2,
+                row.top + row.height / 2,
+              ),
+            )
+          );
+        }),
+      ).toBe(true);
+    };
+    const scrollToEnd = async () => {
+      await menu.evaluate((node) => {
+        node.scrollTop = 0;
+      });
+      await frames();
+      // A direct scroll reproduces scrollbar dragging without depending on
+      // macOS's overlay-scrollbar preference; wheel input covers native scrolling.
+      await menu.evaluate((node) => {
+        node.scrollTop = node.scrollHeight;
+      });
+      await assertEndpoint();
+      await menu.evaluate((node) => {
+        node.scrollTop -= 120;
+      });
+      await frames();
+      const box = await menu.boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.wheel(0, 120);
+      await assertEndpoint();
+    };
+    for (let attempt = 0; attempt < 3; attempt += 1) await scrollToEnd();
+
+    const original = await menu.boundingBox();
+    const beforeOuterScroll = await menu.evaluate((node) => node.scrollTop);
+    const cssLimit = await menu.evaluate(
+      () =>
+        24 *
+        Number.parseFloat(getComputedStyle(document.documentElement).fontSize),
+    );
+    expect(original.height).toBeLessThanOrEqual(cssLimit);
+    await page.locator('#source-scroll').evaluate((node) => {
+      node.scrollTop = 60;
+    });
+    await frames();
+    const moved = await menu.boundingBox();
+    expect(Math.abs(moved.y - original.y)).toBeGreaterThan(20);
+    const afterOuterScroll = await menu.evaluate((node) => ({
+      top: node.scrollTop,
+      end: node.scrollHeight - node.clientHeight,
+    }));
+    expect(
+      Math.abs(
+        afterOuterScroll.top -
+          Math.min(beforeOuterScroll, afterOuterScroll.end),
+      ),
+    ).toBeLessThanOrEqual(1);
+    await scrollToEnd();
+
+    const beforeResize = await menu.evaluate((node) => node.scrollTop);
+    await page.setViewportSize({ width: 600, height: 520 });
+    await frames();
+    const resized = await menu.boundingBox();
+    expect(resized.x).toBeGreaterThanOrEqual(8);
+    expect(resized.y).toBeGreaterThanOrEqual(8);
+    expect(resized.x + resized.width).toBeLessThanOrEqual(592);
+    expect(resized.y + resized.height).toBeLessThanOrEqual(512);
+    const afterResize = await menu.evaluate((node) => ({
+      top: node.scrollTop,
+      end: node.scrollHeight - node.clientHeight,
+    }));
+    expect(
+      Math.abs(afterResize.top - Math.min(beforeResize, afterResize.end)),
+    ).toBeLessThanOrEqual(1);
+    await scrollToEnd();
+    await last.click();
+    expect(await page.evaluate(() => window.sourceSelections)).toEqual([
+      { value: 'source-50', text: 'Source: 50' },
+    ]);
+    await expect(menu).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await page.evaluate(() => window.cleanupSources());
+  });
+}
+
 test('Tab and Shift+Tab leave a dropdown from its stable trigger origin', async ({
   page,
 }) => {

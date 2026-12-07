@@ -312,6 +312,7 @@ describe('dropdown menus', () => {
       width: 200,
       height: 160,
     });
+    Object.defineProperty(menu, 'scrollHeight', { value: 160 });
     trigger.click();
     expect(menu.getAttribute('data-oj-placement')).toBe('top');
     expect(Number.parseFloat(menu.style.left)).toBeLessThanOrEqual(
@@ -322,6 +323,29 @@ describe('dropdown menus', () => {
     cleanup();
     expect(menu.getAttribute('style')).toBe('color: red;');
     expect(menu.hasAttribute('data-oj-placement')).toBe(false);
+  });
+
+  it('ignores internal scrolls, repositions for ancestor scrolling and resize, and releases those listeners', () => {
+    const root = mount(menuMarkup);
+    const trigger = root.querySelector('[data-oj-dropdown-trigger]');
+    const menu = root.querySelector('[data-oj-dropdown-menu]');
+    menu.setAttribute('style', 'color: red;');
+    const cleanup = owned(initDropdowns(root));
+    const anchor = vi.spyOn(trigger, 'getBoundingClientRect');
+    trigger.click();
+    anchor.mockClear();
+    menu.dispatchEvent(new Event('scroll'));
+    menu.querySelector('[role="menuitem"]').dispatchEvent(new Event('scroll'));
+    expect(anchor).not.toHaveBeenCalled();
+    root.dispatchEvent(new Event('scroll'));
+    window.dispatchEvent(new Event('resize'));
+    document.dispatchEvent(new Event('scroll'));
+    expect(anchor).toHaveBeenCalledTimes(3);
+    cleanup();
+    expect(menu.getAttribute('style')).toBe('color: red;');
+    root.dispatchEvent(new Event('scroll'));
+    window.dispatchEvent(new Event('resize'));
+    expect(anchor).toHaveBeenCalledTimes(3);
   });
 
   it('opens on click, supplies ARIA state, focuses the first item, and emits events', () => {
