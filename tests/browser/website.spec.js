@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { PRODUCT_ACCENTS, resolveAccent } from '../../.storybook/accents.js';
 
 const load = async (page) => {
   await page.goto('/tests/website-fixtures.html');
@@ -12,22 +13,20 @@ test('website sections remain accessible with all accent presets', async ({
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await load(page);
-  for (const accent of [
-    '#22c55e',
-    '#7d34c5',
-    '#3b82f6',
-    '#f97316',
-    '#ef4444',
-  ]) {
-    await page.evaluate(
-      (value) =>
-        document.documentElement.style.setProperty('--oj-accent', value),
-      accent,
-    );
-    const result = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-    expect(result.violations).toEqual([]);
+  for (const theme of ['dark', 'light']) {
+    for (const preset of PRODUCT_ACCENTS) {
+      await page.evaluate(
+        ({ theme, accent }) => {
+          document.documentElement.dataset.ojTheme = theme;
+          document.documentElement.style.setProperty('--oj-accent', accent);
+        },
+        { theme, accent: resolveAccent(preset.value, theme) },
+      );
+      const result = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(result.violations).toEqual([]);
+    }
   }
   await expect(page.getByRole('list')).toHaveCount(2);
   await expect(page.locator('.oj-steps').getByRole('listitem')).toHaveCount(4);
@@ -78,6 +77,7 @@ test('video preview plays when visible and keyboard pause persists after re-entr
   const video = card.locator('video');
   await expect(card).toHaveAttribute('data-oj-video-state', 'paused');
   await video.scrollIntoViewIfNeeded();
+  await expect(video).toBeInViewport({ ratio: 0.5 });
   await expect(card).toHaveAttribute('data-oj-video-state', 'playing');
   const pause = card.getByRole('button', { name: 'Pause preview' });
   await pause.focus();
@@ -86,7 +86,9 @@ test('video preview plays when visible and keyboard pause persists after re-entr
   await expect(play).toBeFocused();
   await expect(card).toHaveAttribute('data-oj-video-state', 'paused');
   await page.evaluate(() => scrollTo(0, 0));
+  await expect(video).not.toBeInViewport();
   await video.scrollIntoViewIfNeeded();
+  await expect(video).toBeInViewport({ ratio: 0.5 });
   await expect(card).toHaveAttribute('data-oj-video-state', 'paused');
   await play.press('Space');
   await expect(card).toHaveAttribute('data-oj-video-state', 'playing');
@@ -94,6 +96,7 @@ test('video preview plays when visible and keyboard pause persists after re-entr
     card.getByRole('button', { name: 'Pause preview' }),
   ).toBeFocused();
   await page.evaluate(() => scrollTo(0, 0));
+  await expect(video).not.toBeInViewport();
   await expect(card).toHaveAttribute('data-oj-video-state', 'paused');
 });
 

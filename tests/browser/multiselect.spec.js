@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { PRODUCT_ACCENTS, resolveAccent } from '../../.storybook/accents.js';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/tests/fixtures.html');
@@ -279,25 +280,26 @@ test('long lists keep their scroll position and expose the last option and reset
 test('open and filtered states pass accessibility checks for all accents', async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.locator('.oj-multiselect-trigger').click();
-  for (const accent of [
-    '#22c55e',
-    '#7d34c5',
-    '#3b82f6',
-    '#f97316',
-    '#ef4444',
-  ]) {
-    await page.evaluate(
-      (value) =>
-        document.documentElement.style.setProperty('--oj-accent', value),
-      accent,
-    );
-    await page.getByRole('checkbox', { name: 'Research', exact: true }).check();
-    const result = await new AxeBuilder({ page })
-      .include('#multiselect-demo')
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-    expect(result.violations).toEqual([]);
+  for (const theme of ['dark', 'light']) {
+    for (const preset of PRODUCT_ACCENTS) {
+      await page.evaluate(
+        ({ theme, accent }) => {
+          document.documentElement.dataset.ojTheme = theme;
+          document.documentElement.style.setProperty('--oj-accent', accent);
+        },
+        { theme, accent: resolveAccent(preset.value, theme) },
+      );
+      await page
+        .getByRole('checkbox', { name: 'Research', exact: true })
+        .check();
+      const result = await new AxeBuilder({ page })
+        .include('#multiselect-demo')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(result.violations).toEqual([]);
+    }
   }
   await page.getByRole('searchbox', { name: 'Search options' }).fill('unknown');
   expect(

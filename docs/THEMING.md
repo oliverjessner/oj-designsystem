@@ -121,7 +121,31 @@ Load the library first, then set the app accent:
 }
 ```
 
-The theme controller keeps this value intact. Hover/active backgrounds, soft/subtle fills, borders, readable accent text and primary-button foreground derive from it. Relative-color luminance chooses a dark or light primary foreground. Semantic success/warning/danger/info remain independent of branding, with readable colors for each theme.
+The theme controller changes `data-oj-theme` and keeps consumer-supplied accent properties intact. Hover/active backgrounds, soft/subtle fills, borders, readable accent text and primary-button foreground derive from the current `--oj-accent`. Relative-color luminance chooses a dark or light primary foreground. Semantic success/warning/danger/info remain independent of branding, with readable colors for each theme.
+
+### Storybook product presets
+
+The Accent toolbar uses the shared presets in `.storybook/accents.js`. Selecting a product sets `--oj-accent` on the story container, so every story uses the existing derived color tokens. Changing the Theme toolbar or a canvas theme toggle also resolves the selected product's matching theme variant.
+
+| Product         | Dark      | Light     |
+| --------------- | --------- | --------- |
+| BulkPixel       | `#22C55E` | `#22C55E` |
+| Pitchary        | `#4D8DFF` | `#4D8DFF` |
+| NO BULLSHIT RSS | `#FEDD3E` | `#FEDD3E` |
+| PineFetch       | `#5AF4D4` | `#007D68` |
+
+Applications can use the same theme-specific branding through CSS. For PineFetch, load this after the library stylesheet:
+
+```css
+:root {
+  --oj-accent: #5af4d4;
+}
+:root[data-oj-theme='light'] {
+  --oj-accent: #007d68;
+}
+```
+
+`initTheme()` continues to manage the scheme and preference; these selectors choose the corresponding accent when the root theme changes. The generic controller does not need app names or product presets.
 
 A theme scope recomputes dependent properties with its own accent:
 

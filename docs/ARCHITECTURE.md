@@ -4,7 +4,7 @@
 
 - `src/css`: tokens, local font rules, a scoped reset/base, typography, layout and component modules. `styles.css` includes all foundations/components and Font Awesome; individual tokens/fonts/icons exports are available.
 - `src/js`: side-effect-free ESM behaviors. Initialization is explicit, scoped, idempotent and reversible. Native HTML handles forms, segmented radios, details/accordion and modal dialogs.
-- `stories`: framework-independent HTML stories, patterns, desktop/editorial examples and the five accent presets.
+- `stories`: framework-independent HTML stories, patterns, desktop/editorial examples and shared product accent presets.
 - `scripts`: esbuild bundling/minification, deterministic asset/license copies, distribution checks and real packed-package consumer verification.
 - `tests`: public behavior in jsdom and real browser keyboard/accessibility/responsive checks.
 - `docs`: API, theming, source audit, migration and agent reference. Consumer application layout, routing and business rules remain outside the library.
