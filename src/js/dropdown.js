@@ -78,21 +78,25 @@ function setup(container) {
     menu.style.left = '0px';
     menu.style.top = '0px';
     menu.style.maxWidth = `${maxWidth}px`;
-    menu.style.maxHeight = `${Math.max(0, window.innerHeight - padding * 2)}px`;
     menu.style.overflowY = 'auto';
     if (menu.getBoundingClientRect().width > maxWidth)
       menu.style.minWidth = '0px';
     const anchor = trigger.getBoundingClientRect();
-    const box = menu.getBoundingClientRect();
+    // Measure clipped content without enlarging the live scrollport: growing
+    // maxHeight for measurement clamps scrollTop before the final size is set.
+    const contentHeight =
+      menu.scrollHeight + menu.offsetHeight - menu.clientHeight;
     const below = Math.max(
       0,
       window.innerHeight - anchor.bottom - gap - padding,
     );
     const above = Math.max(0, anchor.top - gap - padding);
-    const onTop = box.height > below && above > below;
+    const onTop = contentHeight > below && above > below;
     const available = onTop ? above : below;
-    menu.style.maxHeight = `${available}px`;
-    const height = Math.min(box.height, available);
+    // CSS combines available space with its own rem/dvh height limits.
+    menu.style.setProperty('--oj-menu-available-block-size', `${available}px`);
+    const box = menu.getBoundingClientRect();
+    const height = box.height;
     const top = onTop ? anchor.top - gap - height : anchor.bottom + gap;
     menu.style.left = `${Math.max(padding, Math.min(anchor.left, window.innerWidth - box.width - padding))}px`;
     menu.style.top = `${Math.max(padding, Math.min(top, window.innerHeight - height - padding))}px`;
@@ -239,7 +243,17 @@ function setup(container) {
     cleanup,
   );
   listen(document.defaultView, 'resize', position, cleanup);
-  listen(document.defaultView, 'scroll', position, cleanup, true);
+  listen(
+    document.defaultView,
+    'scroll',
+    (event) => {
+      // Capture is needed for scrolling ancestors, but not the menu itself or
+      // nested scrollable content: those do not move the trigger.
+      if (!event.composedPath().includes(menu)) position();
+    },
+    cleanup,
+    true,
+  );
   cleanup.push(() => close(false, false));
   cleanup.push(() => document.defaultView.clearTimeout(searchTimer));
   return cleanupAll(cleanup);

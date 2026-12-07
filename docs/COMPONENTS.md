@@ -267,6 +267,8 @@ Purpose: panel navigation. `initTabs(root)` links tabs/panels, maintains selecti
 
 Purpose: a small action menu. `initDropdowns(root)` manages the trigger's expanded state, keyboard opening, Arrow keys, Home/End, typeahead, Escape, outside click and return focus. Disabled actions are skipped. `oj:select` includes `{ item, value }`; the consumer reacts to the action. `.oj-menu-divider` can style an `hr`; `.oj-menu-item-danger` identifies a destructive action. Use ordinary link navigation for site navigation rather than claiming a menu role without menu behavior. Context-menu triggering and menu data logic are outside the current API.
 
+Long menus retain their internal scroll offset while the trigger stays in place. The initializer combines available viewport space with `.oj-menu`'s 24rem/viewport height limits through the runtime-owned `--oj-menu-available-block-size` property. Outer scrolling and resize still update placement. Keep the shared menu CSS when using the initializer; cleanup restores authored styles. See **Components/Dropdown → Long List** for scrollbar, wheel and keyboard checks with 50 entries.
+
 ### Tooltip
 
 ```html

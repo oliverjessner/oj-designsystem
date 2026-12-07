@@ -77,6 +77,8 @@ Explicit nested `[data-oj-theme]` scopes are boundaries. Initialize a nested sco
 
 Click or Enter/Space opens. Down/Up on the trigger opens at first/last enabled item; menu Up/Down/Home/End moves focus, character typing searches items. Escape closes and returns focus; outside click closes without stealing focus; Tab closes while preserving natural navigation. Item click emits `oj:select` with `{ item, value }`; `preventDefault()` keeps the menu open. Consumers manage checkbox/radio menu state and execute actions. `oj:open`/`oj:close`: `{ trigger, menu }`. For ordinary site navigation use native links, not menu roles.
 
+Long menus scroll internally without repositioning or resetting their scroll offset. Ancestor/page scrolling and window resize reposition the open menu; its final height respects both the available trigger-side space and the stylesheet's 24rem/viewport limits. `--oj-menu-available-block-size` is an initializer-owned inline constraint combined by `.oj-menu`, not an application setting. Cleanup restores the authored inline style and removes all owned listeners. See **Components/Dropdown → Long List** for a 50-item example.
+
 ## App headers
 
 `initAppHeaders(root?)` enhances `[data-oj-app-header]` using the [public AppHeader markup](COMPONENTS.md#app-header). It is included in `initOJ` and returns an owned cleanup function, like the other initializers.

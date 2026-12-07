@@ -24,3 +24,45 @@ Actions.play = async ({ canvasElement }) => {
   await expect(trigger).toHaveFocus();
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 };
+
+export const LongList = story(
+  `<div style="padding-block-start: 12rem; min-block-size: 32rem">
+    <div class="oj-dropdown" data-oj-dropdown>
+      <button class="oj-button oj-button-secondary" type="button" data-oj-dropdown-trigger>Source: All ${icon('chevron-down')}</button>
+      <div class="oj-menu" data-oj-dropdown-menu role="menu" aria-label="Example sources" hidden>
+        ${Array.from(
+          { length: 50 },
+          (_, index) =>
+            `<button class="oj-menu-item" type="button" role="menuitem" data-oj-value="source-${index + 1}">Source: ${String(index + 1).padStart(2, '0')}</button>`,
+        ).join('')}
+      </div>
+    </div>
+    <p class="oj-helper" role="status" data-oj-example-selection>No source selected.</p>
+  </div>`,
+  '50 example sources with a trigger below the top edge. Scroll or drag the scrollbar to Source: 50, release it, then resize or scroll the page. The final row must stay reachable. Home/End and Escape retain normal menu behavior.',
+  (root) => {
+    const dropdown = root.querySelector('[data-oj-dropdown]');
+    const feedback = root.querySelector('[data-oj-example-selection]');
+    const select = ({ detail }) => {
+      feedback.textContent = `Selected ${detail.item.textContent}.`;
+    };
+    dropdown.addEventListener('oj:select', select);
+    return () => dropdown.removeEventListener('oj:select', select);
+  },
+);
+
+LongList.play = async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  const trigger = canvas.getByRole('button', { name: 'Source: All' });
+  await waitFor(() => expect(trigger).toHaveAttribute('aria-haspopup', 'menu'));
+  await userEvent.click(trigger);
+  await userEvent.keyboard('{End}');
+  await expect(
+    canvas.getByRole('menuitem', { name: 'Source: 50' }),
+  ).toHaveFocus();
+  await userEvent.keyboard('{Enter}');
+  await expect(canvas.getByRole('status')).toHaveTextContent(
+    'Selected Source: 50.',
+  );
+  await expect(trigger).toHaveFocus();
+};
