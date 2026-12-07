@@ -225,8 +225,10 @@ test('mouse selection skips action text and still selects informative content', 
     ['#accordion-content', 'Documentation'],
     ['#segment-description', 'Format'],
     ['#dropzone-description', 'Description'],
-    ['#check-description', 'Explanation'],
-    ['#switch-description', 'Details'],
+    // Native labels forward double-click activation to their input in WebKit.
+    // A drag checks actual text selection without triggering that activation.
+    ['#check-description', 'Explanation', 'drag'],
+    ['#switch-description', 'Details', 'drag'],
   ];
   for (const [selector, text, gesture] of information) {
     expect(await selectWord(page, selector, gesture), selector).toBe(text);
