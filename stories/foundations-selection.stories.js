@@ -15,15 +15,21 @@ export const ControlsAndContent = story(
         <button type="button" class="oj-tag" aria-pressed="true">Selected filter</button>
         <a class="oj-tag" href="#selection-content-title">Content destination</a>
       </div>
-      <label class="oj-check">
-        <input class="oj-checkbox" type="checkbox" aria-describedby="selection-check-help" />
-        <span>Preserve metadata <span class="oj-helper" id="selection-check-help">This supporting description can be selected and copied.</span></span>
-      </label>
-      <label class="oj-switch">
-        <input type="checkbox" role="switch" aria-describedby="selection-switch-help" />
-        <span class="oj-switch-track" aria-hidden="true"></span>
-        <span>Watch output folder <span class="oj-helper" id="selection-switch-help">Folder changes are inspected locally.</span></span>
-      </label>
+      <div class="oj-field">
+        <label class="oj-check">
+          <input class="oj-checkbox" type="checkbox" aria-describedby="selection-check-help" />
+          <span>Preserve metadata</span>
+        </label>
+        <p class="oj-helper" id="selection-check-help">This supporting description can be selected and copied.</p>
+      </div>
+      <div class="oj-field">
+        <label class="oj-switch">
+          <input type="checkbox" role="switch" aria-describedby="selection-switch-help" />
+          <span class="oj-switch-track" aria-hidden="true"></span>
+          <span>Watch output folder</span>
+        </label>
+        <p class="oj-helper" id="selection-switch-help">Folder changes are inspected locally.</p>
+      </div>
       <fieldset class="oj-field">
         <legend class="oj-label">Metadata mode</legend>
         <label class="oj-check"><input class="oj-radio" type="radio" name="selection-metadata" value="original" checked /> Preserve original values</label>

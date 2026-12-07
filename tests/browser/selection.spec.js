@@ -12,17 +12,23 @@ const markup = `
       </button>
       <button class="oj-tab" role="tab" data-control="tab">Overview</button>
     </div>
-    <label class="oj-check" data-control="checkbox">
-      <input class="oj-checkbox" type="checkbox" />
-      <span>Checkword <span class="oj-helper" id="check-description">Explanation</span></span>
-    </label>
+    <div class="oj-field">
+      <label class="oj-check" data-control="checkbox">
+        <input class="oj-checkbox" type="checkbox" aria-describedby="check-description" />
+        <span>Checkword</span>
+      </label>
+      <p class="oj-helper" id="check-description">Explanation</p>
+    </div>
     <label class="oj-check" data-control="radio">
       <input class="oj-radio" type="radio" name="selection-mode" />Radioword
     </label>
-    <label class="oj-switch" data-control="switch">
-      <input type="checkbox" /><span class="oj-switch-track" aria-hidden="true"></span>
-      <span>Switchword <span class="oj-helper" id="switch-description">Details</span></span>
-    </label>
+    <div class="oj-field">
+      <label class="oj-switch" data-control="switch">
+        <input type="checkbox" aria-describedby="switch-description" /><span class="oj-switch-track" aria-hidden="true"></span>
+        <span>Switchword</span>
+      </label>
+      <p class="oj-helper" id="switch-description">Details</p>
+    </div>
     <fieldset class="oj-segmented">
       <legend id="segment-description">Format</legend>
       <label data-control="segment"><input type="radio" name="selection-format" checked /><span>JSON</span></label>
@@ -225,14 +231,16 @@ test('mouse selection skips action text and still selects informative content', 
     ['#accordion-content', 'Documentation'],
     ['#segment-description', 'Format'],
     ['#dropzone-description', 'Description'],
-    // Native labels forward double-click activation to their input in WebKit.
-    // A drag checks actual text selection without triggering that activation.
     ['#check-description', 'Explanation', 'drag'],
     ['#switch-description', 'Details', 'drag'],
   ];
   for (const [selector, text, gesture] of information) {
     expect(await selectWord(page, selector, gesture), selector).toBe(text);
   }
+  await expect(
+    page.locator('[data-control="checkbox"] input'),
+  ).not.toBeChecked();
+  await expect(page.locator('[data-control="switch"] input')).not.toBeChecked();
   expect(await selectWord(page, '#plain-content', 'drag')).toBe('Paragraph');
   expect(await selectWord(page, '[data-control="button"]', 'drag')).toBe('');
   await page.locator('#tooltip-host').focus();
