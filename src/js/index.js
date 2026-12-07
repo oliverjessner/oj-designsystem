@@ -5,6 +5,7 @@ export { initTabs } from './tabs.js';
 export { initDropdowns } from './dropdown.js';
 export { createMultiselect } from './multiselect.js';
 export { createAboutPanel } from './about-panel.js';
+export { createAboutModal } from './about-modal.js';
 export { initTooltips } from './tooltip.js';
 export { initCountUps } from './count-up.js';
 export { initVideoPreviews } from './video-preview.js';

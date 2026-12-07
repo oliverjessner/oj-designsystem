@@ -1,0 +1,29 @@
+.oj-about-modal {
+  inline-size: min(30rem, calc(100vw - var(--oj-space-8)));
+  padding: var(--oj-space-5);
+}
+.oj-about-modal .oj-about-panel {
+  max-inline-size: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.oj-about-modal .oj-about-panel-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.oj-about-modal .oj-about-panel-action {
+  inline-size: 100%;
+}
+@media (max-width: 30rem) {
+  .oj-about-modal {
+    inline-size: calc(100vw - var(--oj-space-4));
+  }
+  .oj-about-modal .oj-about-panel-actions {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

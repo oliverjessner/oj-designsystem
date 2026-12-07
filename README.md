@@ -113,6 +113,8 @@ Prose is opt-in and uses a readable 68ch measure. Big Numbers sections use `oj-b
 
 Use `createAboutPanel({ appName, version, onOpenExternal })` for app information with optional logo, description, author, license, website and source code. It uses literal text and host-owned callbacks. See the [API](docs/JS-API.md#about-panels) and [Tauri About-window integration](docs/TAURI-ABOUT.md).
 
+Use `createAboutModal({ appName, version, accent, onOpenExternal })` for the complete shared About dialog. Mount `node`, call `open(trigger)`, and `dispose()` before removal. It owns the single frame, borderless content, fixed Website / Source code / Close buttons, Light/Dark appearance, Escape and focus return. See the [modal API](docs/JS-API.md#about-modals).
+
 The consumer chooses page structure, branding, routes and navigation content. [JEKYLL](docs/JEKYLL.md) explains static asset copying with no Node runtime. Tauri/Electron need only their normal local bundler/assets, with no native-library assumptions in this package.
 
 ## Storybook and development

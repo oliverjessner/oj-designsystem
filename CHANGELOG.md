@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add `createAboutModal` with a single outer frame, borderless metadata, fixed shared actions, local accent, native Escape/focus return and responsive Light/Dark stories and tests for Pitchary, BulkPixel and NO BULLSHIT RSS.
+
 ## 1.0.0
 
 - Keep long dropdowns scrollable to the final item without position-induced scroll resets, while preserving CSS height limits.

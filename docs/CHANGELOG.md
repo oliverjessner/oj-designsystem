@@ -1,4 +1,8 @@
-# 1.0.0
+# Unreleased
+
+- Add `createAboutModal` with one frame, borderless content, fixed Website / Source code / Close actions, host metadata/link handling, Light/Dark themes and narrow-window keyboard/accessibility coverage.
+
+# 1.0.1
 
 - Keep long dropdowns scrollable to the final item without position-induced scroll resets, while preserving CSS height limits.
 

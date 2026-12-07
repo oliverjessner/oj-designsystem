@@ -691,6 +691,18 @@ The accessible name stays stable and `aria-pressed="true"` means dark mode is ac
 
 Set `data-oj-theme="light"` or `data-oj-theme="dark"` on a root to use the complete semantic palette. `initTheme` handles saved choice, system preference and cross-window synchronization; it is separate from `initOJ`. Place `oj-designsystem/theme-init.js` before the stylesheet to restore the initial root scheme before paint. Nested explicit theme scopes stay independent, and product accents remain configured through `--oj-accent`. See [Theming](THEMING.md#minimal-integration), [JavaScript API](JS-API.md#themes) and **Foundations/Theme → Light, Dark, Toggle**.
 
+## About modal
+
+Use `createAboutModal(config)` for a complete application About dialog. Pitchary, BulkPixel and NO BULLSHIT RSS share the same structure, spacing and actions. Supply only the logo, literal metadata, optional accent and external-link callback; the factory creates and owns the whole dialog. Mount the returned `node` within the application's theme scope, then call `open(trigger)`.
+
+- One `.oj-dialog.oj-about-modal` outer frame, 30rem maximum width, shared 1px border, radius, shadow and 20px padding at default text size.
+- A borderless `.oj-about-panel` inside it: no inner frame, padding, background or shadow. The content uses the panel's shared 16px section gaps and 8px metadata/action gaps.
+- Fixed action order: **Website**, **Source code**, **Close**. Missing links omit only their button. All actions use equal-width `oj-button oj-button-secondary` controls with the same sizing and focus states; external links use Font Awesome's external-link icon, Close uses its xmark icon. There is no separate titlebar action.
+- Close receives initial focus. Native Tab/Shift+Tab stay within the modal; Escape or Close closes it and restores the opener. Long text wraps and the dialog scrolls in short windows. At viewport widths up to 30rem, buttons become full-width rows in the same order.
+- Light/Dark tokens inherit from the containing scope, including live changes. Optional `accent` applies only `--oj-accent` on this dialog; semantic colors remain independent. Metadata stays selectable, while buttons use the shared control selection policy.
+
+Use the factory instead of composing another panel inside a dialog. `createAboutPanel` remains available for embedded information or a separate native host window. [Full configuration and lifecycle API](JS-API.md#about-modals). Storybook: **Components/AboutModal → BulkPixel, Pitchary, NO BULLSHIT RSS, Light, Dark, Minimal, Long Text**. The stories preview links locally and use illustrative version snapshots; installed version metadata comes from each host.
+
 ## About panel
 
 `createAboutPanel(config)` creates a compact application information panel using native headings, a definition list, the existing panel, version badge and buttons. It inherits the surrounding Light/Dark theme and `--oj-accent`; application metadata and external-opening policy come from the host.

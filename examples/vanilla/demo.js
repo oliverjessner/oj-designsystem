@@ -1,4 +1,4 @@
-import { confirmDialog, toast } from 'oj-designsystem';
+import { confirmDialog, createAboutModal, toast } from 'oj-designsystem';
 
 const starterFiles = [
   { name: 'article-header.jpg', type: 'JPEG', size: 843776 },
@@ -164,6 +164,24 @@ export function setupTool(root) {
     },
     options,
   );
+  const about = createAboutModal({
+    appName: 'Batch preview',
+    description: 'The vanilla oj-designsystem package consumer example.',
+    website: 'https://github.com/oliverjessner/oj-designsystem#readme',
+    sourceCode: 'https://github.com/oliverjessner/oj-designsystem',
+    onOpenExternal: (url) => notify(`Requested URL: ${url}`),
+  });
+  root.append(about.node);
+  const aboutTrigger = get('[data-oj-example-about]');
+  aboutTrigger.addEventListener(
+    'click',
+    () => about.open(aboutTrigger),
+    options,
+  );
   render();
-  return () => listeners.abort();
+  return () => {
+    listeners.abort();
+    about.dispose();
+    about.node.remove();
+  };
 }

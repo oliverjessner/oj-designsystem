@@ -12,6 +12,7 @@ import {
   initAppHeaders,
   createMultiselect,
   createAboutPanel,
+  createAboutModal,
   initTooltips,
   initDialogs,
   initCountUps,
@@ -131,6 +132,48 @@ Optional strings are trimmed and absent/null/blank values are omitted. `appName`
 The factory uses literal text for app information and labels, local/shared CSS, semantic definition-list markup and native keyboard-operable buttons. It imports no operating-system or Tauri APIs, reads no package version itself and never calls `window.open`. See [Component markup](COMPONENTS.md#about-panel) and the [Tauri About window](TAURI-ABOUT.md) for a host integration.
 
 `oj:openerror` bubbles from `node` when an opener throws or rejects: `{ url, error }`. Handle it in the application when feedback is needed. `dispose()` is idempotent and removes only the owned action handlers; the node remains available for host removal. Errors from an already pending opener are ignored after disposal. The component has no automatic mounting or global state.
+
+## About modals
+
+`createAboutModal(config)` returns an unmounted `{ node, open, close, dispose }`. It owns its native dialog behavior and needs no `initOJ` call. Use this complete composition for Pitchary, BulkPixel and NO BULLSHIT RSS; apps supply content and external-opening policy, with no app-specific modal markup or button CSS.
+
+```js
+import { createAboutModal } from 'oj-designsystem';
+
+const about = createAboutModal({
+  ...appInfo, // appName, logo, version, description, author, license, website, sourceCode
+  accent: '#4D8DFF',
+  onOpenExternal: openExternal, // (url) => void | Promise<void>, supplied by the host
+});
+container.append(about.node); // Keep it inside the app's theme scope, outside other dialogs.
+const showAbout = () => about.open(aboutButton);
+aboutButton.addEventListener('click', showAbout);
+
+// When disposing the host view:
+function disposeAbout() {
+  aboutButton.removeEventListener('click', showAbout);
+  about.dispose();
+  about.node.remove();
+}
+```
+
+| Option                                        | Contract                                                                                                                                           |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `appName`                                     | Required nonempty string; native h2 and accessible dialog name.                                                                                    |
+| `logo`, `logoAlt`                             | Optional host image source and alternative text; 64 × 64px, empty alt by default beside the name.                                                  |
+| `version`, `description`, `author`, `license` | Optional literal strings; trimmed, with absent/null/blank fields omitted.                                                                          |
+| `website`, `sourceCode`                       | Optional absolute HTTP(S) URLs, validated as in AboutPanel. Missing URLs omit their action; Close always remains.                                  |
+| `onOpenExternal`                              | Required for configured URLs: `(url: string) => void \| Promise<void>`. No native navigation or global opener.                                     |
+| `accent`                                      | Optional nonempty CSS color, validated by the owner document's CSS parser and applied as local `--oj-accent`. Omit/null to inherit the app accent. |
+| `document`                                    | Optional owner document; defaults to `globalThis.document`.                                                                                        |
+
+Labels, heading level, icons, variants, sizing and order are fixed. `labels` and `headingLevel` are AboutPanel-only options. All configured links precede Close, in the order **Website → Source code → Close**. All three are native secondary buttons with the shared control height (36px at default desktop settings), equal widths and shared focus/hover/active states. Website and Source code use `fa-arrow-up-right-from-square`; Close uses `fa-xmark`. Icons are decorative. At widths up to 30rem, the buttons stack in the same order. No application presets or application metadata live in the runtime.
+
+`open(trigger?)` requires a connected node in a supported browser and returns the native `HTMLDialogElement`. It opens modally, focuses Close, and remembers `trigger` or the previously active element. Repeated opening while open is a no-op. The browser supplies inert background content, focus containment and Escape. Close, `close()`, and disposal close the dialog and restore focus to the connected opener. Each opening clears the previous native `returnValue`; Close/`close()` set it to `"close"`, Escape retains `""`. The dialog can be reopened until disposed. Calling `open()` after disposal throws.
+
+The dialog inherits its live Light/Dark scope, including while open; a local accent recomputes derived accent colors without changing semantic status colors. The native dialog owns the only frame and padding; the contained panel has no border, padding, background or shadow. Long values wrap, and short windows scroll the dialog so all actions stay reachable. See [component contract](COMPONENTS.md#about-modal) and **Components/AboutModal** for all three products, explicit Light/Dark, Minimal and Long Text examples.
+
+`oj:open` and `oj:close` bubble from `node` with `{ dialog, returnValue }`. `oj:openerror` bubbles through `node` from the contained panel with `{ url, error }` for synchronous or asynchronous host failures. `dispose()` is idempotent: it closes, restores focus, removes owned listeners, suppresses late opener failures and leaves the node for host removal. Another `initOJ` call cannot take ownership of the modal.
 
 ## Multiselect
 
