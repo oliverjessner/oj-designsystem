@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-oj-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About window example</title>
+  </head>
+  <body class="oj-app">
+    <main class="oj-container oj-stack oj-example-main">
+      <h1 class="oj-heading-1">About window example</h1>
+      <div class="oj-cluster">
+        <button
+          class="oj-button oj-button-secondary"
+          data-oj-example-about
+          type="button"
+        >
+          About
+        </button>
+        <button
+          class="oj-icon-button oj-theme-toggle"
+          data-oj-theme-toggle
+          type="button"
+          aria-label="Dark theme"
+          aria-pressed="true"
+        >
+          <i
+            class="fa-solid fa-sun"
+            data-oj-theme-icon="light"
+            aria-hidden="true"
+          ></i>
+          <i
+            class="fa-solid fa-moon"
+            data-oj-theme-icon="dark"
+            aria-hidden="true"
+          ></i>
+        </button>
+      </div>
+      <p
+        class="oj-helper oj-helper-error"
+        data-oj-example-status
+        role="alert"
+      ></p>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

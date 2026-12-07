@@ -4,6 +4,7 @@ export { initTheme, applyTheme, DEFAULT_THEME_STORAGE_KEY } from './theme.js';
 export { initTabs } from './tabs.js';
 export { initDropdowns } from './dropdown.js';
 export { createMultiselect } from './multiselect.js';
+export { createAboutPanel } from './about-panel.js';
 export { initTooltips } from './tooltip.js';
 export { initCountUps } from './count-up.js';
 export { initVideoPreviews } from './video-preview.js';

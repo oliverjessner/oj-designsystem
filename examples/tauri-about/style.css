@@ -1,0 +1,12 @@
+:root {
+  --oj-accent: #22c55e;
+}
+.oj-example-main {
+  padding-block: var(--oj-space-8);
+}
+.oj-example-about {
+  padding: var(--oj-space-6);
+}
+.oj-example-about > [role='alert']:not(:empty) {
+  margin-block-start: var(--oj-space-4);
+}

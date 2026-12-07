@@ -688,3 +688,65 @@ Use the existing native icon button with `oj-theme-toggle` and explicit `initThe
 The accessible name stays stable and `aria-pressed="true"` means dark mode is active. CSS displays the icon for the current scheme. Use native Enter/Space activation, retain the shared visible focus ring and keep both decorative icons hidden from assistive technology. Place the button in the AppHeader's final `.oj-app-header-actions` slot; multiple buttons in the same scope stay synchronized.
 
 Set `data-oj-theme="light"` or `data-oj-theme="dark"` on a root to use the complete semantic palette. `initTheme` handles saved choice, system preference and cross-window synchronization; it is separate from `initOJ`. Place `oj-designsystem/theme-init.js` before the stylesheet to restore the initial root scheme before paint. Nested explicit theme scopes stay independent, and product accents remain configured through `--oj-accent`. See [Theming](THEMING.md#minimal-integration), [JavaScript API](JS-API.md#themes) and **Foundations/Theme → Light, Dark, Toggle**.
+
+## About panel
+
+`createAboutPanel(config)` creates a compact application information panel using native headings, a definition list, the existing panel, version badge and buttons. It inherits the surrounding Light/Dark theme and `--oj-accent`; application metadata and external-opening policy come from the host.
+
+```js
+import { createAboutPanel } from 'oj-designsystem';
+
+function mountAbout(container, appInfo, openExternal) {
+  const about = createAboutPanel({
+    ...appInfo,
+    onOpenExternal: openExternal,
+  });
+  container.append(about.node);
+  return about; // call about.dispose() before removing its node
+}
+```
+
+Supply `appName` and whichever optional values the application knows: `logo`, `logoAlt`, `version`, `description`, `author`, `license`, `website`, `sourceCode`. Read the installed application's metadata before constructing the panel. Version and license are literal host-supplied values; the component does not infer them from the design-system package. Omitted, null or blank optional fields create no empty rows, image or action area. The four product stories use checked metadata snapshots; their callback displays the requested URL locally.
+
+The returned markup is a named `<section class="oj-panel oj-about-panel">` associated with its generated heading ID. Its public composition is:
+
+```html
+<section class="oj-panel oj-about-panel" aria-labelledby="about-title">
+  <div class="oj-about-panel-identity">
+    <img
+      class="oj-about-panel-logo"
+      src="/assets/app-icon.png"
+      width="64"
+      height="64"
+      alt=""
+    />
+    <h2 class="oj-heading-2 oj-about-panel-title" id="about-title">My app</h2>
+  </div>
+  <p class="oj-text oj-about-panel-description">Application description.</p>
+  <dl class="oj-about-panel-meta">
+    <div class="oj-about-panel-meta-row">
+      <dt>Version</dt>
+      <dd>
+        <span class="oj-badge oj-badge-accent oj-about-panel-version"
+          >1.0.0</span
+        >
+      </dd>
+    </div>
+  </dl>
+  <div class="oj-about-panel-actions">
+    <button
+      class="oj-button oj-button-secondary oj-about-panel-action"
+      type="button"
+    >
+      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      <span class="oj-about-panel-action-label">Website</span>
+    </button>
+  </div>
+</section>
+```
+
+Use the factory to attach the external-action handlers; this structural example alone does not open a destination. The logo is 64 × 64px at the default text size. It uses an empty `alt` beside the application name by default; `logoAlt` can supply additional useful information. `headingLevel` selects the native heading level (1–6, default 2). Metadata remains selectable and long values wrap. No information is placed inside an action button.
+
+Website and Source code are native buttons, activated by Enter, Space or pointer. They have no `href`, never navigate the app webview and never call a global browser opener. Provide an `onOpenExternal(url)` callback whenever either URL is configured; the host decides how to open the validated absolute HTTP(S) URL. Invalid destinations fail during configuration. Callback failures emit `oj:openerror` with `{ url, error }` for host feedback. Keep the shared visible focus ring and call `dispose()` before removing an owned panel.
+
+Configure the visible metadata/action labels through `labels.version`, `labels.author`, `labels.license`, `labels.website`, `labels.sourceCode`. Values and labels render literally; the factory never parses them as HTML. See the [JavaScript API](JS-API.md#about-panels), [Tauri About window](TAURI-ABOUT.md) and **Components/AboutPanel → BulkPixel, Pitchary, NO BULLSHIT RSS, PineFetch, Minimal, Long Text**.

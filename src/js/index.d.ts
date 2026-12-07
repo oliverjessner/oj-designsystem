@@ -23,6 +23,40 @@ export function applyTheme(root?: ThemeRoot, options?: ThemeOptions): Theme;
 export function initTheme(root?: ThemeRoot, options?: ThemeOptions): Cleanup;
 export function initTabs(root?: Scope): Cleanup;
 export function initDropdowns(root?: Scope): Cleanup;
+export interface AboutPanelLabels {
+  version?: string | null;
+  author?: string | null;
+  license?: string | null;
+  website?: string | null;
+  sourceCode?: string | null;
+}
+export interface AboutPanelConfig {
+  appName: string;
+  logo?: string | null;
+  /** Defaults to an empty alt value beside the application name. */
+  logoAlt?: string | null;
+  version?: string | null;
+  description?: string | null;
+  author?: string | null;
+  license?: string | null;
+  website?: string | null;
+  sourceCode?: string | null;
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+  labels?: AboutPanelLabels | null;
+  /** Required when website or sourceCode is configured. The host opens the URL. */
+  onOpenExternal?: (url: string) => void | Promise<void>;
+  document?: Document;
+}
+export interface AboutPanelHandle {
+  node: HTMLElement;
+  /** Release action listeners; the consumer retains the node and its content. */
+  dispose(): void;
+}
+export interface AboutPanelOpenErrorDetail {
+  url: string;
+  error: unknown;
+}
+export function createAboutPanel(config: AboutPanelConfig): AboutPanelHandle;
 export interface MultiselectOption {
   value: string;
   label: string;
