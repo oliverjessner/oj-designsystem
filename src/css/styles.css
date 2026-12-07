@@ -5,6 +5,7 @@
 @import './typography.css';
 @import './layout.css';
 @import './components/button.css';
+@import './components/theme-toggle.css';
 @import './components/forms.css';
 @import './components/panel.css';
 @import './components/navigation.css';

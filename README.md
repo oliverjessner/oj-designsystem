@@ -48,7 +48,7 @@ After importing the stylesheet:
 }
 ```
 
-Green `#22c55e`, purple `#7d34c5`, blue, orange and red are demonstrated in Storybook. Derived states and a luminance-based contrasting foreground follow automatically in current browsers. Semantic danger/success/warning/info remain independent. Default is dark; explicit scopes use `data-oj-theme="dark"`. See [THEMING](docs/THEMING.md) for public/derived tokens, nesting and support.
+Green `#22c55e`, purple `#7d34c5`, blue, orange and red are demonstrated in Storybook. Derived states and a luminance-based contrasting foreground follow automatically in current browsers. Semantic danger/success/warning/info remain independent. CSS defaults to dark; explicit scopes use `data-oj-theme="light"` or `data-oj-theme="dark"`. Call `initTheme()` for synchronized sun/moon toggles and a saved or system preference. The optional blocking `theme-init.js` restores the choice before first paint. See [THEMING](docs/THEMING.md) for public/derived tokens, nesting and support.
 
 ## Typography and icons
 

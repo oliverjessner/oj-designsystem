@@ -5,6 +5,8 @@ ESM, no automatic DOM work and no UI framework dependencies. Importing on a serv
 ```js
 import {
   initOJ,
+  initTheme,
+  applyTheme,
   initTabs,
   initDropdowns,
   initAppHeaders,
@@ -23,7 +25,27 @@ const cleanup = initOJ(document.querySelector('#workspace'));
 cleanup();
 ```
 
-All initializers accept an optional Document/Element root, include the root itself if it matches, return a cleanup function, and use component ownership to avoid duplicate listeners. Calling initialization again discovers new nodes. **Only the call that first initialized a component owns its cleanup**; a later no-op initialization cannot destroy earlier components. Cleanup restores original tab/menu attributes and visibility, removes generated tooltips, closes managed native dialogs, and permits reinitialization. Dialog cleanup closes a managed dialog even if it was already open when initialized. Keep the original cleanup handle for each mounted scope. Nested tabs/menus are isolated. Initialization does not observe DOM mutations automatically.
+All initializers accept an optional Document/Element root, include the root itself if it matches, return a cleanup function, and use component ownership to avoid duplicate listeners. Calling initialization again discovers new nodes. **Only the call that first initialized a component owns its cleanup**; a later no-op initialization cannot destroy earlier components. Cleanup restores original tab/menu attributes and visibility, removes generated tooltips, closes managed native dialogs, and permits reinitialization. Dialog cleanup closes a managed dialog even if it was already open when initialized. Keep the original cleanup handle for each mounted scope. Nested tabs/menus are isolated. Rerun initialization to discover newly mounted components; AppHeader layout and Theme toggle declarations observe changes inside their already owned scopes.
+
+## Themes
+
+`initTheme(root?, options?)` is an explicit, independent controller for `data-oj-theme="light|dark"` and native `[data-oj-theme-toggle]` buttons. It is separate from `initOJ` so ordinary component initialization never changes an application's theme preference.
+
+```js
+import { initTheme, applyTheme } from 'oj-designsystem';
+const cleanupTheme = initTheme(document, {
+  storageKey: 'oj-theme', // default; null disables storage
+  defaultTheme: 'system', // 'system' (default), 'light' or 'dark'
+});
+```
+
+The root is a Document (using its document element) or an Element, defaulting to the current document. Valid saved choices take priority over `defaultTheme`; invalid or unavailable storage falls back to the configured default. System mode tracks `prefers-color-scheme` until a user chooses. Native button click/Enter/Space switches theme, saves that explicit choice and synchronizes every owned toggle's `aria-pressed` state. The stable label `Dark theme` and `aria-pressed="true"` describe the active dark scheme. Controllers sharing a non-null key synchronize in the same page and across windows; clearing the saved key restores the default behavior. A null or different key keeps preferences independent.
+
+Explicit nested `[data-oj-theme]` scopes are boundaries. Initialize a nested scope separately for independent buttons, using `storageKey: null` or a distinct key as appropriate. Repeated initialization is owned and idempotent. Cleanup removes only its listeners and restores owned button attributes; it leaves the selected root theme intact. A later initialization may take ownership again.
+
+`applyTheme(root?, options?)` applies and returns the resolved `light` / `dark` value synchronously without registering a controller or writing storage. If that root already has a controller, its buttons are synchronized. For startup without a wrong-theme frame, place the public classic `oj-designsystem/theme-init.js` script before the stylesheet; it uses the same resolution and supports `data-oj-theme-storage-key` / `data-oj-theme-default` on the script. It does not expose a global object. The main ESM import remains side-effect-free. A complete copy-and-paste integration is in [Theming](THEMING.md#minimal-integration).
+
+`oj:themechange` bubbles from the controlled scope when its theme attribute changes: `{ theme: 'light' | 'dark', source: 'init' | 'toggle' | 'system' | 'storage' }`. Consumers can observe it for their own rendering; app accents and semantic status colors remain CSS-owned. `DEFAULT_THEME_STORAGE_KEY` exports the default `oj-theme` key.
 
 ## Tabs
 

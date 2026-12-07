@@ -25,10 +25,12 @@
     "./fonts.css": "./dist/fonts.css",
     "./fontawesome.css": "./dist/fontawesome.css",
     "./assets/*": "./dist/assets/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./theme-init.js": "./dist/theme-init.js"
   },
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./dist/theme-init.js"
   ],
   "files": [
     "dist",

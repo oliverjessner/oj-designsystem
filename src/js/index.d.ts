@@ -3,6 +3,24 @@ export type Cleanup = () => void;
 export type Scope = Document | Element | DocumentFragment | null;
 export function initOJ(root?: Scope): Cleanup;
 export function initAppHeaders(root?: Scope): Cleanup;
+export type Theme = 'light' | 'dark';
+export type ThemeRoot = Document | Element | null;
+export type ThemeChangeSource = 'init' | 'toggle' | 'system' | 'storage';
+export interface ThemeOptions {
+  /** Defaults to 'oj-theme'. Use null to disable persistence and storage sync. */
+  storageKey?: string | null;
+  /** Defaults to the system preference when no valid saved choice exists. */
+  defaultTheme?: 'system' | Theme;
+}
+export interface ThemeChangeDetail {
+  theme: Theme;
+  source: ThemeChangeSource;
+}
+export const DEFAULT_THEME_STORAGE_KEY: 'oj-theme';
+/** Apply a resolved theme synchronously before paint, without registering listeners. */
+export function applyTheme(root?: ThemeRoot, options?: ThemeOptions): Theme;
+/** Enhance toggles in one explicit scope; cleanup retains the current theme. */
+export function initTheme(root?: ThemeRoot, options?: ThemeOptions): Cleanup;
 export function initTabs(root?: Scope): Cleanup;
 export function initDropdowns(root?: Scope): Cleanup;
 export interface MultiselectOption {

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Theme integration verification</title>
+    <script src="/dist/theme-init.js"></script>
+    <link rel="stylesheet" href="/dist/styles.css" />
+  </head>
+  <body class="oj-app">
+    <script>
+      window.themeAtBody = document.documentElement.dataset.ojTheme;
+      window.themeStartupHistory = [window.themeAtBody];
+      new MutationObserver(() => {
+        window.themeStartupHistory.push(
+          document.documentElement.dataset.ojTheme,
+        );
+      }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-oj-theme'],
+      });
+      requestAnimationFrame(() => {
+        window.themeAtFirstFrame = document.documentElement.dataset.ojTheme;
+      });
+    </script>
+    <header class="oj-app-header" data-oj-app-header>
+      <a class="oj-app-header-brand" href="#workspace">
+        <img
+          class="oj-app-header-logo"
+          src="/stories/assets/pinefetch.png"
+          width="32"
+          height="32"
+          alt=""
+        />
+        <span class="oj-app-header-name">PineFetch</span>
+      </a>
+      <nav class="oj-app-header-nav" aria-label="Main navigation">
+        <div class="oj-nav" data-oj-app-header-links>
+          <a class="oj-nav-link" href="#workspace" aria-current="page"
+            ><i class="fa-solid fa-download" aria-hidden="true"></i
+            ><span>Download</span></a
+          >
+          <a class="oj-nav-link" href="#settings"
+            ><i class="fa-solid fa-gear" aria-hidden="true"></i
+            ><span>Settings</span></a
+          >
+        </div>
+        <div class="oj-dropdown oj-app-header-more" data-oj-dropdown hidden>
+          <button
+            class="oj-button oj-button-ghost"
+            type="button"
+            data-oj-dropdown-trigger
+          >
+            More <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div
+            class="oj-menu"
+            data-oj-dropdown-menu
+            aria-label="More navigation"
+            hidden
+          ></div>
+        </div>
+      </nav>
+      <div class="oj-app-header-actions">
+        <button
+          class="oj-icon-button oj-theme-toggle"
+          type="button"
+          id="theme-toggle-one"
+          data-oj-theme-toggle
+          aria-label="Dark theme"
+        >
+          <i
+            class="fa-solid fa-sun"
+            data-oj-theme-icon="light"
+            aria-hidden="true"
+          ></i>
+          <i
+            class="fa-solid fa-moon"
+            data-oj-theme-icon="dark"
+            aria-hidden="true"
+          ></i>
+        </button>
+      </div>
+    </header>
+    <main class="oj-container oj-stack" id="workspace">
+      <h1 class="oj-heading-1">Theme integration</h1>
+      <section class="oj-panel oj-stack" aria-label="Workspace">
+        <p>
+          Readable text and independent semantic status colors in either theme.
+        </p>
+        <div class="oj-inline">
+          <span class="oj-badge oj-badge-success">Ready</span>
+          <span class="oj-badge oj-badge-warning">Needs review</span>
+          <span class="oj-badge oj-badge-danger">Failed</span>
+        </div>
+        <div class="oj-field">
+          <label class="oj-label" for="theme-name">Project name</label>
+          <input class="oj-input" id="theme-name" placeholder="Name" />
+        </div>
+        <button class="oj-button oj-button-primary" type="button">
+          Save changes
+        </button>
+        <button
+          class="oj-icon-button oj-theme-toggle"
+          type="button"
+          id="theme-toggle-two"
+          data-oj-theme-toggle
+          aria-label="Dark theme"
+        >
+          <i
+            class="fa-solid fa-sun"
+            data-oj-theme-icon="light"
+            aria-hidden="true"
+          ></i>
+          <i
+            class="fa-solid fa-moon"
+            data-oj-theme-icon="dark"
+            aria-hidden="true"
+          ></i>
+        </button>
+      </section>
+    </main>
+    <script type="module">
+      import * as oj from '/dist/index.js';
+      window.oj = oj;
+      window.cleanupTheme = oj.initTheme();
+      window.cleanupOJ = oj.initOJ();
+    </script>
+  </body>
+</html>

@@ -14,18 +14,32 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
 });
 
-for (const [name, accent] of Object.entries(accents)) {
-  test(`AA component scan with ${name} accent`, async ({ page }) => {
-    await page.evaluate(
-      (value) =>
-        document.documentElement.style.setProperty('--oj-accent', value),
-      accent,
-    );
-    const result = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-    expect(result.violations).toEqual([]);
-  });
+for (const theme of ['dark', 'light']) {
+  for (const [name, accent] of Object.entries(accents)) {
+    test(`AA component scan in ${theme} with ${name} accent`, async ({
+      page,
+    }) => {
+      await page.evaluate(
+        ({ value, theme }) => {
+          document.documentElement.dataset.ojTheme = theme;
+          document.documentElement.style.setProperty('--oj-accent', value);
+        },
+        { value: accent, theme },
+      );
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((animation) => animation instanceof CSSTransition)
+            .map((animation) => animation.finished.catch(() => {})),
+        ),
+      );
+      const result = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(result.violations).toEqual([]);
+    });
+  }
 }
 
 test('tabs skip disabled items and move selection with keyboard', async ({
@@ -214,24 +228,29 @@ test('primary text maintains AA contrast through accent interaction states', asy
       );
     });
   const failures = [];
-  for (const [name, value] of Object.entries(accents)) {
-    await page.evaluate(
-      (accent) =>
-        document.documentElement.style.setProperty('--oj-accent', accent),
-      value,
-    );
-    await page.mouse.move(1, 1);
-    await button.evaluate((node) => node.blur());
-    const normal = await contrast();
-    await button.hover();
-    await page.waitForTimeout(200);
-    const hover = await contrast();
-    await page.mouse.down();
-    await page.waitForTimeout(200);
-    const active = await contrast();
-    await page.mouse.up();
-    for (const [state, ratio] of Object.entries({ normal, hover, active }))
-      if (ratio < 4.5) failures.push({ name, state, ratio });
+  for (const theme of ['dark', 'light']) {
+    await page.evaluate((value) => {
+      document.documentElement.dataset.ojTheme = value;
+    }, theme);
+    for (const [name, value] of Object.entries(accents)) {
+      await page.evaluate(
+        (accent) =>
+          document.documentElement.style.setProperty('--oj-accent', accent),
+        value,
+      );
+      await page.mouse.move(1, 1);
+      await button.evaluate((node) => node.blur());
+      const normal = await contrast();
+      await button.hover();
+      await page.waitForTimeout(200);
+      const hover = await contrast();
+      await page.mouse.down();
+      await page.waitForTimeout(200);
+      const active = await contrast();
+      await page.mouse.up();
+      for (const [state, ratio] of Object.entries({ normal, hover, active }))
+        if (ratio < 4.5) failures.push({ theme, name, state, ratio });
+    }
   }
   expect(failures).toEqual([]);
 });

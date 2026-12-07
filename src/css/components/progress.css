@@ -8,18 +8,18 @@
   border: 0;
   border-radius: var(--oj-radius-sm);
   background: var(--oj-surface-active);
-  accent-color: var(--oj-accent);
+  accent-color: var(--oj-accent-indicator);
 }
 .oj-progress::-webkit-progress-bar {
   background: var(--oj-surface-active);
   border-radius: var(--oj-radius-sm);
 }
 .oj-progress::-webkit-progress-value {
-  background: var(--oj-accent);
+  background: var(--oj-accent-indicator);
   border-radius: var(--oj-radius-sm);
 }
 .oj-progress::-moz-progress-bar {
-  background: var(--oj-accent);
+  background: var(--oj-accent-indicator);
   border-radius: var(--oj-radius-sm);
 }
 .oj-progress-indeterminate {
@@ -30,7 +30,7 @@
   display: block;
   inline-size: 35%;
   block-size: 100%;
-  background: var(--oj-accent);
+  background: var(--oj-accent-indicator);
   border-radius: var(--oj-radius-sm);
   animation: oj-progress-slide 1.2s var(--oj-ease) infinite alternate;
 }
