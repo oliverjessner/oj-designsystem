@@ -1,4 +1,5 @@
 export { initOJ } from './init.js';
+export { initAppHeaders } from './app-header.js';
 export { initTabs } from './tabs.js';
 export { initDropdowns } from './dropdown.js';
 export { createMultiselect } from './multiselect.js';

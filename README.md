@@ -68,7 +68,7 @@ Fonts/icons retain their own licenses: [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES
 
 Foundations: tokens, typography, links, divider, focus, motion, screenreader utility, subtle opt-in scrollbars and small layout primitives.
 
-Controls/content: button variants, icon buttons, every native input type, textarea/select, checkbox/radio/switch/range, radio segmented choices, panels, navigation/breadcrumb/pagination, tables/lists, badges/tags/status, metrics, alerts/messages, progress/spinner/skeleton, empty state, dropzone presentation, path/code and native details. Editorial: opt-in prose, article/project cards, metadata/byline, callout/blockquote, site header/footer.
+Controls/content: button variants, icon buttons, every native input type, textarea/select, checkbox/radio/switch/range, radio segmented choices, panels, app headers with responsive overflow navigation, navigation/breadcrumb/pagination, tables/lists, badges/tags/status, metrics, alerts/messages, progress/spinner/skeleton, empty state, dropzone presentation, path/code and native details. Editorial: opt-in prose, article/project cards, metadata/byline, callout/blockquote, site header/footer.
 
 [COMPONENTS](docs/COMPONENTS.md) documents purpose, markup, variants, states and accessibility. [INVENTORY](docs/INVENTORY.md) records shared/domain boundaries and source evidence; [MIGRATION](docs/MIGRATION.md) maps each consumer without changing it.
 
@@ -144,4 +144,4 @@ Native semantic elements, visible `:focus-visible`, labels/error associations, k
 
 [AI-AGENTS](docs/AI-AGENTS.md) is the short integration guide and cheat sheet. [ARCHITECTURE](docs/ARCHITECTURE.md) describes module boundaries and design principles.
 
-PATCH fixes bugs/visual details without breaking API; MINOR adds components/APIs; MAJOR breaks documented contracts. During 0.x, breaking changes receive an explicit new minor and migration note. [CHANGELOG](CHANGELOG.md) starts at 0.1.0. MIT for original code; third-party assets retain their included licenses.
+PATCH fixes bugs/visual details without breaking API; MINOR adds components/APIs; MAJOR breaks documented contracts. The 1.0 public markup and API establish the compatibility baseline. [CHANGELOG](CHANGELOG.md) starts at 0.1.0. MIT for original code; third-party assets retain their included licenses.

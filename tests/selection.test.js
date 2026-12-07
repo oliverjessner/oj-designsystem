@@ -28,7 +28,7 @@ it('keeps selection suppression in namespaced component rules without global opt
       expect(declarations[1][2].trim(), context).toBe(value);
       expect(['none', 'text'], context).toContain(value);
       expect(selector, context).not.toMatch(
-        /\*|\bbody\b|\.oj-(?:root|app|site)\b/,
+        /\*|\bbody\b|\.oj-(?:root|app|site)(?![\w-])/,
       );
       // Commas inside :where(), :not() or other selector functions do not
       // separate rules. Strip balanced function arguments before splitting.

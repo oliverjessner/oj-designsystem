@@ -1,8 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
-- Prevent accidental text selection on action controls, checkbox/radio and switch labels, tabs, segmented choices, menus, navigation links, interactive tags/list items and accordion/sort triggers. Keep information and readonly form values copyable, including helper text inside choice labels; document and test the scoped selection policy.
+- Add a shared responsive app header with status badges and accessible overflow navigation.
+
+## 0.3.0
+
+- Prevent accidental text selection on action controls, checkbox/radio and switch labels, tabs, segmented choices, menus, navigation links, interactive tags/list items and accordion/sort triggers. Keep information and readonly form values copyable; document and test the scoped selection policy.
 - Preserve multiselect scroll offsets while positioning long panels, keeping the final choices and reset button reachable in Safari and other browsers. Keyboard navigation scrolls focused choices into view; clicking the trigger closes the panel reliably inside Safari scroll containers.
 - Add `createMultiselect` with searchable native checkbox choices, selection summaries, reset, keyboard navigation and viewport-aware panels. Includes option/value setters, localized plain-text labels, typed `oj:change` events, Storybook examples and public behavior/browser coverage. Extracted from Pitchary's tag filter without product texts, badges, filtering rules or dependencies.
 

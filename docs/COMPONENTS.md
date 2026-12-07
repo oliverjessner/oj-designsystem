@@ -608,3 +608,62 @@ Automated behavior checks cover public initialization, tabs, menus, tooltips, di
 The library does not sort data, route pages, process images, fetch feeds, calculate invoices, send messages, index article search, inject analytics or enforce an application shell. These responsibilities remain in the consumer.
 
 Storybook setup follows its official [decorator lifecycle](https://storybook.js.org/docs/writing-stories/decorators), [toolbar and global configuration](https://storybook.js.org/docs/essentials/toolbars-and-globals), and [accessibility addon documentation](https://storybook.js.org/docs/writing-tests/accessibility-testing). The public library does not depend on Storybook.
+
+## App header
+
+`oj-app-header` is a flat, full-width application header with a subtle lower border. Its standard minimum height is 64px and `oj-app-header-logo` renders a 32 × 32px logo. Override `--oj-app-header-height` to change the minimum height (default `4rem`). The brand stays left; `oj-app-header-nav` aligns native navigation links to the right. Use the existing `oj-nav`, `oj-nav-link`, badge and dropdown components. Place Settings last in the authored link order.
+
+```html
+<header class="oj-app-header" data-oj-app-header>
+  <a class="oj-app-header-brand" href="/">
+    <img
+      class="oj-app-header-logo"
+      src="/assets/app-logo.png"
+      width="32"
+      height="32"
+      alt=""
+    />
+    <span class="oj-app-header-name">My app</span>
+  </a>
+  <nav class="oj-app-header-nav" aria-label="Main navigation">
+    <div class="oj-nav" data-oj-app-header-links>
+      <a class="oj-nav-link" href="/files" aria-current="page">
+        <i class="fa-solid fa-images" aria-hidden="true"></i>
+        <span>Files</span>
+      </a>
+      <a class="oj-nav-link" href="/watched-folders">
+        <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+        <span>Watched Folders</span>
+        <span class="oj-badge oj-badge-success">5 active</span>
+      </a>
+      <a class="oj-nav-link" href="/settings">
+        <i class="fa-solid fa-gear" aria-hidden="true"></i>
+        <span>Settings</span>
+      </a>
+    </div>
+    <div class="oj-dropdown oj-app-header-more" data-oj-dropdown hidden>
+      <button
+        class="oj-button oj-button-ghost"
+        type="button"
+        data-oj-dropdown-trigger
+      >
+        More <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div
+        class="oj-menu"
+        data-oj-dropdown-menu
+        aria-label="More navigation"
+        hidden
+      ></div>
+    </div>
+  </nav>
+</header>
+```
+
+Import the stylesheet and call `initOJ(root)` after mounting the markup, or use `initAppHeaders(root)` for this component alone. The empty More dropdown is filled with the original links when their measured widths no longer fit. The links keep their destinations, event listeners, icons, status badges and `aria-current`; no duplicate navigation is created. Long labels can wrap inside the menu. Without JavaScript, the links remain visible and wrap rather than becoming unreachable.
+
+Set the logo source, application name, native links and their order in your markup. Configure branding with `--oj-accent` on your application root; use an explicit `[data-oj-theme]` or `.oj-theme` scope when a nested app needs its own derived accent tokens. Status colors remain independent of the app accent. Supply an empty `alt` when the adjacent name already identifies the logo, and keep decorative icons `aria-hidden="true"`. Use `textContent` for application-provided labels and badge values.
+
+An optional final `<div class="oj-app-header-actions">…</div>` holds compact utility controls or status text to the right of navigation. Header layout accounts for its width when deciding which destinations fit. The shared visible focus ring remains active for the brand, links and More button.
+
+More uses the existing dropdown keyboard contract: Enter/Space or ArrowDown opens it; ArrowUp opens at the last destination; arrow keys and Home/End move within the menu; Escape closes and returns focus; Tab leaves the menu without trapping focus. Resizing preserves a useful keyboard focus as links move between the bar and menu. See **Patterns/AppHeader → Utility, Navigation, WithStatus, ManyItems** and the [JavaScript API](JS-API.md#app-headers).

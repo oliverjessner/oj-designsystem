@@ -7,3 +7,7 @@ Regenerate the clip with a local FFmpeg installation:
 ```sh
 ffmpeg -f lavfi -i 'color=c=0x0f1114:s=480x270:r=12:d=8' -vf 'drawbox=x=40:y=55:w=400:h=32:color=0xb7c0cb:t=fill,drawbox=x=40:y=119:w=310:h=32:color=0x9ba5b1:t=fill,drawbox=x=40:y=183:w=220:h=32:color=0x687584:t=fill,fade=t=in:st=0:d=1,fade=t=out:st=7:d=1' -an -c:v libx264 -pix_fmt yuv420p -movflags +faststart -y stories/assets/sample.mp4
 ```
+
+## Product header fixtures
+
+The small product logos are copied unchanged from Oliver Jessner's local app repositories: `pinefetch.png` from PineFetch `src/images/favicon.png`, `bulkpixel.png` from BulkPixel `src-tauri/icons/32x32.png`, and `no-bullshit-rss.png` from NO-BULLSHIT-RSS `public/images/logo/logo_small.png`. They demonstrate consumer-supplied branding in Storybook and are excluded from the published library.

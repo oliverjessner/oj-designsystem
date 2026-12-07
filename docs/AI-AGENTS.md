@@ -149,5 +149,6 @@ Need steps?       → ol.oj-steps + li.oj-step
 Need a dialog?     → oj-dialog
 Need an icon?      → Font Awesome
 Need a color?      → use an oj token
+Need app header?   → oj-app-header + initOJ()
 Need app branding? → override --oj-accent
 ```

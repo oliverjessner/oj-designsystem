@@ -1,6 +1,6 @@
 # Architecture and public contract
 
-`oj-designsystem` 0.1.0 is an original CSS-first library, built from consumer analysis rather than extracted application CSS. The public library has no UI framework runtime.
+`oj-designsystem` 1.0.0 is an original CSS-first library, built from consumer analysis rather than extracted application CSS. The public library has no UI framework runtime.
 
 - `src/css`: tokens, local font rules, a scoped reset/base, typography, layout and component modules. `styles.css` includes all foundations/components and Font Awesome; individual tokens/fonts/icons exports are available.
 - `src/js`: side-effect-free ESM behaviors. Initialization is explicit, scoped, idempotent and reversible. Native HTML handles forms, segmented radios, details/accordion and modal dialogs.
