@@ -247,7 +247,16 @@ test('long lists keep their scroll position and expose the last option and reset
     await page.evaluate(() => window.picker.setValue(['0']));
     await trigger.click();
     await panel.hover();
-    await page.mouse.wheel(0, 10000);
+    // Firefox caps a single wheel event to a page; keep using real pointer
+    // input until the scroll container reaches its end in every engine.
+    await expect
+      .poll(async () => {
+        await page.mouse.wheel(0, 10000);
+        return panel.evaluate(
+          (node) => node.scrollTop + node.clientHeight >= node.scrollHeight - 1,
+        );
+      })
+      .toBe(true);
     await expect(reset).toBeInViewport();
     await expect(last).toBeInViewport();
     await reset.click();
