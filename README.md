@@ -44,11 +44,11 @@ After importing the stylesheet:
 
 ```css
 :root {
-  --oj-accent: #7d34c5;
+  --oj-accent: #22c55e;
 }
 ```
 
-Green `#22c55e`, purple `#7d34c5`, blue, orange and red are demonstrated in Storybook. Derived states and a luminance-based contrasting foreground follow automatically in current browsers. Semantic danger/success/warning/info remain independent. CSS defaults to dark; explicit scopes use `data-oj-theme="light"` or `data-oj-theme="dark"`. Call `initTheme()` for synchronized sun/moon toggles and a saved or system preference. The optional blocking `theme-init.js` restores the choice before first paint. See [THEMING](docs/THEMING.md) for public/derived tokens, nesting and support.
+Storybook provides product presets for BulkPixel (`#22C55E`), Pitchary (`#4D8DFF`), NO BULLSHIT RSS (`#FEDD3E`) and PineFetch (`#5AF4D4` in Dark, `#007D68` in Light). The Accent toolbar updates `--oj-accent` on every story container; derived states and a luminance-based contrasting foreground follow automatically in current browsers. Semantic danger/success/warning/info remain independent. CSS defaults to dark; explicit scopes use `data-oj-theme="light"` or `data-oj-theme="dark"`. Call `initTheme()` for synchronized sun/moon toggles and a saved or system preference. The optional blocking `theme-init.js` restores the choice before first paint. See [THEMING](docs/THEMING.md) for public/derived tokens, nesting and support.
 
 ## Typography and icons
 
@@ -138,7 +138,7 @@ Storybook includes Introduction, foundation/type/token/icon stories, component s
 
 ## Accessibility
 
-Native semantic elements, visible `:focus-visible`, labels/error associations, keyboard patterns, live regions and reduced motion aim at WCAG 2.2 AA. Public behavior and real-browser accessibility/contrast checks cover representative components and five accents. These checks do not certify consumer pages; consumers remain responsible for content, labels, meaningful status text, appropriate interaction semantics and their custom theme contrast. Use text with status dots; never encode status only through color. Compact controls expand for coarse pointers.
+Native semantic elements, visible `:focus-visible`, labels/error associations, keyboard patterns, live regions and reduced motion aim at WCAG 2.2 AA. Public behavior and real-browser accessibility/contrast checks cover representative components, both themes and product accents. These checks do not certify consumer pages; consumers remain responsible for content, labels, meaningful status text, appropriate interaction semantics and their custom theme contrast. Use text with status dots; never encode status only through color. Compact controls expand for coarse pointers.
 
 ## AI agents and versioning
 

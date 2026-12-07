@@ -2,17 +2,11 @@ import 'oj-designsystem/styles.css';
 import { applyTheme, initOJ, initTheme } from 'oj-designsystem';
 import { useEffect, useGlobals, useMemo } from 'storybook/preview-api';
 import './preview.css';
-
-const accents = {
-  green: '#22c55e',
-  purple: '#7d34c5',
-  blue: '#3b82f6',
-  orange: '#f97316',
-  red: '#ef4444',
-};
+import { PRODUCT_ACCENTS, resolveAccent } from './accents.js';
 
 const controllerCleanups = new WeakMap();
 const appliedThemeGlobals = new WeakMap();
+const selectedAccentGlobals = new WeakMap();
 
 export default {
   globalTypes: {
@@ -34,17 +28,11 @@ export default {
         title: 'Accent',
         icon: 'paintbrush',
         dynamicTitle: true,
-        items: [
-          { value: 'green', title: 'BulkPixel Green' },
-          { value: 'purple', title: 'OJ Purple' },
-          { value: 'blue', title: 'Blue' },
-          { value: 'orange', title: 'Orange' },
-          { value: 'red', title: 'Red' },
-        ],
+        items: PRODUCT_ACCENTS.map(({ value, title }) => ({ value, title })),
       },
     },
   },
-  initialGlobals: { accent: 'green', theme: 'dark' },
+  initialGlobals: { accent: 'bulkpixel', theme: 'dark' },
   parameters: {
     layout: 'fullscreen',
     a11y: { test: 'error' },
@@ -98,9 +86,12 @@ export default {
         element.dataset.ojTheme = selectedTheme;
         return element;
       }, [context.id, argsKey]);
+      // Keep the current selection outside the initialization closure, so a
+      // later canvas toggle resolves the latest product's theme variant.
+      selectedAccentGlobals.set(wrapper, globals.accent);
       wrapper.style.setProperty(
         '--oj-accent',
-        accents[globals.accent] || accents.green,
+        resolveAccent(globals.accent, wrapper.dataset.ojTheme),
       );
       const story = Story();
       if (!wrapper.childNodes.length) {
@@ -115,9 +106,16 @@ export default {
         const cleanupUI = initOJ(wrapper);
         appliedThemeGlobals.set(wrapper, selectedTheme);
         const syncToolbar = (event) => {
-          if (event.target !== wrapper || event.detail.source !== 'toggle')
-            return;
-          updateGlobals({ theme: event.detail.theme });
+          if (event.target !== wrapper) return;
+          wrapper.style.setProperty(
+            '--oj-accent',
+            resolveAccent(
+              selectedAccentGlobals.get(wrapper),
+              event.detail.theme,
+            ),
+          );
+          if (event.detail.source === 'toggle')
+            updateGlobals({ theme: event.detail.theme });
         };
         // Observe user choices after initialization; nested explicit theme
         // scopes keep their own state and never update the global toolbar.
@@ -146,6 +144,7 @@ export default {
           controllerCleanups.get(wrapper)?.();
           controllerCleanups.delete(wrapper);
           appliedThemeGlobals.delete(wrapper);
+          selectedAccentGlobals.delete(wrapper);
           wrapper
             .querySelectorAll('.oj-story-demo')
             .forEach((element) => element.ojStoryCleanup?.());

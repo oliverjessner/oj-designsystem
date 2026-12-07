@@ -1,13 +1,16 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { PRODUCT_ACCENTS, resolveAccent } from '../../.storybook/accents.js';
 
-const accents = {
-  green: '#22c55e',
-  purple: '#7d34c5',
-  blue: '#3b82f6',
-  orange: '#f97316',
-  red: '#ef4444',
-};
+const accentsForTheme = (theme) => ({
+  ...Object.fromEntries(
+    PRODUCT_ACCENTS.map((preset) => [
+      preset.title,
+      resolveAccent(preset.value, theme),
+    ]),
+  ),
+  'custom purple': '#7d34c5',
+});
 test.beforeEach(async ({ page }) => {
   await page.goto('/tests/fixtures.html');
   await page.waitForFunction(() => !!window.oj);
@@ -15,7 +18,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const theme of ['dark', 'light']) {
-  for (const [name, accent] of Object.entries(accents)) {
+  for (const [name, accent] of Object.entries(accentsForTheme(theme))) {
     test(`AA component scan in ${theme} with ${name} accent`, async ({
       page,
     }) => {
@@ -232,7 +235,7 @@ test('primary text maintains AA contrast through accent interaction states', asy
     await page.evaluate((value) => {
       document.documentElement.dataset.ojTheme = value;
     }, theme);
-    for (const [name, value] of Object.entries(accents)) {
+    for (const [name, value] of Object.entries(accentsForTheme(theme))) {
       await page.evaluate(
         (accent) =>
           document.documentElement.style.setProperty('--oj-accent', accent),
