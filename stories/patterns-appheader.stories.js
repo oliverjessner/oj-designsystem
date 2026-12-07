@@ -30,7 +30,14 @@ const header = ({ name, logo, items, actions = '' }) => `
         <div class="oj-menu" data-oj-dropdown-menu aria-label="More navigation" hidden></div>
       </div>
     </nav>
-    ${actions ? `<div class="oj-app-header-actions">${actions}</div>` : ''}
+    <div class="oj-app-header-actions">
+      ${actions}
+      <button class="oj-icon-button oj-theme-toggle" type="button"
+              data-oj-theme-toggle aria-label="Dark theme" aria-pressed="false">
+        <i class="fa-solid fa-sun" data-oj-theme-icon="light" aria-hidden="true"></i>
+        <i class="fa-solid fa-moon" data-oj-theme-icon="dark" aria-hidden="true"></i>
+      </button>
+    </div>
   </header>`;
 
 export const Utility = story(
@@ -41,7 +48,7 @@ export const Utility = story(
     actions:
       '<span class="oj-status oj-status-success"><span class="oj-status-dot" aria-hidden="true"></span>Ready</span>',
   }),
-  'A flat utility header combines local branding, a named settings destination and a status indicator.',
+  'A flat utility header combines local branding, a named settings destination, status and a shared theme toggle.',
 );
 
 export const Navigation = story(

@@ -1,0 +1,9 @@
+.oj-theme-toggle [data-oj-theme-icon='dark'] {
+  display: none;
+}
+.oj-theme-toggle[aria-pressed='true'] [data-oj-theme-icon='light'] {
+  display: none;
+}
+.oj-theme-toggle[aria-pressed='true'] [data-oj-theme-icon='dark'] {
+  display: inline-block;
+}

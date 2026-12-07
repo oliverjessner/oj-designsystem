@@ -7,7 +7,7 @@
   border-radius: var(--oj-radius-lg);
   background: var(--oj-surface);
   color: var(--oj-text);
-  color-scheme: dark;
+  color-scheme: var(--oj-color-scheme);
   font-family: var(--oj-font-sans);
   font-size: var(--oj-text-md);
   line-height: var(--oj-leading-normal);
@@ -16,7 +16,7 @@
   z-index: var(--oj-z-dialog);
 }
 .oj-dialog::backdrop {
-  background: rgb(0 0 0 / 64%);
+  background: var(--oj-overlay);
 }
 .oj-dialog-header {
   display: flex;

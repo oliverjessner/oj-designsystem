@@ -1,7 +1,7 @@
 .oj-root,
 .oj-app,
 .oj-site {
-  color-scheme: dark;
+  color-scheme: var(--oj-color-scheme);
   color: var(--oj-text);
   background: var(--oj-bg);
   font-family: var(--oj-font-sans);
@@ -10,6 +10,12 @@
   line-height: var(--oj-leading-normal);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+[data-oj-theme='light'],
+[data-oj-theme='dark'],
+.oj-theme {
+  color-scheme: var(--oj-color-scheme);
 }
 
 .oj-app,
@@ -22,8 +28,8 @@
 }
 
 :where(.oj-root, .oj-app, .oj-site) ::selection {
-  color: var(--oj-text);
-  background: var(--oj-accent-soft);
+  color: var(--oj-selection-text);
+  background: var(--oj-selection-bg);
 }
 
 :where(.oj-root, .oj-app, .oj-site) :focus-visible,

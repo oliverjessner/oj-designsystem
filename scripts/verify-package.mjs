@@ -18,6 +18,7 @@ export async function verifyPackage() {
   for (const file of [
     'dist/styles.css',
     'dist/index.js',
+    'dist/theme-init.js',
     'dist/index.d.ts',
     'dist/tokens.css',
     'dist/fonts.css',

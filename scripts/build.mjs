@@ -106,17 +106,22 @@ await cp(
   path.join(fontawesome, 'LICENSE.txt'),
   path.join(dist, 'licenses/fontawesome-free-LICENSE.txt'),
 );
-await build({
-  entryPoints: [path.join(root, 'src/js/index.js')],
-  outfile: path.join(dist, 'index.js'),
-  bundle: true,
-  format: 'esm',
-  platform: 'browser',
-  target: ['es2022'],
-  minify: true,
-  legalComments: 'none',
-  banner: { js: banner.trim() },
-});
+for (const [file, format] of [
+  ['index.js', 'esm'],
+  ['theme-init.js', 'iife'],
+]) {
+  await build({
+    entryPoints: [path.join(root, 'src/js', file)],
+    outfile: path.join(dist, file),
+    bundle: true,
+    format,
+    platform: 'browser',
+    target: ['es2022'],
+    minify: true,
+    legalComments: 'none',
+    banner: { js: banner.trim() },
+  });
+}
 await cp(path.join(root, 'src/js/index.d.ts'), path.join(dist, 'index.d.ts'));
 console.log(
   'Built ESM, minified CSS, local WOFF2 fonts, Font Awesome and licenses.',

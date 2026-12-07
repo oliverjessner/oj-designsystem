@@ -667,3 +667,24 @@ Set the logo source, application name, native links and their order in your mark
 An optional final `<div class="oj-app-header-actions">…</div>` holds compact utility controls or status text to the right of navigation. Header layout accounts for its width when deciding which destinations fit. The shared visible focus ring remains active for the brand, links and More button.
 
 More uses the existing dropdown keyboard contract: Enter/Space or ArrowDown opens it; ArrowUp opens at the last destination; arrow keys and Home/End move within the menu; Escape closes and returns focus; Tab leaves the menu without trapping focus. Resizing preserves a useful keyboard focus as links move between the bar and menu. See **Patterns/AppHeader → Utility, Navigation, WithStatus, ManyItems** and the [JavaScript API](JS-API.md#app-headers).
+
+## Theme toggle
+
+Use the existing native icon button with `oj-theme-toggle` and explicit `initTheme(root)`:
+
+```html
+<button
+  class="oj-icon-button oj-theme-toggle"
+  type="button"
+  data-oj-theme-toggle
+  aria-label="Dark theme"
+  aria-pressed="false"
+>
+  <i class="fa-solid fa-sun" data-oj-theme-icon="light" aria-hidden="true"></i>
+  <i class="fa-solid fa-moon" data-oj-theme-icon="dark" aria-hidden="true"></i>
+</button>
+```
+
+The accessible name stays stable and `aria-pressed="true"` means dark mode is active. CSS displays the icon for the current scheme. Use native Enter/Space activation, retain the shared visible focus ring and keep both decorative icons hidden from assistive technology. Place the button in the AppHeader's final `.oj-app-header-actions` slot; multiple buttons in the same scope stay synchronized.
+
+Set `data-oj-theme="light"` or `data-oj-theme="dark"` on a root to use the complete semantic palette. `initTheme` handles saved choice, system preference and cross-window synchronization; it is separate from `initOJ`. Place `oj-designsystem/theme-init.js` before the stylesheet to restore the initial root scheme before paint. Nested explicit theme scopes stay independent, and product accents remain configured through `--oj-accent`. See [Theming](THEMING.md#minimal-integration), [JavaScript API](JS-API.md#themes) and **Foundations/Theme → Light, Dark, Toggle**.
