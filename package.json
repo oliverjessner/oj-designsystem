@@ -65,20 +65,20 @@
     "@fortawesome/fontawesome-free": "7.3.1"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.13.0",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
-    "@fontsource-variable/comfortaa": "5.3.0",
-    "@fontsource-variable/jetbrains-mono": "5.3.0",
-    "@playwright/test": "1.63.0",
-    "@storybook/addon-a11y": "10.6.1",
-    "@storybook/html-vite": "10.6.1",
+    "@fontsource-variable/comfortaa": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@playwright/test": "1.65.2",
+    "@storybook/addon-a11y": "11.0.3",
+    "@storybook/html-vite": "11.0.3",
     "esbuild": "0.28.2",
     "eslint": "10.16.0",
-    "globals": "^17.0.0",
+    "globals": "^17.15.0",
     "jsdom": "30.1.2",
-    "prettier": "3.9.9",
-    "storybook": "10.6.5",
-    "vite": "8.3.3",
-    "vitest": "5.0.3"
+    "prettier": "3.10.2",
+    "storybook": "11.0.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
   }
 }
