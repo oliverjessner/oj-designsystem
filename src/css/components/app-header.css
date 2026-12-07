@@ -1,0 +1,99 @@
+.oj-app-header {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--oj-space-3);
+  min-inline-size: 0;
+  min-block-size: var(--oj-app-header-height, 4rem);
+  padding: var(--oj-space-2) var(--oj-space-4);
+  border-block-end: 1px solid var(--oj-border-subtle);
+  background: var(--oj-bg);
+  color: var(--oj-text);
+}
+.oj-app-header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oj-space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  color: var(--oj-text);
+  font-size: var(--oj-text-md);
+  font-weight: var(--oj-weight-bold);
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.oj-app-header-logo {
+  flex: 0 0 auto;
+  inline-size: 2rem;
+  block-size: 2rem;
+  object-fit: contain;
+}
+.oj-app-header-name {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.oj-app-header-nav {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--oj-space-1);
+  min-inline-size: 0;
+}
+.oj-app-header-nav .oj-nav-link {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.oj-app-header-nav .oj-nav-link > :where(i, svg) {
+  flex: 0 0 auto;
+}
+.oj-app-header-more {
+  flex: 0 0 auto;
+}
+.oj-app-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--oj-space-2);
+}
+.oj-app-header[data-oj-app-header-ready] {
+  flex-wrap: nowrap;
+}
+.oj-app-header[data-oj-app-header-ready] .oj-app-header-brand {
+  flex: 0 1 auto;
+  max-inline-size: 40%;
+}
+.oj-app-header[data-oj-app-header-ready] .oj-app-header-nav {
+  flex: 1 1 0%;
+  flex-wrap: nowrap;
+}
+.oj-app-header[data-oj-app-header-ready] [data-oj-app-header-links] {
+  flex-wrap: nowrap;
+  min-inline-size: 0;
+}
+.oj-app-header[data-oj-app-header-ready]
+  [data-oj-app-header-links]
+  > .oj-nav-link {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.oj-app-header-more .oj-nav-link {
+  display: flex;
+  inline-size: 100%;
+  white-space: normal;
+}
+.oj-app-header[data-oj-app-header-ready]
+  .oj-app-header-nav:has(> [data-oj-app-header-links][hidden]) {
+  min-inline-size: max-content;
+}
+.oj-app-header-nav .oj-nav-link > span {
+  min-inline-size: 0;
+}
+.oj-app-header:not([data-oj-app-header-ready]) .oj-nav-link {
+  max-inline-size: 100%;
+}

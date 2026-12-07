@@ -4,7 +4,7 @@ export default { title: 'Introduction' };
 
 export const Overview = story(`
   <article class="oj-prose">
-    <p class="oj-kicker">oj-designsystem · 0.1</p>
+    <p class="oj-kicker">oj-designsystem · 1.0</p>
 
     <h1>One design system, different products</h1>
 

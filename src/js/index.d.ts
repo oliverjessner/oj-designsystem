@@ -2,6 +2,7 @@
 export type Cleanup = () => void;
 export type Scope = Document | Element | DocumentFragment | null;
 export function initOJ(root?: Scope): Cleanup;
+export function initAppHeaders(root?: Scope): Cleanup;
 export function initTabs(root?: Scope): Cleanup;
 export function initDropdowns(root?: Scope): Cleanup;
 export interface MultiselectOption {

@@ -8,6 +8,7 @@
 @import './components/forms.css';
 @import './components/panel.css';
 @import './components/navigation.css';
+@import './components/app-header.css';
 @import './components/tabs.css';
 @import './components/table.css';
 @import './components/lists.css';

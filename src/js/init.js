@@ -1,4 +1,5 @@
 import { cleanupAll } from './internal.js';
+import { initAppHeaders } from './app-header.js';
 import { initTabs } from './tabs.js';
 import { initDialogs } from './dialog.js';
 import { initDropdowns } from './dropdown.js';
@@ -9,6 +10,7 @@ import { initVideoPreviews } from './video-preview.js';
 /** Explicit, scoped progressive enhancement; no global app state. */
 export function initOJ(root) {
   return cleanupAll([
+    initAppHeaders(root),
     initTabs(root),
     initDropdowns(root),
     initTooltips(root),

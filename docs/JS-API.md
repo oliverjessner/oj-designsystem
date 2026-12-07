@@ -7,6 +7,7 @@ import {
   initOJ,
   initTabs,
   initDropdowns,
+  initAppHeaders,
   createMultiselect,
   initTooltips,
   initDialogs,
@@ -52,6 +53,21 @@ All initializers accept an optional Document/Element root, include the root itse
 ```
 
 Click or Enter/Space opens. Down/Up on the trigger opens at first/last enabled item; menu Up/Down/Home/End moves focus, character typing searches items. Escape closes and returns focus; outside click closes without stealing focus; Tab closes while preserving natural navigation. Item click emits `oj:select` with `{ item, value }`; `preventDefault()` keeps the menu open. Consumers manage checkbox/radio menu state and execute actions. `oj:open`/`oj:close`: `{ trigger, menu }`. For ordinary site navigation use native links, not menu roles.
+
+## App headers
+
+`initAppHeaders(root?)` enhances `[data-oj-app-header]` using the [public AppHeader markup](COMPONENTS.md#app-header). It is included in `initOJ` and returns an owned cleanup function, like the other initializers.
+
+```js
+import { initAppHeaders } from 'oj-designsystem';
+const cleanup = initAppHeaders(document.querySelector('#workspace'));
+// Before removing the owned workspace:
+cleanup();
+```
+
+Authored links belong directly in `[data-oj-app-header-links]`, followed by the empty `.oj-app-header-more[data-oj-dropdown]` composition. The initializer measures available header space and moves trailing links into its More menu, preserving their original order and identity. The existing dropdown provides keyboard navigation, dismissal and `oj:open`, `oj:close` and `oj:select` events. Routing and link activation remain consumer-owned.
+
+Header layout responds to width changes, loaded fonts and changed link text. `data-oj-app-header-ready` is runtime-owned and is restored on cleanup. It keeps focus useful if a focused destination moves out of the visible bar, and restores ordinary navigation semantics when links return to the bar. Cleanup closes the owned menu, releases observers/listeners and restores the authored links and attributes; repeated initialization and cleanup follow normal component ownership. Keep Settings last in the markup. Without initialization, every destination stays available in a wrapping navigation bar.
 
 ## Multiselect
 
