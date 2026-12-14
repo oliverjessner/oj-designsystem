@@ -7,7 +7,7 @@
 - `stories`: framework-independent HTML stories, patterns, desktop/editorial examples and shared product accent presets.
 - `scripts`: esbuild bundling/minification, deterministic asset/license copies, distribution checks and real packed-package consumer verification.
 - `tests`: public behavior in jsdom and real browser keyboard/accessibility/responsive checks.
-- `docs`: API, theming, source audit, migration and agent reference. Consumer application layout, routing and business rules remain outside the library.
+- `docs`: API, theming, [component inventory](INVENTORY.md) and [app integration](AI-AGENTS.md). Consumer application layout, routing and business rules remain outside the library.
 
 ## Stable conventions
 

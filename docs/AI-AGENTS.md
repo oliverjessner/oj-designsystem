@@ -1,4 +1,8 @@
-# oj-designsystem: agent reference
+# Using oj-designsystem in an app
+
+## Copy into the app's AGENTS.md
+
+> Check the installed version with `npm ls oj-designsystem` in the app. Use the documentation shipped with that version, starting at `node_modules/oj-designsystem/docs/AI-AGENTS.md`. Import only public package exports.
 
 ## Install, styles, JavaScript
 
@@ -8,9 +12,22 @@ npm install oj-designsystem
 
 ```js
 import 'oj-designsystem/styles.css';
-import { initOJ, toast } from 'oj-designsystem';
-const cleanup = initOJ(); // or initOJ(container); cleanup before disposing owned UI
+import { initOJ, initTheme, toast } from 'oj-designsystem';
+
+// Call after mounting the app's markup. Run the returned function before removal.
+function enhanceApp(root) {
+  const cleanupTheme = initTheme(root);
+  const cleanupOJ = initOJ(root);
+  return () => {
+    cleanupOJ();
+    cleanupTheme();
+  };
+}
 ```
+
+**Call `initTheme` separately** on the document or element that owns the theme. `initOJ` only enhances mounted components. For new markup, call `initOJ` on the new subtree and keep each returned cleanup function. Only the call that first initialized a component can clean it up.
+
+The repository's [`examples/vanilla`](https://github.com/oliverjessner/oj-designsystem/tree/main/examples/vanilla) combines a header with overflow navigation, theme toggle, About dialog and view cleanup.
 
 Use `oj-app`, `oj-site` or `oj-root` on the UI root to opt into base typography/background. Set branding **after** the stylesheet:
 
@@ -20,6 +37,28 @@ Use `oj-app`, `oj-site` or `oj-root` on the UI root to opt into base typography/
 }
 /* For a nested product scope use [data-oj-theme="dark"] and set its --oj-accent. */
 ```
+
+## Interactive components
+
+Use `initOJ(root)` for the rows marked **Yes**, or call the individual initializer for a single behavior. Call the returned cleanup function before removing the markup.
+
+| Purpose                                          | Public API          | In `initOJ` | Mount                                               | Cleanup                |
+| ------------------------------------------------ | ------------------- | ----------- | --------------------------------------------------- | ---------------------- |
+| [Header overflow](COMPONENTS.md#app-header)      | `initAppHeaders`    | Yes         | `data-oj-app-header` with links and empty More menu | Returned cleanup       |
+| [Switch panels](JS-API.md#tabs)                  | `initTabs`          | Yes         | `data-oj-tabs` with tablist and panels              | Returned cleanup       |
+| [Action menu](COMPONENTS.md#dropdown-and-menu)   | `initDropdowns`     | Yes         | `data-oj-dropdown` with trigger and menu            | Returned cleanup       |
+| [Tooltip](JS-API.md#tooltip)                     | `initTooltips`      | Yes         | `data-oj-tooltip` on trigger                        | Returned cleanup       |
+| [Native dialog](JS-API.md#native-dialogs)        | `initDialogs`       | Yes         | `dialog[data-oj-dialog]` and opener in scope        | Returned cleanup       |
+| [Animate a number](JS-API.md#count-up-animation) | `initCountUps`      | Yes         | `data-oj-count-up` on final text                    | Returned cleanup       |
+| [Video preview](JS-API.md#video-previews)        | `initVideoPreviews` | Yes         | `data-oj-video-preview` with video and toggle       | Returned cleanup       |
+| [Theme toggle](JS-API.md#themes)                 | `initTheme`         | No          | `button[data-oj-theme-toggle]` in theme scope       | Theme cleanup          |
+| [Searchable selection](JS-API.md#multiselect)    | `createMultiselect` | No          | Append `node` before opening                        | Dispose and remove     |
+| [Embedded app info](JS-API.md#about-panels)      | `createAboutPanel`  | No          | Append `node` to container                          | Dispose and remove     |
+| [About dialog](JS-API.md#about-modals)           | `createAboutModal`  | No          | Append `node` in theme scope, then `open(trigger)`  | Dispose and remove     |
+| [Confirmation](JS-API.md#native-dialogs)         | `confirmDialog`     | No          | Automatic                                           | Automatic on close     |
+| [Notification](JS-API.md#toast)                  | `toast`             | No          | Automatic in `root`                                 | Timeout or `dismiss()` |
+
+**Multiselect, AboutPanel and AboutModal each own their lifecycle.** Keep the factory handle, remove app listeners, call `handle.dispose()`, then `handle.node.remove()`. For either About factory, supply `onOpenExternal` whenever you provide `website` or `sourceCode`.
 
 ## Component examples
 
@@ -106,38 +145,18 @@ Use `oj-app`, `oj-site` or `oj-root` on the UI root to opt into base typography/
 toast('Export completed', { type: 'success' }); // plain text, duration: 0 to persist
 ```
 
-Icon-only actions: `oj-icon-button` needs `aria-label`; Font Awesome icon gets `aria-hidden="true"`. Complete APIs/examples: [COMPONENTS](COMPONENTS.md), [JS-API](JS-API.md), [THEMING](THEMING.md). Check Storybook before inventing a component.
+## Choosing components
 
-## Rules
-
-1. Use existing `oj-*` components first.
-2. Use `oj-button` before writing custom button styles.
-3. Use `oj-input` before writing custom input styles.
-4. Use tokens; do not hardcode design colors.
-5. Set product accent through `--oj-accent` only.
-6. Keep semantic status colors separate from accent.
-7. Use the official API instead of overriding component selectors.
-8. Keep app CSS focused on layout and domain components.
-9. Propose reusable components here when multiple consumers need them.
-10. Do not add another UI framework.
-11. Use Font Awesome for UI icons.
-12. Do not use emojis as standard icons.
-13. Comfortaa is the primary UI font.
-14. JetBrains Mono is for technical data.
-15. Do not add external font/icon CDNs.
-16. Preserve labels, keyboard behavior, focus and accessibility states.
-17. Inspect Storybook before creating a new component.
-18. Namespace custom data attributes `data-oj-*`.
-19. Namespace public custom events `oj:*`.
-20. Keep business logic out of the design system.
-21. Suppress text selection only on actual controls in their component CSS. Keep information, static variants and text fields (including readonly values) copyable. Place copyable information outside native action buttons and links; see [Text selection policy](COMPONENTS.md#text-selection-policy).
+- Check [component markup](COMPONENTS.md), the [JavaScript API](JS-API.md) and Storybook before adding custom controls. Keep routing, business logic and app layout in the app.
+- Use the documented `data-oj-*` attributes and listen for `oj:*` events. Read their payload from `event.detail`.
+- Use [tokens](THEMING.md) and `--oj-accent` for branding. Preserve independent status colors and avoid overriding component selectors.
+- Use bundled Comfortaa for UI, JetBrains Mono for technical data and Font Awesome for icons. Give `oj-icon-button` an `aria-label` and its decorative icon `aria-hidden="true"`.
+- Preserve labels, keyboard behavior, focus and accessibility states. Keep information and readonly fields [copyable](COMPONENTS.md#text-selection-policy).
 
 ```text
 Need a button?     → oj-button
 Need an input?     → oj-input
-Need multiselect?  → createMultiselect({ label, options, value })
 Need a panel?      → oj-panel
-Need tabs?         → oj-tabs
 Need status?       → oj-status
 Need a table?      → oj-table
 Need big numbers? → oj-big-number-section + oj-big-number-list
@@ -146,12 +165,7 @@ Need a hero?      → oj-hero + oj-display
 Need a split CTA? → oj-split-section
 Need video?       → oj-card oj-video-card + native controls
 Need steps?       → ol.oj-steps + li.oj-step
-Need a dialog?     → oj-dialog
 Need an icon?      → Font Awesome
 Need a color?      → use an oj token
-Need about info?   → createAboutPanel({ appName, onOpenExternal })
-Need about modal?  → createAboutModal({ appName, accent, onOpenExternal })
-Need app header?   → oj-app-header + initOJ()
-Need theme toggle? → initTheme() + data-oj-theme-toggle
 Need app branding? → override --oj-accent
 ```

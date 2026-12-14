@@ -1,34 +1,3 @@
 # Changelog
 
-## Unreleased
-
-- Add `createAboutModal` with a single outer frame, borderless metadata, fixed shared actions, local accent, native Escape/focus return and responsive Light/Dark stories and tests for Pitchary, BulkPixel and NO BULLSHIT RSS.
-
-## 1.0.0
-
-- Keep long dropdowns scrollable to the final item without position-induced scroll resets, while preserving CSS height limits.
-
-- Add a shared responsive app header with status badges and accessible overflow navigation.
-- Add a complete light theme and synchronized, persistent theme toggles with prepaint restoration.
-- Centralize the four product accent presets, including the PineFetch light-theme variant.
-- Add a configurable AboutPanel with host-owned external actions and a separate Tauri window example.
-
-## 0.3.0
-
-- Prevent accidental text selection on action controls, checkbox/radio and switch labels, tabs, segmented choices, menus, navigation links, interactive tags/list items and accordion/sort triggers. Keep information and readonly form values copyable; document and test the scoped selection policy.
-- Preserve multiselect scroll offsets while positioning long panels, keeping the final choices and reset button reachable in Safari and other browsers. Keyboard navigation scrolls focused choices into view; clicking the trigger closes the panel reliably inside Safari scroll containers.
-- Add `createMultiselect` with searchable native checkbox choices, selection summaries, reset, keyboard navigation and viewport-aware panels. Includes option/value setters, localized plain-text labels, typed `oj:change` events, Storybook examples and public behavior/browser coverage. Extracted from Pitchary's tag filter without product texts, badges, filtering rules or dependencies.
-
-## 0.2.0
-
-- Add Section Intro, Hero / Display Headline, Split / CTA Section, Video Card and Steps website components with responsive compositions and local Storybook media. Optional `initVideoPreviews` provides muted viewport previews with native playback fallback, a keyboard pause/play control, reduced-motion handling and reversible cleanup; `initOJ` includes it.
-- Add a responsive Big Numbers website section and scoped `initCountUps` animation with viewport triggering, locale/decimal/unit formatting, stable accessible values, reduced-motion fallback and reversible cleanup. `initOJ` discovers `data-oj-count-up` automatically.
-- Add `oj-bullet-list` for native text lists with visible points, wrapped content and nested circle markers, including Storybook examples and API documentation.
-
-## 0.1.0
-
-- Initial original CSS-first design system for browser, desktop and static website consumers.
-- Dark tokens, single accent API, local Comfortaa / JetBrains Mono, Font Awesome Free.
-- Native controls, data/navigation/feedback components and opt-in editorial prose.
-- Scoped, idempotent ESM tabs, menus, tooltips, dialog helpers and accessible toasts.
-- HTML Storybook, source analysis, migration/agent guides and packed-package consumer checks.
+See [the project changelog](docs/CHANGELOG.md) for all releases and pending changes.

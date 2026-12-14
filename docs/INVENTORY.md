@@ -1,6 +1,6 @@
 # Component inventory and extraction decisions
 
-The analysis precedes implementation. Source context includes [BulkPixel](analysis-bulkpixel.md), [PineFetch/RSS](analysis-pinefetch-rss.md), [Pitchary](https://github.com/oliverjessner/pitchary) and the website. A pattern is shared when it is useful in at least two consumers; no consumer's full stylesheet, layout or data logic is imported.
+The inventory covers BulkPixel, PineFetch, RSS, [Pitchary](https://github.com/oliverjessner/pitchary) and the website. A pattern is shared when it is useful in at least two consumers. Each consumer keeps its own layout and data logic.
 
 | Shared contract                                                                  | Observed overlap / purpose                                                                                                      | Implementation boundary                                                         |
 | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -30,4 +30,4 @@ Product accent/branding, information architecture and content stay local. BulkPi
 
 ## Corrections from source evidence
 
-PineFetch and RSS use history/feed lists, not native tables in the inspected snapshots. Pitchary uses the [`oliverjessner/pitchary`](https://github.com/oliverjessner/pitchary) repository. The deployed website currently uses red `#FF4A4A`; purple is the new requested theme preset. Its current build uses Eleventy despite older Jekyll template ancestry; static Jekyll integration is still documented for future consumers.
+PineFetch and RSS use history/feed lists, not native tables in the inspected snapshots. Pitchary uses the [`oliverjessner/pitchary`](https://github.com/oliverjessner/pitchary) repository. The deployed website currently uses red `#FF4A4A`; purple is the new requested theme preset. Its current build uses Eleventy despite older Jekyll template ancestry.

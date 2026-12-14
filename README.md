@@ -70,7 +70,7 @@ Foundations: tokens, typography, links, divider, focus, motion, screenreader uti
 
 Controls/content: button variants, icon buttons, every native input type, textarea/select, checkbox/radio/switch/range, radio segmented choices, panels, configurable AboutPanels, app headers with responsive overflow navigation, navigation/breadcrumb/pagination, tables/lists, badges/tags/status, metrics, alerts/messages, progress/spinner/skeleton, empty state, dropzone presentation, path/code and native details. Editorial: opt-in prose, article/project cards, metadata/byline, callout/blockquote, site header/footer.
 
-[COMPONENTS](docs/COMPONENTS.md) documents purpose, markup, variants, states and accessibility. [INVENTORY](docs/INVENTORY.md) records shared/domain boundaries and source evidence; [MIGRATION](docs/MIGRATION.md) maps each consumer without changing it.
+[COMPONENTS](docs/COMPONENTS.md) documents purpose, markup, variants, states and accessibility. [INVENTORY](docs/INVENTORY.md) records which patterns are shared and which decisions belong to each app.
 
 ## JavaScript components
 
@@ -115,30 +115,24 @@ Use `createAboutPanel({ appName, version, onOpenExternal })` for app information
 
 Use `createAboutModal({ appName, version, accent, onOpenExternal })` for the complete shared About dialog. Mount `node`, call `open(trigger)`, and `dispose()` before removal. It owns the single frame, borderless content, fixed Website / Source code / Close buttons, Light/Dark appearance, Escape and focus return. See the [modal API](docs/JS-API.md#about-modals).
 
-The consumer chooses page structure, branding, routes and navigation content. [JEKYLL](docs/JEKYLL.md) explains static asset copying with no Node runtime. Tauri/Electron need only their normal local bundler/assets, with no native-library assumptions in this package.
+The consumer chooses page structure, branding, routes and navigation content. For static sites, copy the complete `dist/` directory, keeping `assets/` and `licenses/` alongside the stylesheets. Tauri/Electron need only their normal local bundler/assets, with no native-library assumptions in this package.
 
 ## Storybook and development
 
 Node 22.12+ and npm. A lockfile pins the dependency graph.
 
 ```sh
-npm install
-npm run storybook         # builds package, starts on port 6006
-npm run lint
-npm run test
-npm run build
-npm run build-storybook
-npx playwright install   # once for browser verification
-npm run test:browser      # Chromium, Firefox and WebKit
-npm run verify:package    # npm pack; checks exports, assets and notices
-npm run verify:consumer   # separate packed-tarball installs and production builds
+npm ci
+npx playwright install chromium firefox webkit
+npm run dev    # live Storybook on port 6006
+npm run check  # same checks as CI
 ```
+
+Development serves `src/js` and `src/css` directly with local fonts and icons. The static Storybook build uses `dist/`. Run `npm run build-storybook` before running `npm run test:browser` on its own. Failed browser tests retain screenshots and traces in `test-results/`.
 
 Storybook includes Introduction, foundation/type/token/icon stories, component states, website patterns, toolbar/settings/form/table patterns and complete DesktopTool/EditorialWebsite examples. Accent and viewport toolbars support visual review; the accessibility addon surfaces violations. Production package contains only distribution, docs and license/readme/changelog files.
 
-[QUALITY](docs/QUALITY.md) records the release checks, browser versions, visual review, distribution measurements and verification limits.
-
-[examples/vanilla](examples/vanilla), [examples/website](examples/website) and the [Tauri About frontend](examples/tauri-about) use the public package imports and built output. Run `npm run build` in this repository first, then `npm install && npm run dev` in an example. The verification script goes further by installing the actual packed artifact outside this repository.
+[The examples](https://github.com/oliverjessner/oj-designsystem/tree/main/examples) use the public package imports and built output. Run `npm run build` in this repository first, then `npm install && npm run dev` in an example. `npm run verify:package` checks exports, assets and notices. `npm run verify:consumer` installs the tarball outside this repository, builds the vanilla, website and Tauri examples and checks the About types.
 
 ## Accessibility
 
@@ -148,4 +142,4 @@ Native semantic elements, visible `:focus-visible`, labels/error associations, k
 
 [AI-AGENTS](docs/AI-AGENTS.md) is the short integration guide and cheat sheet. [ARCHITECTURE](docs/ARCHITECTURE.md) describes module boundaries and design principles.
 
-PATCH fixes bugs/visual details without breaking API; MINOR adds components/APIs; MAJOR breaks documented contracts. The 1.0 public markup and API establish the compatibility baseline. [CHANGELOG](CHANGELOG.md) starts at 0.1.0. MIT for original code; third-party assets retain their included licenses.
+PATCH fixes bugs/visual details without breaking API; MINOR adds components/APIs; MAJOR breaks documented contracts. The 1.0 public markup and API establish the compatibility baseline. [CHANGELOG](docs/CHANGELOG.md) starts at 0.1.0. MIT for original code; third-party assets retain their included licenses.

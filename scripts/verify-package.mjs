@@ -27,6 +27,8 @@ export async function verifyPackage() {
     'LICENSE',
     'THIRD-PARTY-NOTICES.md',
     'CHANGELOG.md',
+    'docs/CHANGELOG.md',
+    'docs/AI-AGENTS.md',
     'dist/licenses/comfortaa-OFL.txt',
     'dist/licenses/jetbrains-mono-OFL.txt',
     'dist/licenses/fontawesome-free-LICENSE.txt',

@@ -26,6 +26,6 @@ The Foundations/Typography readability story shows 12px, 13px, 14px and 16px Com
 
 ## Automated checks
 
-`npm test`: public behaviors and literal-text safety in jsdom. `npm run test:browser`: actual native dialog focus/Escape, menu/tab keyboard flow, tooltip/toast behavior, local font/icon loading, responsive widths, reduced motion, and WCAG-tagged axe scans with five accents. Storybook stories are also scanned in a real Chromium browser. Font checks wait for `document.fonts.ready`; distribution checks resolve every CSS asset path inside the npm tarball. [QUALITY](QUALITY.md) records the completed gate results and practical limits.
+`npm test` covers public behaviors and literal-text safety in jsdom. `npm run test:browser` checks native dialog focus/Escape, menu/tab keyboard flow, tooltip/toast behavior, local font/icon loading, responsive widths, reduced motion and WCAG-tagged axe scans with five accents. Storybook stories are also scanned in Chromium. Font checks wait for `document.fonts.ready`. The [full check](../README.md#storybook-and-development) also verifies CSS asset paths inside the npm tarball.
 
 Consumer custom tokens, third-party content, routing and app-only layouts must be checked independently. Keyboard and screenreader review remains useful alongside automated checks; no automated audit fully establishes usability.
