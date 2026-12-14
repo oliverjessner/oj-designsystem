@@ -1,25 +1,62 @@
-<div class="oj-app oj-example-tool oj-container oj-stack">
+<div class="oj-app oj-stack">
   <a class="oj-skip-link" href="#tool-main">Skip to workspace</a>
-  <header class="oj-toolbar oj-example-tool-header">
-    <div class="oj-inline">
-      <i class="fa-solid fa-layer-group" aria-hidden="true"></i
-      ><strong>Image workspace</strong><span class="oj-badge">Demo data</span>
-    </div>
-    <div class="oj-inline">
-      <span class="oj-status oj-status-success"
-        ><span class="oj-status-dot" aria-hidden="true"></span
-        ><span data-tool-status>Ready</span></span
-      ><button
+  <header class="oj-app-header" data-oj-app-header>
+    <a class="oj-app-header-brand" href="#tool-main">
+      <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+      <span class="oj-app-header-name">Image workspace</span>
+    </a>
+    <nav class="oj-app-header-nav" aria-label="Workspace sections">
+      <div class="oj-nav" data-oj-app-header-links>
+        <a class="oj-nav-link" href="#queue-title">Export queue</a>
+        <a class="oj-nav-link" href="#inspector-title">Inspector</a>
+        <a class="oj-nav-link" href="#tool-summary">Batch summary</a>
+      </div>
+      <div class="oj-dropdown oj-app-header-more" data-oj-dropdown hidden>
+        <button
+          class="oj-button oj-button-ghost"
+          type="button"
+          data-oj-dropdown-trigger
+        >
+          More <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div
+          class="oj-menu"
+          data-oj-dropdown-menu
+          aria-label="More navigation"
+          hidden
+        ></div>
+      </div>
+    </nav>
+    <div class="oj-app-header-actions">
+      <button
         class="oj-icon-button"
-        aria-label="Export settings"
-        data-oj-tooltip="Export settings"
-        data-oj-dialog-open="tool-settings"
+        type="button"
+        aria-label="About this example"
+        aria-haspopup="dialog"
+        data-oj-example-about
       >
-        <i class="fa-solid fa-gear" aria-hidden="true"></i>
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+      </button>
+      <button
+        class="oj-icon-button oj-theme-toggle"
+        type="button"
+        aria-label="Dark theme"
+        data-oj-theme-toggle
+      >
+        <i
+          class="fa-solid fa-sun"
+          data-oj-theme-icon="light"
+          aria-hidden="true"
+        ></i>
+        <i
+          class="fa-solid fa-moon"
+          data-oj-theme-icon="dark"
+          aria-hidden="true"
+        ></i>
       </button>
     </div>
   </header>
-  <main class="oj-tabs" data-oj-tabs id="tool-main" tabindex="-1">
+  <main class="oj-container oj-tabs" data-oj-tabs id="tool-main" tabindex="-1">
     <div class="oj-tab-list" role="tablist" aria-label="Workspace views">
       <button
         class="oj-tab"
@@ -43,7 +80,7 @@
         aria-selected="false"
         aria-controls="tool-about"
       >
-        About
+        Guide
       </button>
     </div>
     <section
@@ -64,6 +101,7 @@
             aria-label="Choose image files"
             hidden
           /><span class="oj-muted" data-file-count>3 files</span>
+          <span class="oj-badge">Demo data</span>
         </div>
         <div class="oj-cluster">
           <div class="oj-field">
@@ -99,6 +137,15 @@
               </button>
             </div>
           </div>
+          <button
+            class="oj-icon-button"
+            type="button"
+            aria-label="Export settings"
+            data-oj-tooltip="Export settings"
+            data-oj-dialog-open="tool-settings"
+          >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+          </button>
         </div>
       </div>
       <div class="oj-example-tool-columns">
@@ -108,7 +155,10 @@
               <p class="oj-kicker">Current batch</p>
               <h1 class="oj-heading-3" id="queue-title">Export queue</h1>
             </div>
-            <span class="oj-badge oj-badge-accent">Local preview</span>
+            <span class="oj-status oj-status-success">
+              <span class="oj-status-dot" aria-hidden="true"></span>
+              <span data-tool-status>Ready</span>
+            </span>
           </header>
           <div
             class="oj-table-container"
@@ -212,6 +262,7 @@
       </div>
       <section
         class="oj-panel oj-panel-compact oj-toolbar"
+        id="tool-summary"
         aria-label="Batch summary"
       >
         <div class="oj-metric">
@@ -253,14 +304,7 @@
         Font Awesome. Its file queue and sorting are consumer logic.
       </p>
       <pre><code>import 'oj-designsystem/styles.css';
-import { initOJ, toast } from 'oj-designsystem';</code></pre>
-      <button
-        class="oj-button oj-button-secondary"
-        type="button"
-        data-oj-example-about
-      >
-        About this example
-      </button>
+import { initOJ, initTheme, createAboutModal } from 'oj-designsystem';</code></pre>
     </section>
   </main>
   <dialog

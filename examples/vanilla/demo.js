@@ -1,4 +1,5 @@
 import { confirmDialog, createAboutModal, toast } from 'oj-designsystem';
+import { version } from './package.json';
 
 const starterFiles = [
   { name: 'article-header.jpg', type: 'JPEG', size: 843776 },
@@ -12,15 +13,24 @@ function formatSize(bytes) {
     : `${Math.round(bytes / 1024)} KB`;
 }
 
-export function setupTool(root) {
+export function setupTool(root, onOpenExternal) {
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
   let files = starterFiles.map((file) => ({ ...file }));
   let selected = files[0];
   let direction = 1;
   const get = (selector) => root.querySelector(selector);
-  const notify = (message, type = 'success') =>
-    toast(message, { type, root: root.closest('[data-oj-theme]') || root });
+  const notify = (message, type = 'success') => toast(message, { type, root });
+
+  // Reveal the target section before the browser follows its fragment link.
+  get('.oj-app-header-nav').addEventListener(
+    'click',
+    (event) => {
+      if (event.target.closest('a') && get('#tool-workspace').hidden)
+        get('[aria-controls="tool-workspace"]').click();
+    },
+    options,
+  );
 
   function render() {
     const query = get('#tool-search').value.trim().toLocaleLowerCase();
@@ -134,7 +144,7 @@ export function setupTool(root) {
     },
     options,
   );
-  get('[data-oj-dropdown]').addEventListener(
+  get('#tool-workspace [data-oj-dropdown]').addEventListener(
     'oj:select',
     async (event) => {
       if (event.detail.value === 'reset') {
@@ -152,7 +162,7 @@ export function setupTool(root) {
           message: `Remove ${file.name} from this preview? The source file is unchanged.`,
           confirmLabel: 'Remove',
           variant: 'danger',
-          root: root.closest('[data-oj-theme]') || root,
+          root,
         });
         if (confirmed) {
           files = files.filter((item) => item !== file);
@@ -165,11 +175,13 @@ export function setupTool(root) {
     options,
   );
   const about = createAboutModal({
-    appName: 'Batch preview',
+    appName: 'Image workspace',
+    version,
     description: 'The vanilla oj-designsystem package consumer example.',
     website: 'https://github.com/oliverjessner/oj-designsystem#readme',
     sourceCode: 'https://github.com/oliverjessner/oj-designsystem',
-    onOpenExternal: (url) => notify(`Requested URL: ${url}`),
+    onOpenExternal:
+      onOpenExternal ?? ((url) => notify(`Requested URL: ${url}`)),
   });
   root.append(about.node);
   const aboutTrigger = get('[data-oj-example-about]');

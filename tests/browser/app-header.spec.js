@@ -72,6 +72,40 @@ const barLinks = (page) => page.locator('[data-oj-app-header-links] > a');
 const more = (page) => page.getByRole('button', { name: 'More', exact: true });
 const menu = (page) => page.locator('[data-oj-dropdown-menu]');
 
+test('standalone vanilla header supports overflow, theme and About without Storybook', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/examples/vanilla/');
+  await page.evaluate(() => document.fonts.ready);
+  await page.getByRole('tab', { name: 'History' }).click();
+  await more(page).press('ArrowUp');
+  const summary = page.getByRole('menuitem', { name: 'Batch summary' });
+  await expect(summary).toBeFocused();
+  await summary.press('Enter');
+  await expect(page).toHaveURL(/#tool-summary$/);
+  await expect(page.locator('#tool-summary')).toBeVisible();
+
+  const theme = page.getByRole('button', { name: 'Dark theme' });
+  await expect(theme).toHaveAttribute('aria-pressed', 'false');
+  await theme.press('Space');
+  await expect(page.locator('html')).toHaveAttribute('data-oj-theme', 'dark');
+  const about = page.getByRole('button', { name: 'About this example' });
+  await about.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Image workspace' });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(about).toBeFocused();
+
+  await about.press('Enter');
+  await expect(dialog).toBeVisible();
+  await page.evaluate(() =>
+    window.dispatchEvent(new PageTransitionEvent('pagehide')),
+  );
+  await expect(page.locator('#app')).toBeEmpty();
+});
+
 async function expectOriginalLinks(page) {
   expect(
     await page.evaluate(() => {
