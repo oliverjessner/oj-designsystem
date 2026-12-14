@@ -49,6 +49,27 @@ export async function verifyConsumer(tarball) {
         { cwd: target, stdio: 'pipe' },
       );
       execFileSync('npm', ['run', 'build'], { cwd: target, stdio: 'pipe' });
+      if (example === 'vanilla') {
+        // Resolve declarations from the installed tarball, outside this repo.
+        const fixture = 'about-consumer.mts';
+        await cp(
+          path.join(source, 'tests', fixture),
+          path.join(target, fixture),
+        );
+        execFileSync(
+          process.execPath,
+          [
+            fileURLToPath(import.meta.resolve('typescript/bin/tsc')),
+            '--strict',
+            '--noEmit',
+            '--module',
+            'NodeNext',
+            fixture,
+          ],
+          { cwd: target, stdio: 'inherit' },
+        );
+        console.log('Packed AboutPanel and AboutModal type checks passed.');
+      }
       execFileSync(
         'node',
         [
