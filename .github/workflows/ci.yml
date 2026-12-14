@@ -14,15 +14,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm run format:check
-      - run: npm test
-      - run: npm run build
-      - run: npm run build-storybook
       - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm run test:browser
-      - run: npm run verify:package
-      - run: npm run verify:consumer
+      - run: npm run check
       - uses: actions/upload-artifact@v4
         if: always()
         with:

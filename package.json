@@ -41,6 +41,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
+    "check": "npm run lint && npm run format:check && npm test && npm run build && npm run build-storybook && npm run test:browser && npm run verify:package && npm run verify:consumer",
     "dev": "npm run storybook",
     "build": "node scripts/build.mjs",
     "test": "vitest run",
@@ -48,13 +49,12 @@
     "lint": "eslint . && node scripts/check-css.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "storybook": "storybook dev -p 6006 --no-open",
+    "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "verify:package": "node scripts/verify-package.mjs",
     "verify:consumer": "node scripts/verify-consumer.mjs",
     "publish:npm": "node scripts/publish.mjs",
     "prepack": "npm run build",
-    "prestorybook": "npm run build",
     "prebuild-storybook": "npm run build"
   },
   "publishConfig": {
