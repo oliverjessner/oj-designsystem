@@ -38,7 +38,7 @@ function example(config, theme) {
     const dialog = canvas.getByRole('dialog', { name: config.appName });
     await expect(dialog).toBeVisible();
     const close = within(dialog).getByRole('button', {
-      name: 'Close',
+      name: config.language === 'de' ? 'Schließen' : 'Close',
       exact: true,
     });
     await expect(close).toHaveFocus();
@@ -106,3 +106,4 @@ export const LongText = example({
     'Long descriptions and metadata wrap in narrow windows. The complete dialog scrolls when the window is short, keeping every action reachable.',
   author: 'A longer author or organization name supplied by the host app',
 });
+export const German = example({ ...bulkpixel, language: 'de' });

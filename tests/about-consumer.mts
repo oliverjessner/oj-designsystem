@@ -1,8 +1,31 @@
-import { createAboutModal, createAboutPanel } from 'oj-designsystem';
+import {
+  createAboutModal,
+  createAboutPanel,
+  createAppSettings,
+  type AppLanguage,
+} from 'oj-designsystem';
 
 const appName = 'Example';
 const website = 'https://example.org/';
 const sourceCode = 'https://example.org/source';
+const logo = './logo.png';
+const settings = createAppSettings({ appName, logo });
+const language: AppLanguage = settings.language();
+const about = createAboutModal({ appName, language });
+createAppSettings({
+  appName,
+  logo,
+  root: document.body,
+  theme: { storageKey: null },
+  languageStorageKey: null,
+  defaultLanguage: 'de',
+  onAbout: (trigger) => about.open(trigger),
+});
+settings.dispose();
+// @ts-expect-error AppSettings always needs the host logo.
+createAppSettings({ appName });
+// @ts-expect-error The built-in translations are German and English.
+createAppSettings({ appName, logo, defaultLanguage: 'fr' });
 
 createAboutPanel({ appName });
 createAboutModal({ appName, website: null, sourceCode: '' });

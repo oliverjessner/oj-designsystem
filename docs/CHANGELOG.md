@@ -1,3 +1,7 @@
+# Unreleased
+
+- Add `createAppSettings({ appName, logo })` with BulkPixel’s System, Light and Dark previews, saved English and German preferences, and a localized About dialog with optional version.
+
 # 1.0.2
 
 - Add `createAboutModal` with a single outer frame, borderless metadata, fixed shared actions, local accent, native Escape/focus return and responsive Light/Dark stories and tests for Pitchary, BulkPixel and NO BULLSHIT RSS.

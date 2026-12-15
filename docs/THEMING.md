@@ -97,7 +97,7 @@ const cleanup = initTheme(document, {
 });
 ```
 
-`storageKey` defaults to `oj-theme`; set it to `null` to disable preference storage for isolated previews. `defaultTheme` accepts `system` (default), `light` or `dark`. A valid saved `light` / `dark` choice takes priority; invalid values are ignored. Without a saved choice, `system` follows live `prefers-color-scheme` changes. Once a user chooses, that explicit choice stays active. Controllers using the same non-null storage key share one preference in the current page and across windows; removing the saved key returns to the configured default. Use `null` or a different key for an independent controller. If browser storage is unavailable, the toggle still works for the current page.
+`storageKey` defaults to `oj-theme`; set it to `null` to disable preference storage for isolated previews. `defaultTheme` accepts `system` (default), `light` or `dark`. A saved `light`, `dark` or `system` choice takes priority. Invalid values are ignored. System follows live `prefers-color-scheme` changes. [App settings](JS-API.md#app-settings) lets users return to System after a fixed choice. It clears the key for a system default and saves `system` for a fixed default. Controllers using the same non-null storage key share one preference in the current page and across windows; removing the saved key returns to the configured default. Use `null` or a different key for an independent controller. If browser storage is unavailable, the toggle still works for the current page.
 
 When using a custom key or default with the classic bootstrap, configure its script to match the controller:
 

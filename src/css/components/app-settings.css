@@ -1,0 +1,163 @@
+.oj-app-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--oj-space-4);
+  inline-size: min(100%, 44.5rem);
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  color: var(--oj-text);
+  container-type: inline-size;
+}
+
+.oj-app-settings :is(.oj-helper, .oj-caption) {
+  margin-block: var(--oj-space-1) 0;
+}
+
+.oj-app-settings .oj-inline-message {
+  margin-block: var(--oj-space-3) 0;
+}
+
+.oj-app-settings-row,
+.oj-app-settings-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--oj-space-3);
+  min-inline-size: 0;
+}
+
+.oj-app-settings-row {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.oj-app-settings-identity img {
+  flex: none;
+  object-fit: contain;
+}
+
+.oj-app-settings .oj-panel > .oj-app-settings-row {
+  padding-block-start: var(--oj-space-5);
+  border-block-start: 1px solid var(--oj-border-subtle);
+}
+
+.oj-app-settings .oj-segmented {
+  display: flex;
+  inline-size: min(100%, 15rem);
+}
+
+.oj-app-settings .oj-segmented label,
+.oj-app-settings .oj-segmented span {
+  flex: 1;
+}
+
+.oj-app-settings-themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--oj-space-3);
+  margin-block: var(--oj-space-4) var(--oj-space-5);
+}
+
+.oj-app-settings-themes label {
+  position: relative;
+  display: grid;
+  gap: var(--oj-space-2);
+  text-align: center;
+  font-weight: var(--oj-weight-medium);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Miniature windows keep their own palettes in both application themes. */
+.oj-app-settings-preview {
+  --oj-preview-light: #e4e9f0;
+  --oj-preview-dark: #17191e;
+  --oj-preview-window: #fff;
+  --oj-preview-line: #b7c1ce;
+  position: relative;
+  overflow: hidden;
+  block-size: clamp(5rem, 13vh, 8rem);
+  border-radius: var(--oj-radius-lg);
+  border: 1px solid var(--oj-border-subtle);
+  background: var(--oj-preview-light);
+}
+
+.oj-app-settings-preview[data-oj-preview='dark'] {
+  background: var(--oj-preview-dark);
+}
+
+.oj-app-settings-preview[data-oj-preview='system'] {
+  background: linear-gradient(
+    90deg,
+    var(--oj-preview-light) 50%,
+    var(--oj-preview-dark) 50%
+  );
+}
+
+.oj-app-settings-preview::before,
+.oj-app-settings-preview[data-oj-preview='system']::after {
+  content: '';
+  position: absolute;
+  inset: 18% 14% -12%;
+  border-radius: var(--oj-radius-md);
+  background:
+    linear-gradient(var(--oj-accent) 0 0) 16% 20% / 24% 8%,
+    linear-gradient(var(--oj-preview-line) 0 0) 25% 44% / 55% 5%,
+    linear-gradient(var(--oj-preview-line) 0 0) 46% 60% / 75% 5%,
+    var(--oj-preview-window);
+  background-repeat: no-repeat;
+  box-shadow: var(--oj-shadow-md);
+}
+
+.oj-app-settings-preview[data-oj-preview='dark'],
+.oj-app-settings-preview[data-oj-preview='system']::after {
+  --oj-preview-window: #2b3038;
+  --oj-preview-line: #687281;
+}
+
+.oj-app-settings-preview[data-oj-preview='system']::after {
+  clip-path: inset(0 0 0 50%);
+}
+
+.oj-app-settings-themes label:hover .oj-app-settings-preview,
+.oj-app-settings-themes input:checked + .oj-app-settings-preview {
+  border-color: var(--oj-accent);
+}
+
+.oj-app-settings-themes input:checked + .oj-app-settings-preview {
+  box-shadow: 0 0 0 2px var(--oj-accent);
+}
+
+/* WebKit can move native radio focus with arrows without :focus-visible. */
+.oj-app-settings .oj-segmented input:focus + span {
+  outline: var(--oj-focus-width) solid var(--oj-focus-color);
+  outline-offset: 1px;
+}
+
+.oj-app-settings-themes input:focus + .oj-app-settings-preview {
+  outline: var(--oj-focus-width) solid var(--oj-focus-color);
+  outline-offset: var(--oj-space-1);
+}
+
+@container (max-width: 22rem) {
+  .oj-app-settings > .oj-panel {
+    padding: var(--oj-space-3);
+  }
+
+  .oj-app-settings-preview {
+    block-size: 4rem;
+    border-radius: var(--oj-radius-md);
+  }
+
+  .oj-app-settings .oj-segmented,
+  .oj-app-settings-row > .oj-button {
+    inline-size: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .oj-app-settings-themes input:checked + .oj-app-settings-preview,
+  .oj-app-settings .oj-segmented input:checked + span {
+    border: 3px solid Highlight;
+  }
+}

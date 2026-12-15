@@ -111,6 +111,8 @@ Website components include [Section Intro, Hero / Display Headline, Split / CTA 
 
 Prose is opt-in and uses a readable 68ch measure. Big Numbers sections use `oj-big-number-section`, `oj-big-number-list` and native term/value pairs for prominent website statistics. Optional `data-oj-count-up` values animate once when visible through `initOJ` or `initCountUps`; final HTML remains readable without JavaScript and with reduced motion. See the complete [markup example](docs/COMPONENTS.md#big-numbers-website-section) and [animation API](docs/JS-API.md#count-up-animation).
 
+Use `createAppSettings({ appName, logo })` for System, Light and Dark previews, an English / Deutsch switch and a localized About dialog. Append `node` in your theme scope and listen for `oj:languagechange` to translate the rest of the app. See the [settings example](docs/JS-API.md#app-settings).
+
 Use `createAboutPanel({ appName, version, onOpenExternal })` for app information with optional logo, description, author, license, website and source code. It uses literal text and host-owned callbacks. See the [API](docs/JS-API.md#about-panels) and [Tauri About-window integration](docs/TAURI-ABOUT.md).
 
 Use `createAboutModal({ appName, version, accent, onOpenExternal })` for the complete shared About dialog. Mount `node`, call `open(trigger)`, and `dispose()` before removal. It owns the single frame, borderless content, fixed Website / Source code / Close buttons, Light/Dark appearance, Escape and focus return. See the [modal API](docs/JS-API.md#about-modals).

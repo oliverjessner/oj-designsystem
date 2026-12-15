@@ -13,6 +13,7 @@ import {
   createMultiselect,
   createAboutPanel,
   createAboutModal,
+  createAppSettings,
   initTooltips,
   initDialogs,
   initCountUps,
@@ -95,6 +96,55 @@ Authored links belong directly in `[data-oj-app-header-links]`, followed by the 
 
 Header layout responds to width changes, loaded fonts and changed link text. `data-oj-app-header-ready` is runtime-owned and is restored on cleanup. It keeps focus useful if a focused destination moves out of the visible bar, and restores ordinary navigation semantics when links return to the bar. Cleanup closes the owned menu, releases observers/listeners and restores the authored links and attributes; repeated initialization and cleanup follow normal component ownership. Keep Settings last in the markup. Without initialization, every destination stays available in a wrapping navigation bar.
 
+## App settings
+
+`createAppSettings({ appName, logo })` creates a complete settings view with theme previews, a language switch and a localized About dialog. Mount the returned `node` in the same scope as the theme. The factory works independently of `initOJ`.
+
+```js
+import 'oj-designsystem/styles.css';
+import { createAppSettings } from 'oj-designsystem';
+
+const settings = createAppSettings({ appName: 'My app', logo: './logo.png' });
+document.querySelector('#settings').append(settings.node);
+```
+
+The view translates its own labels in place and sets its own `lang`. Use `settings.language()` at startup and the bubbling `oj:languagechange` event (detail type `LanguageChangeDetail`) for user changes. The host translates other views and native menus. For example, an app with its own translation function can mount and release the view like this.
+
+```js
+function mountSettings(container, appInfo, setLanguage) {
+  const view = createAppSettings({
+    appName: appInfo.name,
+    logo: appInfo.logo,
+    version: appInfo.version,
+    theme: { storageKey: 'my-app-theme' },
+    languageStorageKey: 'my-app-language',
+  });
+  const changed = (event) => setLanguage(event.detail.language);
+  view.node.addEventListener('oj:languagechange', changed);
+  container.append(view.node);
+  setLanguage(view.language());
+  return () => {
+    view.node.removeEventListener('oj:languagechange', changed);
+    view.dispose();
+    view.node.remove();
+  };
+}
+```
+
+| Option               | Contract                                                                                                                                                                               |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `appName`, `logo`    | Required nonempty strings. Use a local image URL. The adjacent name identifies the image.                                                                                              |
+| `version`            | Optional literal version string for the app card and dialog.                                                                                                                           |
+| `root`               | Document or element controlling the theme, defaulting to the current document.                                                                                                         |
+| `theme`              | [Theme options](#themes) used when creating a controller. Defaults to system preference and the `oj-theme` storage key.                                                                |
+| `defaultLanguage`    | `'en'` or `'de'` when no saved choice exists. Defaults to German for a German scope or document, otherwise English.                                                                    |
+| `languageStorageKey` | Defaults to `oj-language`. Pass `null` to skip language storage. Use distinct keys for apps on the same origin.                                                                        |
+| `onAbout(trigger)`   | Optional callback receiving the button. Supply it to open an existing dialog or native window. By default the view owns an AboutModal with the supplied identity and current language. |
+
+The factory connects to an existing `initTheme(root)` controller, including its storage key and defaults. Otherwise it starts one for the lifetime of the settings views on that root. If settings mount only when visiting a route, call `initTheme` at app startup and dispose it after the views. Keep the same key for the early theme script. The System radio follows OS changes and removes the saved override with the standard system default. For a fixed default it stores `system` explicitly. A blocked write shows an inline warning and the choice still applies immediately.
+
+`dispose()` closes the owned dialog and releases handlers. It leaves the host node and current theme in place. See [App settings](COMPONENTS.md#app-settings) and **Components/AppSettings** in Storybook.
+
 ## About panels
 
 `createAboutPanel(config)` creates an unmounted, self-owned information panel and returns `{ node, dispose }`. It is independent of `initOJ`. Mount `node` after supplying the host's runtime metadata and external-opening callback:
@@ -164,6 +214,7 @@ function disposeAbout() {
 | `version`, `description`, `author`, `license` | Optional literal strings; trimmed, with absent/null/blank fields omitted.                                                                          |
 | `website`, `sourceCode`                       | Optional absolute HTTP(S) URLs, validated as in AboutPanel. Missing URLs omit their action; Close always remains.                                  |
 | `onOpenExternal`                              | Required for configured URLs: `(url: string) => void \| Promise<void>`. No native navigation or global opener.                                     |
+| `language`                                    | Optional `'en'` (default) or `'de'` for the shared metadata and action labels.                                                                     |
 | `accent`                                      | Optional nonempty CSS color, validated by the owner document's CSS parser and applied as local `--oj-accent`. Omit/null to inherit the app accent. |
 | `document`                                    | Optional owner document; defaults to `globalThis.document`.                                                                                        |
 

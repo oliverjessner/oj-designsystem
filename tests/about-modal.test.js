@@ -195,3 +195,18 @@ it('imports without browser globals and creates all nodes in the supplied docume
     ),
   ).toBe(true);
 });
+
+it('uses fixed German metadata and action labels when requested', () => {
+  const { node } = create({ language: 'de' });
+  expect(node.lang).toBe('de');
+  expect(
+    [...node.querySelectorAll('dt, button')].map((item) => item.textContent),
+  ).toEqual([
+    'Version',
+    'Autor',
+    'Lizenz',
+    'Website',
+    'Quellcode',
+    'Schließen',
+  ]);
+});

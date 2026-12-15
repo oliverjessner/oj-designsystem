@@ -53,12 +53,15 @@ Use `initOJ(root)` for the rows marked **Yes**, or call the individual initializ
 | [Video preview](JS-API.md#video-previews)        | `initVideoPreviews` | Yes         | `data-oj-video-preview` with video and toggle       | Returned cleanup       |
 | [Theme toggle](JS-API.md#themes)                 | `initTheme`         | No          | `button[data-oj-theme-toggle]` in theme scope       | Theme cleanup          |
 | [Searchable selection](JS-API.md#multiselect)    | `createMultiselect` | No          | Append `node` before opening                        | Dispose and remove     |
+| [App settings](JS-API.md#app-settings)           | `createAppSettings` | No          | Append `node` in the theme scope                    | Dispose and remove     |
 | [Embedded app info](JS-API.md#about-panels)      | `createAboutPanel`  | No          | Append `node` to container                          | Dispose and remove     |
 | [About dialog](JS-API.md#about-modals)           | `createAboutModal`  | No          | Append `node` in theme scope, then `open(trigger)`  | Dispose and remove     |
 | [Confirmation](JS-API.md#native-dialogs)         | `confirmDialog`     | No          | Automatic                                           | Automatic on close     |
 | [Notification](JS-API.md#toast)                  | `toast`             | No          | Automatic in `root`                                 | Timeout or `dismiss()` |
 
-**Multiselect, AboutPanel and AboutModal each own their lifecycle.** Keep the factory handle, remove app listeners, call `handle.dispose()`, then `handle.node.remove()`. For either About factory, supply `onOpenExternal` whenever you provide `website` or `sourceCode`.
+**Multiselect, AppSettings, AboutPanel and AboutModal each own their lifecycle.** Keep the factory handle, remove app listeners, call `handle.dispose()`, then `handle.node.remove()`. For either About factory, supply `onOpenExternal` whenever you provide `website` or `sourceCode`.
+
+For a settings page use `createAppSettings({ appName, logo })`. It reuses the app's `initTheme` controller or starts one on the supplied root. Read `language()` on mount and handle `oj:languagechange` to translate the rest of the app. Supply `onAbout(trigger)` if the app already owns its About window.
 
 ## Component examples
 

@@ -52,18 +52,14 @@ function selection(
   config,
   stored = storedTheme(root, config.storageKey),
 ) {
-  if (validTheme(stored)) return { theme: stored, followsSystem: false };
+  const preference =
+    validTheme(stored) || stored === 'system' ? stored : config.defaultTheme;
+  if (preference !== 'system')
+    return { theme: preference, followsSystem: false };
   const query = mediaQuery(root);
   return {
-    theme:
-      config.defaultTheme === 'system'
-        ? query
-          ? query.matches
-            ? 'dark'
-            : 'light'
-          : 'dark'
-        : config.defaultTheme,
-    followsSystem: config.defaultTheme === 'system',
+    theme: query && !query.matches ? 'light' : 'dark',
+    followsSystem: true,
   };
 }
 
@@ -110,10 +106,34 @@ export function initTheme(root, options) {
 
   const instance = {
     buttons: new Set(),
+    subscribers: new Set(),
+    get preference() {
+      return current.followsSystem ? 'system' : current.theme;
+    },
     accept(next, source) {
       current = next;
       apply(target, next.theme, source);
       sync();
+      for (const update of this.subscribers) update(this.preference);
+    },
+    choose(preference) {
+      let saved = true;
+      if (config.storageKey !== null) {
+        try {
+          if (preference === 'system' && config.defaultTheme === 'system')
+            window.localStorage.removeItem(config.storageKey);
+          else window.localStorage.setItem(config.storageKey, preference);
+        } catch {
+          saved = false;
+        }
+      }
+      const next = selection(target, config, preference);
+      this.accept(next, 'toggle');
+      // Storage events only reach other documents. Keep local scopes in
+      // sync even when the preference cannot be persisted.
+      for (const peer of peers ?? [])
+        if (peer !== this) peer.accept(next, 'toggle');
+      return saved;
     },
   };
 
@@ -183,19 +203,7 @@ export function initTheme(root, options) {
       event.preventDefault();
       const theme =
         target.getAttribute('data-oj-theme') === 'dark' ? 'light' : 'dark';
-      if (config.storageKey !== null) {
-        try {
-          window.localStorage.setItem(config.storageKey, theme);
-        } catch {
-          // A blocked/quota-limited store must not prevent a usable theme toggle.
-        }
-      }
-      const next = { theme, followsSystem: false };
-      instance.accept(next, 'toggle');
-      // Storage events reach other documents, not controllers in this window.
-      // Broadcast the explicit choice even when persistence is unavailable.
-      for (const peer of peers ?? [])
-        if (peer !== instance) peer.accept(next, 'toggle');
+      instance.choose(theme);
     },
     cleanup,
   );
@@ -255,4 +263,25 @@ export function initTheme(root, options) {
     }
   });
   return cleanupAll(cleanup);
+}
+
+// Internal binding for settings. Observe the preference even when changing
+// between System and a fixed scheme doesn't change the resolved color.
+export function connectTheme(root, options, update) {
+  const target = themeRoot(root);
+  let instance = instances.get(target);
+  if (!instance) {
+    const cleanup = initTheme(target, options);
+    instance = instances.get(target);
+    instance.releaseSettingsTheme = cleanup;
+  }
+  instance.subscribers.add(update);
+  update(instance.preference);
+  return {
+    choose: (value) => instance.choose(value),
+    dispose() {
+      instance.subscribers.delete(update);
+      if (!instance.subscribers.size) instance.releaseSettingsTheme?.();
+    },
+  };
 }
