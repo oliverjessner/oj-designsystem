@@ -1,4 +1,4 @@
-# Unreleased
+# 1.0.3
 
 - Add `createAppSettings({ appName, logo })` with BulkPixel’s System, Light and Dark previews, saved English and German preferences, and a localized About dialog with optional version.
 
