@@ -12,6 +12,6 @@
     "oj-designsystem": "file:../.."
   },
   "devDependencies": {
-    "vite": "8.3.3"
+    "vite": "8.3.7"
   }
 }
