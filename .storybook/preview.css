@@ -64,3 +64,29 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.oj-story-wrapper:has(.oj-story-workspace) {
+  padding: 0;
+}
+.oj-story-demo:has(.oj-story-workspace) {
+  max-width: none;
+}
+.oj-story-workspace {
+  display: flex;
+  height: 100dvh;
+  background: var(--oj-bg);
+  color: var(--oj-text);
+}
+.oj-story-workspace > main {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: auto;
+  padding: clamp(var(--oj-space-2), 4vw, var(--oj-space-10));
+  overflow-wrap: anywhere;
+}
+.oj-story-workspace .oj-list {
+  max-inline-size: 42rem;
+}
+.oj-story-workspace .oj-list-item {
+  padding-inline: var(--oj-space-4);
+}

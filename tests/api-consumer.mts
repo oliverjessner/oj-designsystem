@@ -2,6 +2,9 @@ import {
   createAboutModal,
   createAboutPanel,
   createAppSettings,
+  initSidebars,
+  setSidebarCollapsed,
+  type SidebarChangeDetail,
   type AppLanguage,
 } from 'oli-designsystem';
 
@@ -46,3 +49,14 @@ createAboutPanel({ appName, sourceCode });
 createAboutModal({ appName, website });
 // @ts-expect-error A source action alone also needs an opener.
 createAboutModal({ appName, sourceCode });
+
+const sidebar = document.createElement('aside');
+const disposeSidebar = initSidebars(sidebar, { storageKey: 'example.sidebar' });
+sidebar.addEventListener('oj:sidebarchange', (event) => {
+  const { collapsed } = (event as CustomEvent<SidebarChangeDetail>).detail;
+  const changed: boolean = setSidebarCollapsed(sidebar, collapsed);
+  console.log(changed);
+});
+// @ts-expect-error The API accepts a boolean, never a storage string.
+setSidebarCollapsed(sidebar, 'false');
+disposeSidebar();

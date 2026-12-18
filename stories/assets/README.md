@@ -13,3 +13,5 @@ ffmpeg -f lavfi -i 'color=c=0x0f1114:s=480x270:r=12:d=8' -vf 'drawbox=x=40:y=55:
 The small product logos are copied unchanged from Oliver Jessner's local app repositories: `pinefetch.png` from PineFetch `src/images/favicon.png`, `bulkpixel.png` from BulkPixel `src-tauri/icons/32x32.png`, and `no-bullshit-rss.png` from NO-BULLSHIT-RSS `public/images/logo/logo_small.png`. They demonstrate consumer-supplied branding in Storybook and are excluded from the published library.
 
 The AboutPanel examples use higher-resolution, unchanged native icons in `about/`: BulkPixel and Pitchary `src-tauri/icons/128x128.png`, PineFetch `src-tauri/icons/icon.iconset/icon_128x128.png`, and NO-BULLSHIT-RSS `src-tauri/icons/icon.png`. These are development-only branding fixtures; the published component expects a consumer-supplied logo.
+
+The Sidebar examples use Pitchary’s `public/favicon.svg` and NO-BULLSHIT-RSS’s `public/images/logo/logo_small.png` (here `rss-sidebar.png`), copied unchanged from the local apps for Storybook only.

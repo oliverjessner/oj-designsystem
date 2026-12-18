@@ -51,7 +51,7 @@ export async function verifyConsumer(tarball) {
       execFileSync('npm', ['run', 'build'], { cwd: target, stdio: 'pipe' });
       if (example === 'vanilla') {
         // Resolve declarations from the installed tarball, outside this repo.
-        const fixture = 'about-consumer.mts';
+        const fixture = 'api-consumer.mts';
         await cp(
           path.join(source, 'tests', fixture),
           path.join(target, fixture),
@@ -69,7 +69,7 @@ export async function verifyConsumer(tarball) {
           { cwd: target, stdio: 'inherit' },
         );
         console.log(
-          'Packed AboutPanel, AboutModal and AppSettings type checks passed.',
+          'Packed AboutPanel, AboutModal, AppSettings and Sidebar type checks passed.',
         );
       }
       execFileSync(
@@ -81,7 +81,7 @@ export async function verifyConsumer(tarball) {
         import assert from 'node:assert/strict';
         import { readFile } from 'node:fs/promises';
         const api = await import('oli-designsystem');
-        for (const name of ['initOJ','initAppHeaders','initTheme','applyTheme','initTabs','initDropdowns','createMultiselect','createAboutPanel','createAboutModal','createAppSettings','initTooltips','initDialogs','initCountUps','initVideoPreviews','openDialog','closeDialog','confirmDialog','toast']) assert.equal(typeof api[name], 'function');
+        for (const name of ['initOJ','initSidebars','setSidebarCollapsed','initAppHeaders','initTheme','applyTheme','initTabs','initDropdowns','createMultiselect','createAboutPanel','createAboutModal','createAppSettings','initTooltips','initDialogs','initCountUps','initVideoPreviews','openDialog','closeDialog','confirmDialog','toast']) assert.equal(typeof api[name], 'function');
         for (const name of ['styles.css','tokens.css','fonts.css','fontawesome.css','theme-init.js']) await readFile(new URL(import.meta.resolve('oli-designsystem/'+name)));
         assert.equal(api.initOJ instanceof Function, true);
         if (${JSON.stringify(example)} === 'tauri-about') {
