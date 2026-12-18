@@ -25,13 +25,13 @@ export default {
       ...config.resolve,
       alias: [
         {
-          find: /^oj-designsystem\/styles\.css$/,
+          find: /^oli-designsystem\/styles\.css$/,
           replacement: fileURLToPath(
             new URL(dev ? './dev.css' : '../dist/styles.css', import.meta.url),
           ),
         },
         {
-          find: /^oj-designsystem$/,
+          find: /^oli-designsystem$/,
           replacement: fileURLToPath(
             new URL(
               dev ? '../src/js/index.js' : '../dist/index.js',

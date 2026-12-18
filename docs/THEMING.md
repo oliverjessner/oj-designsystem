@@ -6,7 +6,7 @@ CSS keeps the existing dark default when no theme is selected. `initTheme()` cho
 
 ## Minimal integration
 
-Copy the package's `dist` directory to your app's static `/vendor/oj` directory, including its local assets. This complete example needs no runtime CDN or framework:
+Copy the package's `dist` directory to your app's static `/vendor/oli-designsystem` directory, including its local assets. This complete example needs no runtime CDN or framework:
 
 ```html
 <!doctype html>
@@ -15,8 +15,8 @@ Copy the package's `dist` directory to your app's static `/vendor/oj` directory,
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>My app</title>
-    <script src="/vendor/oj/theme-init.js"></script>
-    <link rel="stylesheet" href="/vendor/oj/styles.css" />
+    <script src="/vendor/oli-designsystem/theme-init.js"></script>
+    <link rel="stylesheet" href="/vendor/oli-designsystem/styles.css" />
     <style>
       :root {
         --oj-accent: #22c55e;
@@ -44,7 +44,7 @@ Copy the package's `dist` directory to your app's static `/vendor/oj` directory,
     </button>
     <main class="oj-container"><h1 class="oj-heading-1">My app</h1></main>
     <script type="module">
-      import { initOJ, initTheme } from '/vendor/oj/index.js';
+      import { initOJ, initTheme } from '/vendor/oli-designsystem/index.js';
       const cleanupTheme = initTheme();
       const cleanupUI = initOJ();
       // Call cleanupUI() and cleanupTheme() before disposing an owned app scope.
@@ -53,7 +53,7 @@ Copy the package's `dist` directory to your app's static `/vendor/oj` directory,
 </html>
 ```
 
-In a bundled app, keep the same early classic script and import `initOJ` / `initTheme` from `oj-designsystem` in your entry module. The package also exports the classic file as `oj-designsystem/theme-init.js` for your build to copy. Its only effect is applying the initial root theme; it exposes no global object and does not initialize controls. Importing the main ESM entry remains side-effect-free. Keep the bootstrap before stylesheet/body markup and avoid `async`, `defer` or `type="module"` on that script.
+In a bundled app, keep the same early classic script and import `initOJ` / `initTheme` from `oli-designsystem` in your entry module. The package also exports the classic file as `oli-designsystem/theme-init.js` for your build to copy. Its only effect is applying the initial root theme; it exposes no global object and does not initialize controls. Importing the main ESM entry remains side-effect-free. Keep the bootstrap before stylesheet/body markup and avoid `async`, `defer` or `type="module"` on that script.
 
 The shared [AppHeader](COMPONENTS.md#app-header) places this same button in its final utility slot:
 
@@ -85,7 +85,7 @@ Keep the accessible name stable: `aria-pressed="true"` means the dark theme is a
 ## Preference, storage and lifecycle
 
 ```js
-import { applyTheme, initTheme } from 'oj-designsystem';
+import { applyTheme, initTheme } from 'oli-designsystem';
 
 // Optional synchronous step when your app supplies its own blocking head script:
 applyTheme(document, { storageKey: 'my-app-theme', defaultTheme: 'system' });
@@ -103,7 +103,7 @@ When using a custom key or default with the classic bootstrap, configure its scr
 
 ```html
 <script
-  src="/vendor/oj/theme-init.js"
+  src="/vendor/oli-designsystem/theme-init.js"
   data-oj-theme-storage-key="my-app-theme"
   data-oj-theme-default="system"
 ></script>
@@ -186,7 +186,7 @@ Override input/base tokens at the theme root and check contrast after changing t
 | Focus                       | `--oj-focus-color`, `--oj-focus-width`, `--oj-focus-offset`                                                      |
 | Layout inputs               | `--oj-gap`, `--oj-grid-min`                                                                                      |
 
-Source defaults live in `src/css/tokens.css`. The standalone `oj-designsystem/tokens.css` export provides the vocabulary without component CSS. `fonts.css` and `fontawesome.css` are separately exported; `styles.css` includes all foundations and components.
+Source defaults live in `src/css/tokens.css`. The standalone `oli-designsystem/tokens.css` export provides the vocabulary without component CSS. `fonts.css` and `fontawesome.css` are separately exported; `styles.css` includes all foundations and components.
 
 ## Derived tokens
 

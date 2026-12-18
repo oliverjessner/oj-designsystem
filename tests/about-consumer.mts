@@ -3,7 +3,7 @@ import {
   createAboutPanel,
   createAppSettings,
   type AppLanguage,
-} from 'oj-designsystem';
+} from 'oli-designsystem';
 
 const appName = 'Example';
 const website = 'https://example.org/';

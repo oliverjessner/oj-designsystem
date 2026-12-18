@@ -58,6 +58,11 @@ export async function verifyPackage() {
     }
   }
   const pkg = JSON.parse(await readFile('package.json', 'utf8'));
+  const lock = JSON.parse(await readFile('package-lock.json', 'utf8'));
+  for (const manifest of [pkg, lock, lock.packages[''], pack]) {
+    assert.equal(manifest.name, 'oli-designsystem');
+    assert.equal(manifest.version, pkg.version);
+  }
   for (const [name, value] of Object.entries(pkg.exports)) {
     if (name.includes('*')) continue;
     for (const target of typeof value === 'string'

@@ -1,8 +1,10 @@
-import 'oj-designsystem/styles.css';
-import { applyTheme, initOJ, initTheme } from 'oj-designsystem';
+import 'oli-designsystem/styles.css';
+import { applyTheme, initOJ, initTheme } from 'oli-designsystem';
 import { useEffect, useGlobals, useMemo } from 'storybook/preview-api';
 import './preview.css';
 import { PRODUCT_ACCENTS, resolveAccent } from './accents.js';
+
+document.title = 'oliDesignsystem';
 
 const controllerCleanups = new WeakMap();
 const appliedThemeGlobals = new WeakMap();

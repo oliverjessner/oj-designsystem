@@ -1,4 +1,4 @@
-import { toast } from 'oj-designsystem';
+import { toast } from 'oli-designsystem';
 
 // Markup supplied to this helper consists only of repository-authored examples.
 // Runtime text belongs in textContent; this is not an HTML escaping API.

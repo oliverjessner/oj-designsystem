@@ -1,4 +1,4 @@
-import { createAppSettings } from 'oj-designsystem';
+import { createAppSettings } from 'oli-designsystem';
 import { story } from './helpers.js';
 import bulkpixelLogo from './assets/about/bulkpixel.png';
 import pitcharyLogo from './assets/about/pitchary.png';

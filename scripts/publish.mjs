@@ -34,6 +34,9 @@ export async function publishPackage(options = {}, dependencies = {}) {
     await readFile(path.join(root, 'package.json'), 'utf8'),
   );
   if (pkg.private) throw new Error('A private package cannot be published.');
+  if (pkg.name !== 'oli-designsystem') {
+    throw new Error('This release script only publishes oli-designsystem.');
+  }
   const dryRun = Boolean(
     options.dryRun || process.env.npm_config_dry_run === 'true',
   );

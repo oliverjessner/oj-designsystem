@@ -1,5 +1,5 @@
 import { expect, userEvent, within } from 'storybook/test';
-import { createAboutModal } from 'oj-designsystem';
+import { createAboutModal } from 'oli-designsystem';
 import { story } from './helpers.js';
 import { resolveAccent } from '../.storybook/accents.js';
 import bulkpixelLogo from './assets/about/bulkpixel.png';

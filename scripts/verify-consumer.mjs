@@ -32,7 +32,7 @@ export async function verifyConsumer(tarball) {
       const pkg = JSON.parse(
         await readFile(path.join(target, 'package.json'), 'utf8'),
       );
-      pkg.dependencies['oj-designsystem'] = pathToFileURL(artifact).href;
+      pkg.dependencies['oli-designsystem'] = pathToFileURL(artifact).href;
       await writeFile(
         path.join(target, 'package.json'),
         JSON.stringify(pkg, null, 2) + '\n',
@@ -80,9 +80,9 @@ export async function verifyConsumer(tarball) {
           `
         import assert from 'node:assert/strict';
         import { readFile } from 'node:fs/promises';
-        const api = await import('oj-designsystem');
+        const api = await import('oli-designsystem');
         for (const name of ['initOJ','initAppHeaders','initTheme','applyTheme','initTabs','initDropdowns','createMultiselect','createAboutPanel','createAboutModal','createAppSettings','initTooltips','initDialogs','initCountUps','initVideoPreviews','openDialog','closeDialog','confirmDialog','toast']) assert.equal(typeof api[name], 'function');
-        for (const name of ['styles.css','tokens.css','fonts.css','fontawesome.css','theme-init.js']) await readFile(new URL(import.meta.resolve('oj-designsystem/'+name)));
+        for (const name of ['styles.css','tokens.css','fonts.css','fontawesome.css','theme-init.js']) await readFile(new URL(import.meta.resolve('oli-designsystem/'+name)));
         assert.equal(api.initOJ instanceof Function, true);
         if (${JSON.stringify(example)} === 'tauri-about') {
           for (const file of ['index.html', 'about.html', 'about-appearance.js']) {

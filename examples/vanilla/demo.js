@@ -1,4 +1,4 @@
-import { confirmDialog, createAboutModal, toast } from 'oj-designsystem';
+import { confirmDialog, createAboutModal, toast } from 'oli-designsystem';
 import { version } from './package.json';
 
 const starterFiles = [
@@ -177,9 +177,9 @@ export function setupTool(root, onOpenExternal) {
   const about = createAboutModal({
     appName: 'Image workspace',
     version,
-    description: 'The vanilla oj-designsystem package consumer example.',
-    website: 'https://github.com/oliverjessner/oj-designsystem#readme',
-    sourceCode: 'https://github.com/oliverjessner/oj-designsystem',
+    description: 'The vanilla oliDesignsystem package consumer example.',
+    website: 'https://github.com/oliverjessner/oliDesignsystem#readme',
+    sourceCode: 'https://github.com/oliverjessner/oliDesignsystem',
     onOpenExternal:
       onOpenExternal ?? ((url) => notify(`Requested URL: ${url}`)),
   });

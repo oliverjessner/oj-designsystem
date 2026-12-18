@@ -2,7 +2,7 @@ import { story } from './helpers.js';
 
 export default { title: 'Components/CodeBlock' };
 export const Technical = story(
-  `<pre class="oj-code-block"><code>import { initOJ, toast } from 'oj-designsystem';
+  `<pre class="oj-code-block"><code>import { initOJ, toast } from 'oli-designsystem';
 
 const destroy = initOJ(document);
 toast('Export completed', { type: 'success' });

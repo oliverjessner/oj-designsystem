@@ -1,18 +1,18 @@
-# Using oj-designsystem in an app
+# Using oliDesignsystem in an app
 
 ## Copy into the app's AGENTS.md
 
-> Check the installed version with `npm ls oj-designsystem` in the app. Use the documentation shipped with that version, starting at `node_modules/oj-designsystem/docs/AI-AGENTS.md`. Import only public package exports.
+> Check the installed version with `npm ls oli-designsystem` in the app. Use the documentation shipped with that version, starting at `node_modules/oli-designsystem/docs/AI-AGENTS.md`. Import only public package exports.
 
 ## Install, styles, JavaScript
 
 ```sh
-npm install oj-designsystem
+npm install oli-designsystem
 ```
 
 ```js
-import 'oj-designsystem/styles.css';
-import { initOJ, initTheme, toast } from 'oj-designsystem';
+import 'oli-designsystem/styles.css';
+import { initOJ, initTheme, toast } from 'oli-designsystem';
 
 // Call after mounting the app's markup. Run the returned function before removal.
 function enhanceApp(root) {
@@ -27,7 +27,7 @@ function enhanceApp(root) {
 
 **Call `initTheme` separately** on the document or element that owns the theme. `initOJ` only enhances mounted components. For new markup, call `initOJ` on the new subtree and keep each returned cleanup function. Only the call that first initialized a component can clean it up.
 
-The repository's [`examples/vanilla`](https://github.com/oliverjessner/oj-designsystem/tree/main/examples/vanilla) combines a header with overflow navigation, theme toggle, About dialog and view cleanup.
+The repository's [`examples/vanilla`](https://github.com/oliverjessner/oliDesignsystem/tree/main/examples/vanilla) combines a header with overflow navigation, theme toggle, About dialog and view cleanup.
 
 Use `oj-app`, `oj-site` or `oj-root` on the UI root to opt into base typography/background. Set branding **after** the stylesheet:
 

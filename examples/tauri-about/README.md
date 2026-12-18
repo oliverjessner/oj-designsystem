@@ -9,7 +9,7 @@ The library remains framework-independent. Tauri APIs and the opener plugin are 
 Build the design system first. Then install this example's dependencies and build its two HTML entries:
 
 ```sh
-# In the oj-designsystem repository:
+# In the oliDesignsystem repository:
 npm run build
 cd examples/tauri-about
 npm install

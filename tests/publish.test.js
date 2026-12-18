@@ -16,13 +16,13 @@ beforeEach(async () => {
   root = await mkdtemp(path.join(os.tmpdir(), 'oj-release-test-'));
   await writeFile(
     path.join(root, 'package.json'),
-    JSON.stringify({ name: 'oj-designsystem', version: '0.1.0' }),
+    JSON.stringify({ name: 'oli-designsystem', version: '0.1.0' }),
   );
   const contents = Buffer.from('verified package fixture');
   artifact = {
-    name: 'oj-designsystem',
+    name: 'oli-designsystem',
     version: '0.1.0',
-    filename: 'oj-designsystem-0.1.0.tgz',
+    filename: 'oli-designsystem-0.1.0.tgz',
     integrity: `sha512-${createHash('sha512').update(contents).digest('base64')}`,
   };
   await writeFile(path.join(root, artifact.filename), contents);
@@ -133,6 +133,17 @@ test('altering the artifact during consumer verification prevents publication', 
   expect(
     dependencies.run.mock.calls.some(([args]) => args[0] === 'publish'),
   ).toBe(false);
+});
+
+test('a different package name stops the release before npm runs', async () => {
+  await writeFile(
+    path.join(root, 'package.json'),
+    JSON.stringify({ name: 'another-package', version: '1.1.0' }),
+  );
+  await expect(publishPackage({}, dependencies)).rejects.toThrow(
+    'oli-designsystem',
+  );
+  expect(dependencies.run).not.toHaveBeenCalled();
 });
 
 test('a stale packed version is rejected before consumer verification', async () => {

@@ -1,5 +1,5 @@
-import 'oj-designsystem/styles.css';
-import { initOJ } from 'oj-designsystem';
+import 'oli-designsystem/styles.css';
+import { initOJ } from 'oli-designsystem';
 import markup from './template.html?raw';
 import { setupJournal } from './demo.js';
 import './style.css';

@@ -51,7 +51,7 @@ for (const file of [
 const { version } = JSON.parse(
   await readFile(path.join(root, 'package.json'), 'utf8'),
 );
-const banner = `/*! oj-designsystem v${version} | MIT | Third-party notices: THIRD-PARTY-NOTICES.md */\n`;
+const banner = `/*! oliDesignsystem v${version} | MIT | Third-party notices: THIRD-PARTY-NOTICES.md */\n`;
 async function writeCSS(name, source) {
   const output = await transform(source, {
     loader: 'css',

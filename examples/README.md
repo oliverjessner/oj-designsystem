@@ -1,6 +1,6 @@
 # External package consumers
 
-All examples import only the `oj-designsystem` package exports. Their dependency is `file:../..`, so the library must be built first. They do not import `src` or embed library styles.
+All examples import only the `oli-designsystem` package exports. Their dependency is `file:../..`, so the library must be built first. They do not import `src` or embed library styles.
 
 ```sh
 npm install

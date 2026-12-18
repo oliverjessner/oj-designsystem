@@ -1,5 +1,5 @@
-import 'oj-designsystem/styles.css';
-import { initTheme } from 'oj-designsystem';
+import 'oli-designsystem/styles.css';
+import { initTheme } from 'oli-designsystem';
 import { WebviewWindow } from '@tauri-apps/api/webviewWindow';
 import { emitTo, listen } from '@tauri-apps/api/event';
 import { readAppearance } from './appearance.js';

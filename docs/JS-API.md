@@ -22,7 +22,7 @@ import {
   closeDialog,
   confirmDialog,
   toast,
-} from 'oj-designsystem';
+} from 'oli-designsystem';
 const cleanup = initOJ(document.querySelector('#workspace'));
 // Before disposal:
 cleanup();
@@ -35,7 +35,7 @@ All initializers accept an optional Document/Element root, include the root itse
 `initTheme(root?, options?)` is an explicit, independent controller for `data-oj-theme="light|dark"` and native `[data-oj-theme-toggle]` buttons. It is separate from `initOJ` so ordinary component initialization never changes an application's theme preference.
 
 ```js
-import { initTheme, applyTheme } from 'oj-designsystem';
+import { initTheme, applyTheme } from 'oli-designsystem';
 const cleanupTheme = initTheme(document, {
   storageKey: 'oj-theme', // default; null disables storage
   defaultTheme: 'system', // 'system' (default), 'light' or 'dark'
@@ -46,7 +46,7 @@ The root is a Document (using its document element) or an Element, defaulting to
 
 Explicit nested `[data-oj-theme]` scopes are boundaries. Initialize a nested scope separately for independent buttons, using `storageKey: null` or a distinct key as appropriate. Repeated initialization is owned and idempotent. Cleanup removes only its listeners and restores owned button attributes; it leaves the selected root theme intact. A later initialization may take ownership again.
 
-`applyTheme(root?, options?)` applies and returns the resolved `light` / `dark` value synchronously without registering a controller or writing storage. If that root already has a controller, its buttons are synchronized. For startup without a wrong-theme frame, place the public classic `oj-designsystem/theme-init.js` script before the stylesheet; it uses the same resolution and supports `data-oj-theme-storage-key` / `data-oj-theme-default` on the script. It does not expose a global object. The main ESM import remains side-effect-free. A complete copy-and-paste integration is in [Theming](THEMING.md#minimal-integration).
+`applyTheme(root?, options?)` applies and returns the resolved `light` / `dark` value synchronously without registering a controller or writing storage. If that root already has a controller, its buttons are synchronized. For startup without a wrong-theme frame, place the public classic `oli-designsystem/theme-init.js` script before the stylesheet; it uses the same resolution and supports `data-oj-theme-storage-key` / `data-oj-theme-default` on the script. It does not expose a global object. The main ESM import remains side-effect-free. A complete copy-and-paste integration is in [Theming](THEMING.md#minimal-integration).
 
 `oj:themechange` bubbles from the controlled scope when its theme attribute changes: `{ theme: 'light' | 'dark', source: 'init' | 'toggle' | 'system' | 'storage' }`. Consumers can observe it for their own rendering; app accents and semantic status colors remain CSS-owned. `DEFAULT_THEME_STORAGE_KEY` exports the default `oj-theme` key.
 
@@ -86,7 +86,7 @@ Long menus scroll internally without repositioning or resetting their scroll off
 `initAppHeaders(root?)` enhances `[data-oj-app-header]` using the [public AppHeader markup](COMPONENTS.md#app-header). It is included in `initOJ` and returns an owned cleanup function, like the other initializers.
 
 ```js
-import { initAppHeaders } from 'oj-designsystem';
+import { initAppHeaders } from 'oli-designsystem';
 const cleanup = initAppHeaders(document.querySelector('#workspace'));
 // Before removing the owned workspace:
 cleanup();
@@ -101,8 +101,8 @@ Header layout responds to width changes, loaded fonts and changed link text. `da
 `createAppSettings({ appName, logo })` creates a complete settings view with theme previews, a language switch and a localized About dialog. Mount the returned `node` in the same scope as the theme. The factory works independently of `initOJ`.
 
 ```js
-import 'oj-designsystem/styles.css';
-import { createAppSettings } from 'oj-designsystem';
+import 'oli-designsystem/styles.css';
+import { createAppSettings } from 'oli-designsystem';
 
 const settings = createAppSettings({ appName: 'My app', logo: './logo.png' });
 document.querySelector('#settings').append(settings.node);
@@ -150,7 +150,7 @@ The factory connects to an existing `initTheme(root)` controller, including its 
 `createAboutPanel(config)` creates an unmounted, self-owned information panel and returns `{ node, dispose }`. It is independent of `initOJ`. Mount `node` after supplying the host's runtime metadata and external-opening callback:
 
 ```js
-import { createAboutPanel } from 'oj-designsystem';
+import { createAboutPanel } from 'oli-designsystem';
 
 function showAbout(container, appInfo, openExternal) {
   const about = createAboutPanel({
@@ -188,7 +188,7 @@ The factory uses literal text for app information and labels, local/shared CSS, 
 `createAboutModal(config)` returns an unmounted `{ node, open, close, dispose }`. It owns its native dialog behavior and needs no `initOJ` call. Use this complete composition for Pitchary, BulkPixel and NO BULLSHIT RSS; apps supply content and external-opening policy, with no app-specific modal markup or button CSS.
 
 ```js
-import { createAboutModal } from 'oj-designsystem';
+import { createAboutModal } from 'oli-designsystem';
 
 const about = createAboutModal({
   ...appInfo, // appName, logo, version, description, author, license, website, sourceCode
@@ -231,7 +231,7 @@ The dialog inherits its live Light/Dark scope, including while open; a local acc
 `createMultiselect(config)` creates a native button disclosure containing a labeled search input, a fieldset of native checkboxes, an empty/no-results status and a reset button. It returns an owned handle; append `node` yourself. It is independent of `initOJ` and does not register declarative initialization. Long lists scroll without resetting their scroll offset; the final choices and reset button remain reachable.
 
 ```js
-import { createMultiselect } from 'oj-designsystem';
+import { createMultiselect } from 'oli-designsystem';
 
 const topics = createMultiselect({
   label: 'Topics',
