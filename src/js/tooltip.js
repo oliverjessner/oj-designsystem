@@ -9,7 +9,9 @@ import {
 
 const instances = new WeakMap();
 
-function setup(trigger) {
+// A compact control can expose its existing accessible name visually. Only
+// additional descriptions belong in aria-describedby.
+export function setupTooltip(trigger, { label, mount } = {}) {
   const document = trigger.ownerDocument;
   const window = document.defaultView;
   if (!document.body) return null;
@@ -19,22 +21,25 @@ function setup(trigger) {
   tooltip.setAttribute('role', 'tooltip');
   tooltip.hidden = true;
   tooltip.style.position = 'fixed';
-  tooltip.textContent = trigger.getAttribute('data-oj-tooltip');
+  const content = label ?? (() => trigger.getAttribute('data-oj-tooltip'));
+  tooltip.textContent = content();
   // A tooltip in a modal must remain in that dialog's top layer. Mounting it
   // on body would make it inert and place it underneath the native backdrop.
   const tree = trigger.getRootNode();
   const container =
-    trigger.closest('dialog') ?? (tree.nodeType === 11 ? tree : document.body);
+    mount ??
+    trigger.closest('dialog') ??
+    (tree.nodeType === 11 ? tree : document.body);
   container.append(tooltip);
-  const cleanup = [
-    rememberAttributes(trigger, ['aria-describedby']),
-    () => tooltip.remove(),
-  ];
-  const description = trigger.getAttribute('aria-describedby');
-  trigger.setAttribute(
-    'aria-describedby',
-    [description, tooltip.id].filter(Boolean).join(' '),
-  );
+  const cleanup = [() => tooltip.remove()];
+  if (!label) {
+    cleanup.push(rememberAttributes(trigger, ['aria-describedby']));
+    const description = trigger.getAttribute('aria-describedby');
+    trigger.setAttribute(
+      'aria-describedby',
+      [description, tooltip.id].filter(Boolean).join(' '),
+    );
+  }
   let overTrigger = false;
   let overTooltip = false;
   let focused = false;
@@ -50,16 +55,23 @@ function setup(trigger) {
     const anchor = trigger.getBoundingClientRect();
     const box = tooltip.getBoundingClientRect();
     const topFits = anchor.top >= box.height + padding + gap;
-    const y = topFits ? anchor.top - box.height - gap : anchor.bottom + gap;
-    const x = anchor.left + (anchor.width - box.width) / 2;
+    let placement = topFits ? 'top' : 'bottom';
+    let y = topFits ? anchor.top - box.height - gap : anchor.bottom + gap;
+    let x = anchor.left + (anchor.width - box.width) / 2;
+    if (label) {
+      const rightFits = anchor.right + gap + box.width + padding <= width;
+      placement = rightFits ? 'right' : 'left';
+      x = rightFits ? anchor.right + gap : anchor.left - gap - box.width;
+      y = anchor.top + (anchor.height - box.height) / 2;
+    }
     tooltip.style.left = `${Math.max(padding, Math.min(x, width - box.width - padding))}px`;
     tooltip.style.top = `${Math.max(padding, Math.min(y, height - box.height - padding))}px`;
-    tooltip.setAttribute('data-oj-placement', topFits ? 'top' : 'bottom');
+    tooltip.setAttribute('data-oj-placement', placement);
   }
 
   function show() {
     window.clearTimeout(timer);
-    tooltip.textContent = trigger.getAttribute('data-oj-tooltip');
+    tooltip.textContent = content();
     if (!tooltip.textContent) return;
     const changed = tooltip.hidden;
     tooltip.hidden = false;
@@ -151,5 +163,5 @@ function setup(trigger) {
 
 /** Enhance text-only tooltips. Essential content must remain in the page. */
 export function initTooltips(root) {
-  return initialize(root, '[data-oj-tooltip]', instances, setup);
+  return initialize(root, '[data-oj-tooltip]', instances, setupTooltip);
 }

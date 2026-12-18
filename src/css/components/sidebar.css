@@ -1,0 +1,128 @@
+.oj-sidebar {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* Equal outer tracks center the links. The brand and actions keep their
+     intrinsic height as the middle track shrinks into a scroll area. */
+  grid-template-rows:
+    minmax(min-content, 1fr) minmax(var(--oj-control-height), max-content)
+    minmax(min-content, 1fr);
+  flex: none;
+  inline-size: var(--oj-sidebar-width);
+  block-size: 100%;
+  min-block-size: 0;
+  overflow: auto;
+  padding-block: var(--oj-space-2);
+  background: var(--oj-bg-elevated);
+  color: var(--oj-text);
+  box-shadow: inset -1px 0 var(--oj-border-subtle);
+  transition: inline-size var(--oj-duration-normal) var(--oj-ease);
+}
+.oj-sidebar:is([data-oj-collapsed='true'], [data-oj-collapsed='']) {
+  inline-size: var(--oj-sidebar-collapsed-width);
+}
+.oj-sidebar > .oj-sidebar-brand {
+  grid-row: 1;
+  align-self: start;
+  display: grid;
+  grid-template-columns: var(--oj-sidebar-collapsed-width) minmax(0, 1fr);
+  align-items: center;
+  min-block-size: var(--oj-control-height);
+  padding-inline-end: var(--oj-space-2);
+  color: var(--oj-text);
+  font-size: var(--oj-text-md);
+  font-weight: var(--oj-weight-bold);
+  text-decoration: none;
+}
+.oj-sidebar-brand > :is(img, svg, i) {
+  justify-self: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  object-fit: contain;
+}
+.oj-sidebar > .oj-sidebar-nav {
+  grid-row: 2;
+  min-block-size: 0;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--oj-border-strong) transparent;
+  scroll-padding-block: var(--oj-space-2);
+  overscroll-behavior: contain;
+  padding-block: var(--oj-space-2);
+}
+.oj-sidebar > .oj-sidebar-footer {
+  grid-row: 3;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: var(--oj-space-1);
+  padding-block-start: var(--oj-space-2);
+}
+.oj-sidebar .oj-nav-link {
+  box-sizing: border-box;
+  display: grid;
+  flex: none;
+  /* Keep the icon on the same axis throughout the width transition. */
+  grid-template-columns:
+    calc(var(--oj-sidebar-collapsed-width) - 2 * var(--oj-space-2) - 2px)
+    minmax(0, 1fr) auto;
+  gap: 0;
+  align-items: center;
+  margin-inline: var(--oj-space-2);
+  padding: var(--oj-space-1) var(--oj-space-2) var(--oj-space-1) 0;
+  overflow: hidden;
+  text-align: start;
+}
+.oj-sidebar .oj-nav-link > :is(i, svg, img) {
+  justify-self: center;
+  font-size: var(--oj-text-lg);
+}
+.oj-sidebar :is(.oj-nav-link, .oj-sidebar-brand) > span {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity var(--oj-duration-fast) var(--oj-ease);
+}
+.oj-sidebar .oj-nav-link > .oj-badge {
+  margin-inline-start: var(--oj-space-1);
+  padding-block: 0;
+}
+.oj-sidebar .oj-nav-link:is(:disabled, [aria-disabled='true']) {
+  color: var(--oj-text-disabled);
+  background: transparent;
+  border-color: transparent;
+  cursor: not-allowed;
+}
+.oj-sidebar :is(.oj-nav-link, .oj-sidebar-brand):focus-visible {
+  outline: var(--oj-focus-width) solid var(--oj-focus-color);
+  outline-offset: -2px;
+}
+.oj-sidebar .oj-sidebar-expand-label {
+  display: none;
+}
+.oj-sidebar:is([data-oj-collapsed='true'], [data-oj-collapsed=''])
+  :is(.oj-nav-link, .oj-sidebar-brand)
+  > span {
+  opacity: 0;
+  pointer-events: none;
+}
+.oj-sidebar:is([data-oj-collapsed='true'], [data-oj-collapsed=''])
+  [data-oj-sidebar-toggle]
+  > :is(i, svg) {
+  transform: rotate(180deg);
+}
+.oj-sidebar:is([data-oj-collapsed='true'], [data-oj-collapsed=''])
+  .oj-sidebar-collapse-label {
+  display: none;
+}
+.oj-sidebar:is([data-oj-collapsed='true'], [data-oj-collapsed=''])
+  .oj-sidebar-expand-label {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .oj-sidebar,
+  .oj-sidebar :is(.oj-nav-link, .oj-sidebar-brand) > span {
+    transition: none;
+  }
+}
