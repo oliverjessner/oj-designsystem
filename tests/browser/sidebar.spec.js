@@ -22,6 +22,14 @@ async function openStory(page, id) {
 }
 const midpoint = (box) => box.y + box.height / 2;
 
+async function expectNoHorizontalScroll(sidebar) {
+  for (const element of [sidebar, sidebar.locator('.oj-sidebar-brand')]) {
+    expect(
+      await element.evaluate((node) => node.scrollWidth - node.clientWidth),
+    ).toBe(0);
+  }
+}
+
 test('keyboard collapse keeps names, focus, tooltips and host navigation intact', async ({
   page,
   browserName,
@@ -44,6 +52,7 @@ test('keyboard collapse keeps names, focus, tooltips and host navigation intact'
   await expect(expand).toBeFocused();
   await expect(expand).toHaveAttribute('aria-expanded', 'false');
   await expect(sidebar).toHaveCSS('width', '56px');
+  await expectNoHorizontalScroll(sidebar);
   const box = await sidebar.boundingBox();
   for (const [index, link] of links.entries()) {
     const glyph = await link.locator('i').boundingBox();
@@ -108,14 +117,13 @@ test('short windows keep the last destination reachable and actions pinned', asy
     node.style.setProperty('--oj-sidebar-collapsed-width', '68px');
   });
   await expect(sidebar).toHaveCSS('width', '68px');
+  await expectNoHorizontalScroll(sidebar);
   const glyph = await last.locator('i').boundingBox();
   expect(Math.abs(glyph.x + glyph.width / 2 - 34)).toBeLessThan(1);
   await page.getByRole('button', { name: 'Ausklappen' }).press('Enter');
   await expect(sidebar).toHaveCSS('width', '252px');
   await expect(last).toBeInViewport({ ratio: 0.95 });
-  expect(
-    await sidebar.evaluate((node) => node.scrollWidth === node.clientWidth),
-  ).toBe(true);
+  await expectNoHorizontalScroll(sidebar);
 });
 
 test('packaged ESM restores preferences, handles disabled links and cleans up in both themes', async ({

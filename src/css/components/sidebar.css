@@ -34,6 +34,10 @@
   font-weight: var(--oj-weight-bold);
   text-decoration: none;
 }
+.oj-sidebar:is([data-oj-collapsed='true'], [data-oj-collapsed=''])
+  > .oj-sidebar-brand {
+  padding-inline-end: 0;
+}
 .oj-sidebar-brand > :is(img, svg, i) {
   justify-self: center;
   inline-size: 2rem;
