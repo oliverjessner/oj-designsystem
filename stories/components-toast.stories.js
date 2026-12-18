@@ -10,7 +10,7 @@ export const Notifications = story(
       button.addEventListener('click', () => {
         const kind = button.dataset.toast;
         if (kind === 'persistent') {
-          import('oj-designsystem').then(({ toast }) => {
+          import('oli-designsystem').then(({ toast }) => {
             toast('A persistent review message.', {
               duration: 0,
               root: root.closest('[data-oj-theme]') || root,

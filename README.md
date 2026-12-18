@@ -1,18 +1,26 @@
-# oj-designsystem
+# oliDesignsystem
 
 A calm, compact, CSS-first UI library for desktop tools, browser applications and editorial websites. One family: Comfortaa for UI/content, JetBrains Mono for technical data, independent semantic statuses and one product accent. Framework-independent HTML, CSS and vanilla ESM; no React, Tailwind, router or application state.
 
 ## Install
 
 ```sh
-npm install oj-designsystem
+npm install oli-designsystem
 ```
+
+## Migrating from oj-designsystem
+
+The package name changes in 1.1.0. Before registry publication, use the local tarball from `npm run build && npm pack` in this repository. In your app, remove `oj-designsystem` and install the tarball with `npm install /path/to/oli-designsystem-1.1.0.tgz`. After publication, use `npm install oli-designsystem@^1.1.0`. Commit the updated app lockfile.
+
+- Replace `oj-designsystem` with `oli-designsystem` in ESM and CSS imports, bundler aliases and package lookups.
+- Update asset copies and verification scripts from `node_modules/oj-designsystem/dist/` to `node_modules/oli-designsystem/dist/`, including fonts and icons. Existing public vendor URLs can stay the same if the copy destination stays the same.
+- Update repository links and source downloads to [oliverjessner/oliDesignsystem](https://github.com/oliverjessner/oliDesignsystem). Keep existing `oj-*` classes, `--oj-*` tokens, `data-oj-*` attributes, `oj:*` events and JavaScript calls.
 
 ## Quick start
 
 ```js
-import 'oj-designsystem/styles.css';
-import { initOJ, toast } from 'oj-designsystem';
+import 'oli-designsystem/styles.css';
+import { initOJ, toast } from 'oli-designsystem';
 
 const cleanup = initOJ(); // after markup is mounted
 // toast('Export completed', { type: 'success' });
@@ -36,7 +44,7 @@ const cleanup = initOJ(); // after markup is mounted
 </body>
 ```
 
-`oj-app`, `oj-site` or `oj-root` opts into base typography, foreground/background and minimal reset. Components can also be used individually. No global body height/overflow/user-selection restrictions are imposed. CSS-only components do not need initialization. Bundlers support the JS CSS import above or `@import 'oj-designsystem/styles.css'` in their CSS entry; plain static websites use a copied stylesheet URL.
+`oj-app`, `oj-site` or `oj-root` opts into base typography, foreground/background and minimal reset. Components can also be used individually. No global body height/overflow/user-selection restrictions are imposed. CSS-only components do not need initialization. Bundlers support the JS CSS import above or `@import 'oli-designsystem/styles.css'` in their CSS entry; plain static websites use a copied stylesheet URL.
 
 ## Accent and themes
 
@@ -76,6 +84,8 @@ Controls/content: button variants, icon buttons, every native input type, textar
 
 ```js
 import {
+  initSidebars,
+  setSidebarCollapsed,
   initTabs,
   initDropdowns,
   createMultiselect,
@@ -87,12 +97,16 @@ import {
   closeDialog,
   confirmDialog,
   toast,
-} from 'oj-designsystem';
+} from 'oli-designsystem';
 ```
 
 Explicit scoped initialization is idempotent and returns cleanup. Tabs provide roving focus/arrows/Home/End; menus provide keyboard/outside/Escape dismissal; tooltips describe existing accessible triggers; native modal dialogs preserve focus; toasts stack, announce safely and pause dismissal on hover/focus. User strings are rendered with `textContent`. Public events use `oj:*`. [JS-API](docs/JS-API.md) describes all behavior/events and ownership.
 
 `createMultiselect({ label, options, value })` creates a searchable checkbox multiselect with a selection summary, reset action and responsive panel. Mount its returned `node`, use `value()` / `setValue()` / `setOptions()`, listen for `oj:change`, and call `dispose()` before removal. It owns its lifecycle independently of `initOJ`. See the [Multiselect API](docs/JS-API.md#multiselect) and **Components/Multiselect** stories.
+
+## Desktop navigation
+
+Wrap an existing `.oj-sidebar-nav` in `<aside class="oj-sidebar" data-oj-sidebar>`. Use a native button with `data-oj-sidebar-toggle` in the footer. Call `initOJ()` once after mounting. The [full example](docs/COMPONENTS.md#collapsible-sidebar) includes branding, counters and optional persistence. [Programmatic control](docs/JS-API.md#sidebars) works with the same markup. Explore Pitchary and NO-BULLSHIT-RSS in **Components/Sidebar** in Storybook.
 
 ## Website usage
 
@@ -134,7 +148,7 @@ Development serves `src/js` and `src/css` directly with local fonts and icons. T
 
 Storybook includes Introduction, foundation/type/token/icon stories, component states, website patterns, toolbar/settings/form/table patterns and complete DesktopTool/EditorialWebsite examples. Accent and viewport toolbars support visual review; the accessibility addon surfaces violations. Production package contains only distribution, docs and license/readme/changelog files.
 
-[The examples](https://github.com/oliverjessner/oj-designsystem/tree/main/examples) use the public package imports and built output. Run `npm run build` in this repository first, then `npm install && npm run dev` in an example. `npm run verify:package` checks exports, assets and notices. `npm run verify:consumer` installs the tarball outside this repository, builds the vanilla, website and Tauri examples and checks the About types.
+[The examples](https://github.com/oliverjessner/oliDesignsystem/tree/main/examples) use the public package imports and built output. Run `npm run build` in this repository first, then `npm install && npm run dev` in an example. `npm run verify:package` checks exports, assets and notices. `npm run verify:consumer` installs the tarball outside this repository, builds the vanilla, website and Tauri examples and checks the About, AppSettings and Sidebar types.
 
 ## Accessibility
 

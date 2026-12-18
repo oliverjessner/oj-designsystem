@@ -1,5 +1,5 @@
 import { expect, userEvent, within } from 'storybook/test';
-import { createMultiselect } from 'oj-designsystem';
+import { createMultiselect } from 'oli-designsystem';
 import { story } from './helpers.js';
 
 export default { title: 'Components/Multiselect' };

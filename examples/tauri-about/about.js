@@ -1,5 +1,5 @@
-import 'oj-designsystem/styles.css';
-import { createAboutPanel } from 'oj-designsystem';
+import 'oli-designsystem/styles.css';
+import { createAboutPanel } from 'oli-designsystem';
 import { getName, getVersion } from '@tauri-apps/api/app';
 import { emitTo } from '@tauri-apps/api/event';
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';

@@ -4,12 +4,12 @@ export default { title: 'Introduction' };
 
 export const Overview = story(`
   <article class="oj-prose">
-    <p class="oj-kicker">oj-designsystem · 1.0</p>
+    <p class="oj-kicker">oliDesignsystem · 1.1.0</p>
 
     <h1>One design system, different products</h1>
 
     <p>
-      oj-designsystem is the shared UI foundation for Oliver Jessner's
+      oliDesignsystem is the shared UI foundation for Oliver Jessner's
       websites, desktop tools and browser applications.
     </p>
 
@@ -116,10 +116,10 @@ export const Overview = story(`
 
     <h2>Install</h2>
 
-    <pre><code>npm install oj-designsystem</code></pre>
+    <pre><code>npm install oli-designsystem</code></pre>
 
-    <pre><code>import 'oj-designsystem/styles.css';
-import { initOJ } from 'oj-designsystem';
+    <pre><code>import 'oli-designsystem/styles.css';
+import { initOJ } from 'oli-designsystem';
 
 const destroy = initOJ();</code></pre>
 
@@ -147,7 +147,7 @@ const destroy = initOJ();</code></pre>
     </p>
 
     <p>
-      Use oj-designsystem for shared visible controls, visual foundations
+      Use oliDesignsystem for shared visible controls, visual foundations
       and interaction contracts.
     </p>
 

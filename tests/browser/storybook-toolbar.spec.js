@@ -13,6 +13,10 @@ test('the Storybook theme toolbar and AppHeader toggle share state while preserv
     exact: true,
   });
   await expect(wrapper).toHaveAttribute('data-oj-theme', 'dark');
+  await expect(page).toHaveTitle(/oliDesignsystem/);
+  await expect(
+    page.getByRole('link', { name: 'oliDesignsystem' }),
+  ).toHaveAttribute('href', 'https://github.com/oliverjessner/oliDesignsystem');
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   const original = await toggle.elementHandle();
   await toggle.focus();

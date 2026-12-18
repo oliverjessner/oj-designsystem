@@ -4,8 +4,18 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export async function verifyPackage() {
-  const [pack] = JSON.parse(
+export function parsePackOutput(output) {
+  // npm 12 keys the result by package name. Earlier versions return an array.
+  const artifacts = Object.values(JSON.parse(output));
+  assert.equal(artifacts.length, 1, 'Expected exactly one packed artifact');
+  const [pack] = artifacts;
+  assert.equal(pack.name, 'oli-designsystem');
+  assert.equal(pack.filename, `${pack.name}-${pack.version}.tgz`);
+  return pack;
+}
+
+export function packPackage() {
+  return parsePackOutput(
     execFileSync(
       'npm',
       ['pack', '--ignore-scripts', '--dry-run=false', '--json'],
@@ -14,6 +24,10 @@ export async function verifyPackage() {
       },
     ),
   );
+}
+
+export async function verifyPackage() {
+  const pack = packPackage();
   const files = new Set(pack.files.map(({ path: file }) => file));
   for (const file of [
     'dist/styles.css',
@@ -58,6 +72,11 @@ export async function verifyPackage() {
     }
   }
   const pkg = JSON.parse(await readFile('package.json', 'utf8'));
+  const lock = JSON.parse(await readFile('package-lock.json', 'utf8'));
+  for (const manifest of [pkg, lock, lock.packages[''], pack]) {
+    assert.equal(manifest.name, 'oli-designsystem');
+    assert.equal(manifest.version, pkg.version);
+  }
   for (const [name, value] of Object.entries(pkg.exports)) {
     if (name.includes('*')) continue;
     for (const target of typeof value === 'string'

@@ -1,5 +1,6 @@
 export { initOJ } from './init.js';
 export { initAppHeaders } from './app-header.js';
+export { initSidebars, setSidebarCollapsed } from './sidebar.js';
 export { initTheme, applyTheme, DEFAULT_THEME_STORAGE_KEY } from './theme.js';
 export { initTabs } from './tabs.js';
 export { initDropdowns } from './dropdown.js';

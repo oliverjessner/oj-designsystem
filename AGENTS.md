@@ -1,4 +1,4 @@
-# Working on oj-designsystem
+# Working on oliDesignsystem
 
 Read [the architecture](docs/ARCHITECTURE.md), [the app integration guide](docs/AI-AGENTS.md) and [package.json](package.json) first. This repository maintains the framework-independent HTML/CSS/ESM package. Leave consumer repositories unchanged.
 

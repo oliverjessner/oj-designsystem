@@ -1,4 +1,4 @@
-import { createMultiselect } from 'oj-designsystem';
+import { createMultiselect } from 'oli-designsystem';
 import { story, icon } from './helpers.js';
 
 export default { title: 'Foundations/Selection' };

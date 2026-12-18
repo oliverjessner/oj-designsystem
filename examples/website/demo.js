@@ -1,4 +1,4 @@
-import { toast } from 'oj-designsystem';
+import { toast } from 'oli-designsystem';
 
 export function setupJournal(root) {
   const listeners = new AbortController();

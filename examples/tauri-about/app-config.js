@@ -4,5 +4,5 @@ export const ABOUT_CONTENT = {
   author: 'Oliver Jessner',
   license: 'MIT',
   website: 'https://oliverjessner.at/',
-  sourceCode: 'https://github.com/oliverjessner/oj-designsystem',
+  sourceCode: 'https://github.com/oliverjessner/oliDesignsystem',
 };

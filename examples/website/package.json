@@ -1,5 +1,5 @@
 {
-  "name": "oj-designsystem-website-example",
+  "name": "oli-designsystem-website-example",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,9 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "oj-designsystem": "file:../.."
+    "oli-designsystem": "file:../.."
   },
   "devDependencies": {
-    "vite": "8.3.3"
+    "vite": "8.4.1"
   }
 }

@@ -1,3 +1,12 @@
+# 1.1.0
+
+- Rename the project to **oliDesignsystem**, the npm package to `oli-designsystem` and the GitHub repository to [oliverjessner/oliDesignsystem](https://github.com/oliverjessner/oliDesignsystem). Follow the [migration guide](../README.md#migrating-from-oj-designsystem) for imports and `node_modules` paths. Existing `oj-*`, `--oj-*`, `data-oj-*`, `oj:*` and JavaScript contracts remain compatible.
+- Add a [collapsible desktop sidebar](COMPONENTS.md#collapsible-sidebar) with app branding, centered scrollable navigation, optional footer actions, badges, counters, icon-only tooltips and configurable widths. It follows theme, accent, keyboard focus and reduced motion preferences.
+- Add [`initSidebars` and `setSidebarCollapsed`](JS-API.md#sidebars), `initOJ` integration, optional localStorage persistence, the `oj:sidebarchange` event and TypeScript declarations. Consumers keep routing, link attributes and translations.
+- Update Storybook branding, titles and eight interactive Pitchary and NO-BULLSHIT-RSS sidebar examples across both themes and states. Update documentation, example imports, CI, build banners, package checks and release safeguards for the new package. Extend unit, browser, accessibility and packed consumer coverage without new runtime dependencies.
+- Accept both the npm 12 keyed object and earlier array output from `npm pack --json` in package and consumer verification.
+- Align the three examples with the repository's Vite 8.4.1 development dependency to address [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7).
+
 # 1.0.3
 
 - Add `createAppSettings({ appName, logo })` with BulkPixel’s System, Light and Dark previews, saved English and German preferences, and a localized About dialog with optional version.

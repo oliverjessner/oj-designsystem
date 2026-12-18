@@ -1,5 +1,5 @@
 import { expect, userEvent, within } from 'storybook/test';
-import { createAboutPanel } from 'oj-designsystem';
+import { createAboutPanel } from 'oli-designsystem';
 import { story } from './helpers.js';
 import bulkpixelLogo from './assets/about/bulkpixel.png';
 import pitcharyLogo from './assets/about/pitchary.png';

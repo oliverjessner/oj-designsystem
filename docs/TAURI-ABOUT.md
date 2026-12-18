@@ -1,13 +1,13 @@
 # About panels in Tauri 2
 
-Use `createAboutPanel` for the shared HTML/CSS content and keep native window management in the consuming app. The complete [Tauri About example](https://github.com/oliverjessner/oj-designsystem/tree/main/examples/tauri-about) contains two Vite HTML entries, a reusable window manager and narrow capability files. It imports the public package exports and adds no Tauri dependency to the design-system runtime.
+Use `createAboutPanel` for the shared HTML/CSS content and keep native window management in the consuming app. The complete [Tauri About example](https://github.com/oliverjessner/oliDesignsystem/tree/main/examples/tauri-about) contains two Vite HTML entries, a reusable window manager and narrow capability files. It imports the public package exports and adds no Tauri dependency to the design-system runtime.
 
 ## Runtime metadata and external actions
 
 The About frontend reads the app's own name and version at runtime:
 
 ```js
-import { createAboutPanel } from 'oj-designsystem';
+import { createAboutPanel } from 'oli-designsystem';
 import { getName, getVersion } from '@tauri-apps/api/app';
 import { openUrl } from '@tauri-apps/plugin-opener';
 
@@ -51,7 +51,7 @@ Copy the two reviewed JSON examples from `examples/tauri-about/capabilities/` in
 | `oj-about`         | `getVersion()`                                           | `core:app:allow-version`                                      |
 | `oj-about`         | `openUrl()`                                              | `opener:allow-open-url` with explicit HTTPS URL allow entries |
 
-The pinned SDK applies `Window` methods before `Webview` methods and preserves existing methods, so `WebviewWindow.setFocus()` calls the native `plugin:window|set_focus` command. Its capability is `core:window:allow-set-focus`. Check the packaged SDK implementation when changing versions, alongside the [window focus reference](https://v2.tauri.app/reference/javascript/api/namespacewindow/#setfocus). Creating an ordinary WebviewWindow is stable and requires no `unstable` Cargo feature. The [opener capability](https://github.com/oliverjessner/oj-designsystem/blob/main/examples/tauri-about/capabilities/about-panel.json) lists only the example's two HTTPS destinations; replace those entries together with the app's content URLs. Additional app commands can retain their own existing capabilities.
+The pinned SDK applies `Window` methods before `Webview` methods and preserves existing methods, so `WebviewWindow.setFocus()` calls the native `plugin:window|set_focus` command. Its capability is `core:window:allow-set-focus`. Check the packaged SDK implementation when changing versions, alongside the [window focus reference](https://v2.tauri.app/reference/javascript/api/namespacewindow/#setfocus). Creating an ordinary WebviewWindow is stable and requires no `unstable` Cargo feature. The [opener capability](https://github.com/oliverjessner/oliDesignsystem/blob/main/examples/tauri-about/capabilities/about-panel.json) lists only the example's two HTTPS destinations; replace those entries together with the app's content URLs. Additional app commands can retain their own existing capabilities.
 
 ## Vite and native setup
 

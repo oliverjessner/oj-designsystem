@@ -99,6 +99,8 @@
   --oj-z-toast: 70;
   --oj-control-height: 2.25rem;
   --oj-control-height-compact: 2rem;
+  --oj-sidebar-width: 13.75rem;
+  --oj-sidebar-collapsed-width: 3.5rem;
   --oj-content-width: 72rem;
   --oj-prose-width: 68ch;
   --oj-focus-width: 2px;

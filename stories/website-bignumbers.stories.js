@@ -1,4 +1,4 @@
-import { initCountUps } from 'oj-designsystem';
+import { initCountUps } from 'oli-designsystem';
 import { story } from './helpers.js';
 
 export default { title: 'Website/Big Numbers' };

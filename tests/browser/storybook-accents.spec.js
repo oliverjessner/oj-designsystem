@@ -58,6 +58,15 @@ async function selectAccent(page, title, keyboard = false) {
   await expect(toolbar).toHaveAccessibleName(
     `Product accent: only --oj-accent changes ${title}`,
   );
+  // The manager updates the URL after the canvas changes. In WebKit that
+  // navigation can close the next listbox if we open it too early.
+  const accent = title.toLowerCase().replaceAll(' ', '-');
+  await expect(page).toHaveURL((url) => {
+    const globals = url.searchParams.get('globals') ?? '';
+    return accent === 'bulkpixel'
+      ? !globals.includes('accent:')
+      : globals.includes(`accent:${accent}`);
+  });
 }
 
 async function selectTheme(page, theme) {
@@ -68,6 +77,12 @@ async function selectTheme(page, theme) {
       exact: true,
     })
     .click();
+  await expect(page).toHaveURL((url) => {
+    const globals = url.searchParams.get('globals') ?? '';
+    return theme === 'dark'
+      ? !globals.includes('theme:')
+      : globals.includes(`theme:${theme}`);
+  });
 }
 
 async function expectAccent(wrapper, component, color) {

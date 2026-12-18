@@ -10,6 +10,7 @@
 @import './components/panel.css';
 @import './components/about-panel.css';
 @import './components/navigation.css';
+@import './components/sidebar.css';
 @import './components/app-header.css';
 @import './components/app-settings.css';
 @import './components/tabs.css';

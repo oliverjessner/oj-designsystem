@@ -3,22 +3,11 @@ import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { packPackage } from './verify-package.mjs';
 
 export async function verifyConsumer(tarball) {
   const source = process.cwd();
-  if (!tarball) {
-    const [pack] = JSON.parse(
-      execFileSync(
-        'npm',
-        ['pack', '--ignore-scripts', '--dry-run=false', '--json'],
-        {
-          encoding: 'utf8',
-        },
-      ),
-    );
-    tarball = path.resolve(source, pack.filename);
-  }
-  const artifact = path.resolve(source, tarball);
+  const artifact = path.resolve(source, tarball ?? packPackage().filename);
   const directory = await mkdtemp(
     path.join(os.tmpdir(), 'oj-packed-consumer-'),
   );
@@ -32,7 +21,7 @@ export async function verifyConsumer(tarball) {
       const pkg = JSON.parse(
         await readFile(path.join(target, 'package.json'), 'utf8'),
       );
-      pkg.dependencies['oj-designsystem'] = pathToFileURL(artifact).href;
+      pkg.dependencies['oli-designsystem'] = pathToFileURL(artifact).href;
       await writeFile(
         path.join(target, 'package.json'),
         JSON.stringify(pkg, null, 2) + '\n',
@@ -51,7 +40,7 @@ export async function verifyConsumer(tarball) {
       execFileSync('npm', ['run', 'build'], { cwd: target, stdio: 'pipe' });
       if (example === 'vanilla') {
         // Resolve declarations from the installed tarball, outside this repo.
-        const fixture = 'about-consumer.mts';
+        const fixture = 'api-consumer.mts';
         await cp(
           path.join(source, 'tests', fixture),
           path.join(target, fixture),
@@ -69,7 +58,7 @@ export async function verifyConsumer(tarball) {
           { cwd: target, stdio: 'inherit' },
         );
         console.log(
-          'Packed AboutPanel, AboutModal and AppSettings type checks passed.',
+          'Packed AboutPanel, AboutModal, AppSettings and Sidebar type checks passed.',
         );
       }
       execFileSync(
@@ -80,9 +69,9 @@ export async function verifyConsumer(tarball) {
           `
         import assert from 'node:assert/strict';
         import { readFile } from 'node:fs/promises';
-        const api = await import('oj-designsystem');
-        for (const name of ['initOJ','initAppHeaders','initTheme','applyTheme','initTabs','initDropdowns','createMultiselect','createAboutPanel','createAboutModal','createAppSettings','initTooltips','initDialogs','initCountUps','initVideoPreviews','openDialog','closeDialog','confirmDialog','toast']) assert.equal(typeof api[name], 'function');
-        for (const name of ['styles.css','tokens.css','fonts.css','fontawesome.css','theme-init.js']) await readFile(new URL(import.meta.resolve('oj-designsystem/'+name)));
+        const api = await import('oli-designsystem');
+        for (const name of ['initOJ','initSidebars','setSidebarCollapsed','initAppHeaders','initTheme','applyTheme','initTabs','initDropdowns','createMultiselect','createAboutPanel','createAboutModal','createAppSettings','initTooltips','initDialogs','initCountUps','initVideoPreviews','openDialog','closeDialog','confirmDialog','toast']) assert.equal(typeof api[name], 'function');
+        for (const name of ['styles.css','tokens.css','fonts.css','fontawesome.css','theme-init.js']) await readFile(new URL(import.meta.resolve('oli-designsystem/'+name)));
         assert.equal(api.initOJ instanceof Function, true);
         if (${JSON.stringify(example)} === 'tauri-about') {
           for (const file of ['index.html', 'about.html', 'about-appearance.js']) {

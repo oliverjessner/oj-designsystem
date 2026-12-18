@@ -1,6 +1,6 @@
 # Component contracts
 
-`oj-designsystem` is CSS-first. Import `oj-designsystem/styles.css`, then use native HTML with the classes below. Import `initOJ` for declarative tabs, dropdowns, tooltips, dialog triggers, count-up animations and optional video previews. Fonts and Font Awesome are local package assets.
+oliDesignsystem is CSS-first. Import `oli-designsystem/styles.css`, then use native HTML with the classes below. Import `initOJ` for app headers, sidebars, declarative tabs, dropdowns, tooltips, dialog triggers, count-up animations and optional video previews. Fonts and Font Awesome are local package assets.
 
 Every component is shown in Storybook. Change the Accent toolbar and viewport to inspect the same markup under green, purple, blue, orange and red at desktop, laptop, tablet and mobile widths. Native `:disabled`, `:focus-visible`, `:checked`, `readonly` and `aria-invalid` are preferred to custom state classes.
 
@@ -188,13 +188,14 @@ See the complete [options, selection, localization and event API](JS-API.md#mult
 ```js
 import {
   initOJ,
+  initSidebars,
   initTabs,
   initDropdowns,
   initTooltips,
   initDialogs,
   initCountUps,
   initVideoPreviews,
-} from 'oj-designsystem';
+} from 'oli-designsystem';
 
 const cleanup = initOJ(document.querySelector('#workspace'));
 // Before replacing/removing this view:
@@ -325,7 +326,7 @@ Purpose: optional short help. `initTooltips(root)` creates `.oj-tooltip` text, l
 Purpose: a focused modal task. Native `dialog.showModal()` supplies focus containment and Escape behavior in current supported browsers. Helpers focus a meaningful control and restore the opener. Name the dialog with `aria-labelledby`; optionally describe it with `aria-describedby`. Header/body/footer classes style composition. A native `form method="dialog"` is supported.
 
 ```js
-import { openDialog, closeDialog, confirmDialog } from 'oj-designsystem';
+import { openDialog, closeDialog, confirmDialog } from 'oli-designsystem';
 
 openDialog('edit-project', { root: document, trigger: opener });
 closeDialog('edit-project', 'cancel');
@@ -344,7 +345,7 @@ const confirmed = await confirmDialog({
 ### Toast
 
 ```js
-import { toast } from 'oj-designsystem';
+import { toast } from 'oli-designsystem';
 
 const notification = toast('Export completed', {
   type: 'success', // info | success | warning | danger | error
@@ -363,7 +364,7 @@ All prose styles are opt-in. Do not add a global article reset in the consumer.
 | Component and purpose     | HTML example                                                                                                                                                                                                         | Variants / states                                                      | Accessibility / JS                                                                                                                                                      |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Prose                     | `<article class="oj-prose"><h1>Article title</h1><p>Content…</p></article>`                                                                                                                                          | h1–h4, p, ul/ol, links, blockquote, code/pre, table, figure/figcaption | Readable line length and relaxed leading; native article semantics. No JS.                                                                                              |
-| Code block                | `<pre class="oj-code-block"><code>npm install oj-designsystem</code></pre>`                                                                                                                                          | Scrollable block; inline `<code>` in prose                             | Technical font; preserve plain-text selection. Use `.oj-inline-code` on standalone inline code outside prose. Tokenizer and copy actions are consumer responsibilities. |
+| Code block                | `<pre class="oj-code-block"><code>npm install oli-designsystem</code></pre>`                                                                                                                                         | Scrollable block; inline `<code>` in prose                             | Technical font; preserve plain-text selection. Use `.oj-inline-code` on standalone inline code outside prose. Tokenizer and copy actions are consumer responsibilities. |
 | Blockquote                | `<figure><blockquote><p>Example quotation.</p></blockquote><figcaption>Source</figcaption></figure>` inside `.oj-prose`                                                                                              | Quiet editorial rule                                                   | Native quotation and caption relationship; no decorative giant quote icon.                                                                                              |
 | Card                      | `<article class="oj-card"><div class="oj-card-body"><h2 class="oj-card-title">Project</h2><p>Summary</p></div></article>`                                                                                            | `.oj-card-media`, `.oj-card-meta`, `.oj-card-actions`                  | Title uses the correct heading level. Avoid wrapping nested buttons/links in another link.                                                                              |
 | Article card              | `<article class="oj-card oj-article-card"><div class="oj-card-body"><h2 class="oj-card-title"><a class="oj-link" href="/article/">Article title</a></h2><p>Excerpt</p></div></article>`                              | Optional media, date, tags, metadata                                   | Image needs an appropriate alt description; the title is a clear destination.                                                                                           |
@@ -591,7 +592,7 @@ Use a named `section` and a native `dl` for a row of prominent statistics. Each 
 ```
 
 ```js
-import { initCountUps } from 'oj-designsystem';
+import { initCountUps } from 'oli-designsystem';
 const cleanup = initCountUps(document.querySelector('.oj-big-number-section'));
 // Or call initOJ() once for all declarative components after mounting.
 // cleanup() before replacing/removing the owned section.
@@ -610,6 +611,51 @@ Automated behavior checks cover public initialization, tabs, menus, tooltips, di
 The library does not sort data, route pages, process images, fetch feeds, calculate invoices, send messages, index article search, inject analytics or enforce an application shell. These responsibilities remain in the consumer.
 
 Storybook setup follows its official [decorator lifecycle](https://storybook.js.org/docs/writing-stories/decorators), [toolbar and global configuration](https://storybook.js.org/docs/essentials/toolbars-and-globals), and [accessibility addon documentation](https://storybook.js.org/docs/writing-tests/accessibility-testing). The public library does not depend on Storybook.
+
+## Collapsible sidebar
+
+Use an ordinary navigation landmark in a sidebar inside a height-constrained layout. For example, give the parent `display: flex` and `height: 100dvh`. The sidebar fills the available height. Its middle section scrolls independently when the links no longer fit between the brand and footer.
+
+```html
+<aside
+  class="oj-sidebar"
+  data-oj-sidebar
+  data-oj-sidebar-storage-key="reader.nav"
+>
+  <div class="oj-sidebar-brand">
+    <img src="./logo.svg" alt="" width="32" height="32" />
+    <span>Reader</span>
+  </div>
+  <nav class="oj-sidebar-nav" aria-label="Main views">
+    <a class="oj-nav-link" href="#feed" data-view="feed" aria-current="page">
+      <i class="fa-solid fa-rss" aria-hidden="true"></i>
+      <span data-i18n="feed">Feed</span>
+      <span class="oj-badge oj-badge-accent">12</span>
+    </a>
+    <a class="oj-nav-link" href="#saved">
+      <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+      <span>Saved</span>
+    </a>
+  </nav>
+  <div class="oj-sidebar-footer">
+    <a class="oj-nav-link" href="#settings">
+      <i class="fa-solid fa-gear" aria-hidden="true"></i>
+      <span>Settings</span>
+    </a>
+    <button class="oj-nav-link" type="button" data-oj-sidebar-toggle>
+      <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+      <span class="oj-sidebar-collapse-label">Collapse sidebar</span>
+      <span class="oj-sidebar-expand-label">Expand sidebar</span>
+    </button>
+  </div>
+</aside>
+```
+
+Call `initOJ()` after mounting. The brand, app name, counters and footer actions are optional. Supply the app name as the logo's alt text if you omit the name span. Keep each label in a direct child `span` after the decorative icon. A single stable label such as `<span>Sidebar</span>` also works on the toggle. Use `disabled` on native buttons or `aria-disabled="true"` for links that should remain discoverable. Keep the active destination in `aria-current` and handle routing in the app.
+
+Tab follows DOM order. Enter activates links, Enter or Space toggles the sidebar and focus stays on the button. In compact mode labels and counts remain accessible and appear on hover or focus. Escape dismisses the tooltip. An explicit `data-oj-tooltip` takes precedence under `initOJ`. The width and label transitions respect reduced motion.
+
+Set `--oj-sidebar-width` and `--oj-sidebar-collapsed-width` on the sidebar or an ancestor. They default to `13.75rem` and `3.5rem` (220px and 56px at a 16px root). Use the usual theme scope and `--oj-accent`. See [state, persistence and cleanup](JS-API.md#sidebars) and **Components/Sidebar** for Light and Dark examples of Pitchary and NO-BULLSHIT-RSS.
 
 ## App header
 
@@ -689,7 +735,7 @@ Use the existing native icon button with `oj-theme-toggle` and explicit `initThe
 
 The accessible name stays stable and `aria-pressed="true"` means dark mode is active. CSS displays the icon for the current scheme. Use native Enter/Space activation, retain the shared visible focus ring and keep both decorative icons hidden from assistive technology. Place the button in the AppHeader's final `.oj-app-header-actions` slot; multiple buttons in the same scope stay synchronized.
 
-Set `data-oj-theme="light"` or `data-oj-theme="dark"` on a root to use the complete semantic palette. `initTheme` handles saved choice, system preference and cross-window synchronization; it is separate from `initOJ`. Place `oj-designsystem/theme-init.js` before the stylesheet to restore the initial root scheme before paint. Nested explicit theme scopes stay independent, and product accents remain configured through `--oj-accent`. See [Theming](THEMING.md#minimal-integration), [JavaScript API](JS-API.md#themes) and **Foundations/Theme → Light, Dark, Toggle**.
+Set `data-oj-theme="light"` or `data-oj-theme="dark"` on a root to use the complete semantic palette. `initTheme` handles saved choice, system preference and cross-window synchronization; it is separate from `initOJ`. Place `oli-designsystem/theme-init.js` before the stylesheet to restore the initial root scheme before paint. Nested explicit theme scopes stay independent, and product accents remain configured through `--oj-accent`. See [Theming](THEMING.md#minimal-integration), [JavaScript API](JS-API.md#themes) and **Foundations/Theme → Light, Dark, Toggle**.
 
 ## App settings
 
@@ -718,7 +764,7 @@ Use the factory instead of composing another panel inside a dialog. `createAbout
 `createAboutPanel(config)` creates a compact application information panel using native headings, a definition list, the existing panel, version badge and buttons. It inherits the surrounding Light/Dark theme and `--oj-accent`; application metadata and external-opening policy come from the host.
 
 ```js
-import { createAboutPanel } from 'oj-designsystem';
+import { createAboutPanel } from 'oli-designsystem';
 
 function mountAbout(container, appInfo, openExternal) {
   const about = createAboutPanel({
