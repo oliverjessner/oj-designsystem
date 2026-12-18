@@ -1,6 +1,6 @@
 # Component contracts
 
-oliDesignsystem is CSS-first. Import `oli-designsystem/styles.css`, then use native HTML with the classes below. Import `initOJ` for declarative tabs, dropdowns, tooltips, dialog triggers, count-up animations and optional video previews. Fonts and Font Awesome are local package assets.
+oliDesignsystem is CSS-first. Import `oli-designsystem/styles.css`, then use native HTML with the classes below. Import `initOJ` for app headers, sidebars, declarative tabs, dropdowns, tooltips, dialog triggers, count-up animations and optional video previews. Fonts and Font Awesome are local package assets.
 
 Every component is shown in Storybook. Change the Accent toolbar and viewport to inspect the same markup under green, purple, blue, orange and red at desktop, laptop, tablet and mobile widths. Native `:disabled`, `:focus-visible`, `:checked`, `readonly` and `aria-invalid` are preferred to custom state classes.
 
@@ -188,6 +188,7 @@ See the complete [options, selection, localization and event API](JS-API.md#mult
 ```js
 import {
   initOJ,
+  initSidebars,
   initTabs,
   initDropdowns,
   initTooltips,
@@ -610,6 +611,51 @@ Automated behavior checks cover public initialization, tabs, menus, tooltips, di
 The library does not sort data, route pages, process images, fetch feeds, calculate invoices, send messages, index article search, inject analytics or enforce an application shell. These responsibilities remain in the consumer.
 
 Storybook setup follows its official [decorator lifecycle](https://storybook.js.org/docs/writing-stories/decorators), [toolbar and global configuration](https://storybook.js.org/docs/essentials/toolbars-and-globals), and [accessibility addon documentation](https://storybook.js.org/docs/writing-tests/accessibility-testing). The public library does not depend on Storybook.
+
+## Collapsible sidebar
+
+Use an ordinary navigation landmark in a sidebar inside a height-constrained layout. For example, give the parent `display: flex` and `height: 100dvh`. The sidebar fills the available height. Its middle section scrolls independently when the links no longer fit between the brand and footer.
+
+```html
+<aside
+  class="oj-sidebar"
+  data-oj-sidebar
+  data-oj-sidebar-storage-key="reader.nav"
+>
+  <div class="oj-sidebar-brand">
+    <img src="./logo.svg" alt="" width="32" height="32" />
+    <span>Reader</span>
+  </div>
+  <nav class="oj-sidebar-nav" aria-label="Main views">
+    <a class="oj-nav-link" href="#feed" data-view="feed" aria-current="page">
+      <i class="fa-solid fa-rss" aria-hidden="true"></i>
+      <span data-i18n="feed">Feed</span>
+      <span class="oj-badge oj-badge-accent">12</span>
+    </a>
+    <a class="oj-nav-link" href="#saved">
+      <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+      <span>Saved</span>
+    </a>
+  </nav>
+  <div class="oj-sidebar-footer">
+    <a class="oj-nav-link" href="#settings">
+      <i class="fa-solid fa-gear" aria-hidden="true"></i>
+      <span>Settings</span>
+    </a>
+    <button class="oj-nav-link" type="button" data-oj-sidebar-toggle>
+      <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+      <span class="oj-sidebar-collapse-label">Collapse sidebar</span>
+      <span class="oj-sidebar-expand-label">Expand sidebar</span>
+    </button>
+  </div>
+</aside>
+```
+
+Call `initOJ()` after mounting. The brand, app name, counters and footer actions are optional. Supply the app name as the logo's alt text if you omit the name span. Keep each label in a direct child `span` after the decorative icon. A single stable label such as `<span>Sidebar</span>` also works on the toggle. Use `disabled` on native buttons or `aria-disabled="true"` for links that should remain discoverable. Keep the active destination in `aria-current` and handle routing in the app.
+
+Tab follows DOM order. Enter activates links, Enter or Space toggles the sidebar and focus stays on the button. In compact mode labels and counts remain accessible and appear on hover or focus. Escape dismisses the tooltip. An explicit `data-oj-tooltip` takes precedence under `initOJ`. The width and label transitions respect reduced motion.
+
+Set `--oj-sidebar-width` and `--oj-sidebar-collapsed-width` on the sidebar or an ancestor. They default to `13.75rem` and `3.5rem` (220px and 56px at a 16px root). Use the usual theme scope and `--oj-accent`. See [state, persistence and cleanup](JS-API.md#sidebars) and **Components/Sidebar** for Light and Dark examples of Pitchary and NO-BULLSHIT-RSS.
 
 ## App header
 

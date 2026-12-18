@@ -84,6 +84,8 @@ Controls/content: button variants, icon buttons, every native input type, textar
 
 ```js
 import {
+  initSidebars,
+  setSidebarCollapsed,
   initTabs,
   initDropdowns,
   createMultiselect,
@@ -101,6 +103,10 @@ import {
 Explicit scoped initialization is idempotent and returns cleanup. Tabs provide roving focus/arrows/Home/End; menus provide keyboard/outside/Escape dismissal; tooltips describe existing accessible triggers; native modal dialogs preserve focus; toasts stack, announce safely and pause dismissal on hover/focus. User strings are rendered with `textContent`. Public events use `oj:*`. [JS-API](docs/JS-API.md) describes all behavior/events and ownership.
 
 `createMultiselect({ label, options, value })` creates a searchable checkbox multiselect with a selection summary, reset action and responsive panel. Mount its returned `node`, use `value()` / `setValue()` / `setOptions()`, listen for `oj:change`, and call `dispose()` before removal. It owns its lifecycle independently of `initOJ`. See the [Multiselect API](docs/JS-API.md#multiselect) and **Components/Multiselect** stories.
+
+## Desktop navigation
+
+Wrap an existing `.oj-sidebar-nav` in `<aside class="oj-sidebar" data-oj-sidebar>`. Use a native button with `data-oj-sidebar-toggle` in the footer. Call `initOJ()` once after mounting. The [full example](docs/COMPONENTS.md#collapsible-sidebar) includes branding, counters and optional persistence. [Programmatic control](docs/JS-API.md#sidebars) works with the same markup. Explore Pitchary and NO-BULLSHIT-RSS in **Components/Sidebar** in Storybook.
 
 ## Website usage
 
@@ -142,7 +148,7 @@ Development serves `src/js` and `src/css` directly with local fonts and icons. T
 
 Storybook includes Introduction, foundation/type/token/icon stories, component states, website patterns, toolbar/settings/form/table patterns and complete DesktopTool/EditorialWebsite examples. Accent and viewport toolbars support visual review; the accessibility addon surfaces violations. Production package contains only distribution, docs and license/readme/changelog files.
 
-[The examples](https://github.com/oliverjessner/oliDesignsystem/tree/main/examples) use the public package imports and built output. Run `npm run build` in this repository first, then `npm install && npm run dev` in an example. `npm run verify:package` checks exports, assets and notices. `npm run verify:consumer` installs the tarball outside this repository, builds the vanilla, website and Tauri examples and checks the About types.
+[The examples](https://github.com/oliverjessner/oliDesignsystem/tree/main/examples) use the public package imports and built output. Run `npm run build` in this repository first, then `npm install && npm run dev` in an example. `npm run verify:package` checks exports, assets and notices. `npm run verify:consumer` installs the tarball outside this repository, builds the vanilla, website and Tauri examples and checks the About, AppSettings and Sidebar types.
 
 ## Accessibility
 

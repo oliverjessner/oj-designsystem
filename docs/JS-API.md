@@ -10,6 +10,8 @@ import {
   initTabs,
   initDropdowns,
   initAppHeaders,
+  initSidebars,
+  setSidebarCollapsed,
   createMultiselect,
   createAboutPanel,
   createAboutModal,
@@ -80,6 +82,26 @@ Explicit nested `[data-oj-theme]` scopes are boundaries. Initialize a nested sco
 Click or Enter/Space opens. Down/Up on the trigger opens at first/last enabled item; menu Up/Down/Home/End moves focus, character typing searches items. Escape closes and returns focus; outside click closes without stealing focus; Tab closes while preserving natural navigation. Item click emits `oj:select` with `{ item, value }`; `preventDefault()` keeps the menu open. Consumers manage checkbox/radio menu state and execute actions. `oj:open`/`oj:close`: `{ trigger, menu }`. For ordinary site navigation use native links, not menu roles.
 
 Long menus scroll internally without repositioning or resetting their scroll offset. Ancestor/page scrolling and window resize reposition the open menu; its final height respects both the available trigger-side space and the stylesheet's 24rem/viewport limits. `--oj-menu-available-block-size` is an initializer-owned inline constraint combined by `.oj-menu`, not an application setting. Cleanup restores the authored inline style and removes all owned listeners. See **Components/Dropdown → Long List** for a 50-item example.
+
+## Sidebars
+
+`initSidebars(root?, options?)` enhances each `[data-oj-sidebar]` containing a `.oj-sidebar-nav`, including the root itself. It is included in `initOJ`. Use the [sidebar markup](COMPONENTS.md#collapsible-sidebar).
+
+```js
+import { initSidebars, setSidebarCollapsed } from 'oli-designsystem';
+
+const sidebar = document.querySelector('[data-oj-sidebar]');
+const dispose = initSidebars(sidebar, { storageKey: 'reader.nav' });
+setSidebarCollapsed(sidebar, true);
+setSidebarCollapsed(sidebar, false);
+// Before unmounting
+dispose();
+```
+
+- Start expanded by default or set `data-oj-collapsed="true"`. During use, this attribute reflects the current state. Use the setter for changes after initialization. It returns true only for a state change on an initialized sidebar.
+- Storage is opt-in. Set `data-oj-sidebar-storage-key` for declarative use or pass `storageKey` to override it for this call. Use a distinct key per independent sidebar. Pass `null` to disable storage. A saved localStorage value of `"true"` or `"false"` takes precedence over markup. Invalid or unavailable storage falls back to markup.
+- The button and setter both emit a bubbling `oj:sidebarchange` with `event.detail.collapsed` (type `SidebarChangeDetail`) on changes. Initialization is silent. The button exposes `aria-expanded` and references the navigation via `aria-controls`.
+- Cleanup removes generated tooltips, listeners and IDs, restores authored state and ARIA attributes, and leaves saved preferences intact. The app retains its DOM nodes, URLs, translated labels, counters, data attributes and current route.
 
 ## App headers
 

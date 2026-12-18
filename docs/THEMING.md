@@ -163,28 +163,29 @@ Native dialogs inherit their DOM theme; toasts accept a root in that same scope.
 
 Override input/base tokens at the theme root and check contrast after changing them.
 
-| Group                       | Tokens                                                                                                           |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Branding                    | `--oj-accent`                                                                                                    |
-| Fonts                       | `--oj-font-sans`, `--oj-font-mono`                                                                               |
-| Canvas                      | `--oj-bg`, `--oj-bg-elevated`                                                                                    |
-| Surfaces                    | `--oj-surface`, `--oj-surface-hover`, `--oj-surface-active`                                                      |
-| Borders                     | `--oj-border-subtle`, `--oj-border`, `--oj-border-strong`, `--oj-border-control`                                 |
-| Text                        | `--oj-text`, `--oj-text-muted`, `--oj-text-soft`, `--oj-text-disabled`                                           |
-| Semantics                   | `--oj-success`, `--oj-warning`, `--oj-danger`, `--oj-info`                                                       |
-| Native controls and overlay | `--oj-color-scheme`, `--oj-overlay`                                                                              |
-| Type scale                  | `--oj-text-xs`, `--oj-text-sm`, `--oj-text-md`, `--oj-text-lg`, `--oj-text-xl`, `--oj-text-2xl`, `--oj-text-3xl` |
-| Leading                     | `--oj-leading-tight`, `--oj-leading-normal`, `--oj-leading-relaxed`                                              |
-| Weights                     | `--oj-weight-normal`, `--oj-weight-medium`, `--oj-weight-semibold`, `--oj-weight-bold`                           |
-| Spacing                     | `--oj-space-1` through `--oj-space-6`, then `--oj-space-8`, `--oj-space-10`, `--oj-space-12`                     |
-| Radius                      | `--oj-radius-sm`, `--oj-radius-md`, `--oj-radius-lg`, `--oj-radius-full`                                         |
-| Shadow                      | `--oj-shadow-sm`, `--oj-shadow-md`, `--oj-shadow-lg`, `--oj-shadow-dialog`                                       |
-| Motion                      | `--oj-duration-fast`, `--oj-duration-normal`, `--oj-duration-slow`, `--oj-ease`                                  |
-| Layers                      | `--oj-z-dropdown`, `--oj-z-sticky`, `--oj-z-overlay`, `--oj-z-dialog`, `--oj-z-tooltip`, `--oj-z-toast`          |
-| Density                     | `--oj-control-height`, `--oj-control-height-compact`; coarse-pointer targets use larger defaults                 |
-| Width                       | `--oj-content-width`, `--oj-prose-width`                                                                         |
-| Focus                       | `--oj-focus-color`, `--oj-focus-width`, `--oj-focus-offset`                                                      |
-| Layout inputs               | `--oj-gap`, `--oj-grid-min`                                                                                      |
+| Group                                        | Tokens                                                                                                           |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Branding                                     | `--oj-accent`                                                                                                    |
+| Fonts                                        | `--oj-font-sans`, `--oj-font-mono`                                                                               |
+| Canvas                                       | `--oj-bg`, `--oj-bg-elevated`                                                                                    |
+| Surfaces                                     | `--oj-surface`, `--oj-surface-hover`, `--oj-surface-active`                                                      |
+| Borders                                      | `--oj-border-subtle`, `--oj-border`, `--oj-border-strong`, `--oj-border-control`                                 |
+| Text                                         | `--oj-text`, `--oj-text-muted`, `--oj-text-soft`, `--oj-text-disabled`                                           |
+| Semantics                                    | `--oj-success`, `--oj-warning`, `--oj-danger`, `--oj-info`                                                       |
+| Native controls and overlay                  | `--oj-color-scheme`, `--oj-overlay`                                                                              |
+| Type scale                                   | `--oj-text-xs`, `--oj-text-sm`, `--oj-text-md`, `--oj-text-lg`, `--oj-text-xl`, `--oj-text-2xl`, `--oj-text-3xl` |
+| Leading                                      | `--oj-leading-tight`, `--oj-leading-normal`, `--oj-leading-relaxed`                                              |
+| Weights                                      | `--oj-weight-normal`, `--oj-weight-medium`, `--oj-weight-semibold`, `--oj-weight-bold`                           |
+| Spacing                                      | `--oj-space-1` through `--oj-space-6`, then `--oj-space-8`, `--oj-space-10`, `--oj-space-12`                     |
+| Radius                                       | `--oj-radius-sm`, `--oj-radius-md`, `--oj-radius-lg`, `--oj-radius-full`                                         |
+| Shadow                                       | `--oj-shadow-sm`, `--oj-shadow-md`, `--oj-shadow-lg`, `--oj-shadow-dialog`                                       |
+| Motion                                       | `--oj-duration-fast`, `--oj-duration-normal`, `--oj-duration-slow`, `--oj-ease`                                  |
+| Layers                                       | `--oj-z-dropdown`, `--oj-z-sticky`, `--oj-z-overlay`, `--oj-z-dialog`, `--oj-z-tooltip`, `--oj-z-toast`          |
+| Density                                      | `--oj-control-height`, `--oj-control-height-compact`; coarse-pointer targets use larger defaults                 |
+| Width                                        | `--oj-content-width`, `--oj-prose-width`                                                                         |
+| [Sidebar](COMPONENTS.md#collapsible-sidebar) | `--oj-sidebar-width` (13.75rem), `--oj-sidebar-collapsed-width` (3.5rem)                                         |
+| Focus                                        | `--oj-focus-color`, `--oj-focus-width`, `--oj-focus-offset`                                                      |
+| Layout inputs                                | `--oj-gap`, `--oj-grid-min`                                                                                      |
 
 Source defaults live in `src/css/tokens.css`. The standalone `oli-designsystem/tokens.css` export provides the vocabulary without component CSS. `fonts.css` and `fontawesome.css` are separately exported; `styles.css` includes all foundations and components.
 

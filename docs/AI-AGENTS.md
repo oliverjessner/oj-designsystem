@@ -42,22 +42,23 @@ Use `oj-app`, `oj-site` or `oj-root` on the UI root to opt into base typography/
 
 Use `initOJ(root)` for the rows marked **Yes**, or call the individual initializer for a single behavior. Call the returned cleanup function before removing the markup.
 
-| Purpose                                          | Public API          | In `initOJ` | Mount                                               | Cleanup                |
-| ------------------------------------------------ | ------------------- | ----------- | --------------------------------------------------- | ---------------------- |
-| [Header overflow](COMPONENTS.md#app-header)      | `initAppHeaders`    | Yes         | `data-oj-app-header` with links and empty More menu | Returned cleanup       |
-| [Switch panels](JS-API.md#tabs)                  | `initTabs`          | Yes         | `data-oj-tabs` with tablist and panels              | Returned cleanup       |
-| [Action menu](COMPONENTS.md#dropdown-and-menu)   | `initDropdowns`     | Yes         | `data-oj-dropdown` with trigger and menu            | Returned cleanup       |
-| [Tooltip](JS-API.md#tooltip)                     | `initTooltips`      | Yes         | `data-oj-tooltip` on trigger                        | Returned cleanup       |
-| [Native dialog](JS-API.md#native-dialogs)        | `initDialogs`       | Yes         | `dialog[data-oj-dialog]` and opener in scope        | Returned cleanup       |
-| [Animate a number](JS-API.md#count-up-animation) | `initCountUps`      | Yes         | `data-oj-count-up` on final text                    | Returned cleanup       |
-| [Video preview](JS-API.md#video-previews)        | `initVideoPreviews` | Yes         | `data-oj-video-preview` with video and toggle       | Returned cleanup       |
-| [Theme toggle](JS-API.md#themes)                 | `initTheme`         | No          | `button[data-oj-theme-toggle]` in theme scope       | Theme cleanup          |
-| [Searchable selection](JS-API.md#multiselect)    | `createMultiselect` | No          | Append `node` before opening                        | Dispose and remove     |
-| [App settings](JS-API.md#app-settings)           | `createAppSettings` | No          | Append `node` in the theme scope                    | Dispose and remove     |
-| [Embedded app info](JS-API.md#about-panels)      | `createAboutPanel`  | No          | Append `node` to container                          | Dispose and remove     |
-| [About dialog](JS-API.md#about-modals)           | `createAboutModal`  | No          | Append `node` in theme scope, then `open(trigger)`  | Dispose and remove     |
-| [Confirmation](JS-API.md#native-dialogs)         | `confirmDialog`     | No          | Automatic                                           | Automatic on close     |
-| [Notification](JS-API.md#toast)                  | `toast`             | No          | Automatic in `root`                                 | Timeout or `dismiss()` |
+| Purpose                                                  | Public API          | In `initOJ` | Mount                                               | Cleanup                |
+| -------------------------------------------------------- | ------------------- | ----------- | --------------------------------------------------- | ---------------------- |
+| [Header overflow](COMPONENTS.md#app-header)              | `initAppHeaders`    | Yes         | `data-oj-app-header` with links and empty More menu | Returned cleanup       |
+| [Collapsible sidebar](COMPONENTS.md#collapsible-sidebar) | `initSidebars`      | Yes         | `data-oj-sidebar` with `.oj-sidebar-nav` and toggle | Returned cleanup       |
+| [Switch panels](JS-API.md#tabs)                          | `initTabs`          | Yes         | `data-oj-tabs` with tablist and panels              | Returned cleanup       |
+| [Action menu](COMPONENTS.md#dropdown-and-menu)           | `initDropdowns`     | Yes         | `data-oj-dropdown` with trigger and menu            | Returned cleanup       |
+| [Tooltip](JS-API.md#tooltip)                             | `initTooltips`      | Yes         | `data-oj-tooltip` on trigger                        | Returned cleanup       |
+| [Native dialog](JS-API.md#native-dialogs)                | `initDialogs`       | Yes         | `dialog[data-oj-dialog]` and opener in scope        | Returned cleanup       |
+| [Animate a number](JS-API.md#count-up-animation)         | `initCountUps`      | Yes         | `data-oj-count-up` on final text                    | Returned cleanup       |
+| [Video preview](JS-API.md#video-previews)                | `initVideoPreviews` | Yes         | `data-oj-video-preview` with video and toggle       | Returned cleanup       |
+| [Theme toggle](JS-API.md#themes)                         | `initTheme`         | No          | `button[data-oj-theme-toggle]` in theme scope       | Theme cleanup          |
+| [Searchable selection](JS-API.md#multiselect)            | `createMultiselect` | No          | Append `node` before opening                        | Dispose and remove     |
+| [App settings](JS-API.md#app-settings)                   | `createAppSettings` | No          | Append `node` in the theme scope                    | Dispose and remove     |
+| [Embedded app info](JS-API.md#about-panels)              | `createAboutPanel`  | No          | Append `node` to container                          | Dispose and remove     |
+| [About dialog](JS-API.md#about-modals)                   | `createAboutModal`  | No          | Append `node` in theme scope, then `open(trigger)`  | Dispose and remove     |
+| [Confirmation](JS-API.md#native-dialogs)                 | `confirmDialog`     | No          | Automatic                                           | Automatic on close     |
+| [Notification](JS-API.md#toast)                          | `toast`             | No          | Automatic in `root`                                 | Timeout or `dismiss()` |
 
 **Multiselect, AppSettings, AboutPanel and AboutModal each own their lifecycle.** Keep the factory handle, remove app listeners, call `handle.dispose()`, then `handle.node.remove()`. For either About factory, supply `onOpenExternal` whenever you provide `website` or `sourceCode`.
 
