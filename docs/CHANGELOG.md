@@ -4,6 +4,7 @@
 - Add a [collapsible desktop sidebar](COMPONENTS.md#collapsible-sidebar) with app branding, centered scrollable navigation, optional footer actions, badges, counters, icon-only tooltips and configurable widths. It follows theme, accent, keyboard focus and reduced motion preferences.
 - Add [`initSidebars` and `setSidebarCollapsed`](JS-API.md#sidebars), `initOJ` integration, optional localStorage persistence, the `oj:sidebarchange` event and TypeScript declarations. Consumers keep routing, link attributes and translations.
 - Update Storybook branding, titles and eight interactive Pitchary and NO-BULLSHIT-RSS sidebar examples across both themes and states. Update documentation, example imports, CI, build banners, package checks and release safeguards for the new package. Extend unit, browser, accessibility and packed consumer coverage without new runtime dependencies.
+- Accept both the npm 12 keyed object and earlier array output from `npm pack --json` in package and consumer verification.
 
 # 1.0.3
 

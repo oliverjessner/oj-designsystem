@@ -3,22 +3,11 @@ import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { packPackage } from './verify-package.mjs';
 
 export async function verifyConsumer(tarball) {
   const source = process.cwd();
-  if (!tarball) {
-    const [pack] = JSON.parse(
-      execFileSync(
-        'npm',
-        ['pack', '--ignore-scripts', '--dry-run=false', '--json'],
-        {
-          encoding: 'utf8',
-        },
-      ),
-    );
-    tarball = path.resolve(source, pack.filename);
-  }
-  const artifact = path.resolve(source, tarball);
+  const artifact = path.resolve(source, tarball ?? packPackage().filename);
   const directory = await mkdtemp(
     path.join(os.tmpdir(), 'oj-packed-consumer-'),
   );

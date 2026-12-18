@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import { publishPackage } from '../scripts/publish.mjs';
+import { parsePackOutput } from '../scripts/verify-package.mjs';
 
 let root;
 let artifact;
@@ -37,6 +38,19 @@ beforeEach(async () => {
 afterEach(async () => {
   vi.unstubAllEnvs();
   await rm(root, { recursive: true, force: true });
+});
+
+test('reads one package from either npm pack JSON format', () => {
+  for (const output of [[artifact], { [artifact.name]: artifact }]) {
+    expect(parsePackOutput(JSON.stringify(output))).toEqual(artifact);
+  }
+  for (const output of [
+    [],
+    [artifact, artifact],
+    [{ ...artifact, name: 'other' }],
+  ]) {
+    expect(() => parsePackOutput(JSON.stringify(output))).toThrow();
+  }
 });
 
 test('publishes the verified consumer artifact only after every quality gate', async () => {
