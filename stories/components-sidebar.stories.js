@@ -186,7 +186,19 @@ export const PitcharyExpandedDark = example(pitchary, 'dark', false);
 export const PitcharyCollapsedDark = example(pitchary, 'dark', true);
 export const PitcharyExpandedLight = example(pitchary, 'light', false);
 export const PitcharyCollapsedLight = example(pitchary, 'light', true);
-export const RssExpandedDark = example(rss, 'dark', false);
-export const RssCollapsedDark = example(rss, 'dark', true);
-export const RssExpandedLight = example(rss, 'light', false);
-export const RssCollapsedLight = example(rss, 'light', true);
+export const RssExpandedDark = {
+  name: 'NO-BULLSHIT-RSS Expanded Dark',
+  ...example(rss, 'dark', false),
+};
+export const RssCollapsedDark = {
+  name: 'NO-BULLSHIT-RSS Collapsed Dark',
+  ...example(rss, 'dark', true),
+};
+export const RssExpandedLight = {
+  name: 'NO-BULLSHIT-RSS Expanded Light',
+  ...example(rss, 'light', false),
+};
+export const RssCollapsedLight = {
+  name: 'NO-BULLSHIT-RSS Collapsed Light',
+  ...example(rss, 'light', true),
+};
